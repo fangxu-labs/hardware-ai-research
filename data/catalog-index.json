@@ -1,0 +1,853 @@
+{
+  "status": "M3 candidate; original observations retained",
+  "hardware": [
+    {
+      "id": "HW-NVIDIA-DGX-SPARK",
+      "product": "NVIDIA DGX Spark (GB10)",
+      "scope": "shared-system",
+      "category": "system",
+      "source_ids": [
+        "SRC-0028"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-NVIDIA-DGX-SPARK"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-NVIDIA-H100-SXM",
+      "product": "NVIDIA H100 SXM",
+      "scope": "dedicated-per-accelerator",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-NVIDIA-H100-SXM"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-NVIDIA-H200-SXM",
+      "product": "NVIDIA H200 SXM",
+      "scope": "dedicated-per-accelerator",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-NVIDIA-H200-SXM"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-NVIDIA-B200-SXM",
+      "product": "NVIDIA B200 SXM",
+      "scope": "dedicated-per-accelerator",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-NVIDIA-B200-SXM"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-AMD-MI300X",
+      "product": "AMD Instinct MI300X",
+      "scope": "dedicated-per-accelerator",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0033"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-AMD-MI300X"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-AMD-RX7900XTX",
+      "product": "AMD Radeon RX 7900 XTX",
+      "scope": "dedicated-per-accelerator",
+      "category": "graphics-card",
+      "source_ids": [
+        "SRC-0034"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-AMD-RX7900XTX"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-INTEL-GAUDI3",
+      "product": "Intel Gaudi 3 accelerator",
+      "scope": "dedicated-per-accelerator",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0035"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware/catalog.json",
+          "id": "HW-INTEL-GAUDI3"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0001",
+      "product": "A100 80GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0040",
+        "SRC-0041"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0001"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0002",
+      "product": "L40S",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0042",
+        "SRC-0043",
+        "SRC-0044"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0002"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0003",
+      "product": "RTX 4090",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0043",
+        "SRC-0045",
+        "SRC-0046"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0003"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0004",
+      "product": "T4",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0047",
+        "SRC-0048"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0004"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0005",
+      "product": "V100 SXM 32GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0049",
+        "SRC-0050"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0005"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0006",
+      "product": "Grace CPU (GH200)",
+      "scope": "host-memory-or-maximum-supported",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0051",
+        "SRC-0052",
+        "SRC-0053"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0006"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0007",
+      "product": "MI325X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0054",
+        "SRC-0055",
+        "SRC-0056"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0007"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0008",
+      "product": "MI250X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0057",
+        "SRC-0058"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0008"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0009",
+      "product": "MI210",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0059",
+        "SRC-0060",
+        "SRC-0058"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0009"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0010",
+      "product": "EPYC 9965",
+      "scope": "host-memory-or-maximum-supported",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0061",
+        "SRC-0062"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0010"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0011",
+      "product": "Gaudi 2",
+      "scope": "device-or-board; verify variant",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0063",
+        "SRC-0064",
+        "SRC-0065",
+        "SRC-0066",
+        "SRC-0067"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0011"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0012",
+      "product": "Max 1550",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0068",
+        "SRC-0069",
+        "SRC-0070"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0012"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0013",
+      "product": "Xeon 6 6980P",
+      "scope": "host-memory-or-maximum-supported",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0071"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0013"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0014",
+      "product": "M4 Max",
+      "scope": "shared-system",
+      "category": "soc",
+      "source_ids": [
+        "SRC-0072"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0014"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0015",
+      "product": "M4",
+      "scope": "shared-system",
+      "category": "soc",
+      "source_ids": [
+        "SRC-0073",
+        "SRC-0072"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0015"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0016",
+      "product": "Altra Q80-30",
+      "scope": "host-memory-or-maximum-supported",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0074",
+        "SRC-0075"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0016"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0017",
+      "product": "Ascend 910B",
+      "scope": "device-or-board; verify variant",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0076"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0017"
+        }
+      ],
+      "status": "existence-only"
+    },
+    {
+      "id": "HW-0018",
+      "product": "MLU370-S4",
+      "scope": "device-or-board; verify variant",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0077",
+        "SRC-0078",
+        "SRC-0079"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0018"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0019",
+      "product": "BR100",
+      "scope": "device-or-board; verify variant",
+      "category": "accelerator",
+      "source_ids": [
+        "SRC-0080"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0019"
+        }
+      ],
+      "status": "existence-only"
+    },
+    {
+      "id": "HW-0020",
+      "product": "MTT S4000",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0081"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0020"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0022",
+      "product": "3A6000",
+      "scope": "host-memory-or-maximum-supported",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0082",
+        "SRC-0083",
+        "SRC-0084"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0022"
+        }
+      ],
+      "status": "candidate"
+    }
+  ],
+  "models": [
+    {
+      "id": "MDL-QWEN2.5-7B-INSTRUCT-D1E200F",
+      "name": "Qwen2.5-7B-Instruct",
+      "organization": "Qwen",
+      "revision": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+      "revision_status": "frozen-ChatGPT-config; Muse rolling observation not proven identical",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0029",
+        "SRC-0038",
+        "SRC-0085",
+        "SRC-0086",
+        "SRC-0087"
+      ],
+      "observations": [
+        {
+          "file": "data/models/catalog.json",
+          "id": "MDL-QWEN2.5-7B-INSTRUCT-D1E200F"
+        },
+        {
+          "file": "data/models.json",
+          "id": "MDL-0001"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 7.62,
+      "reported_checkpoint_or_other_count_b": 7.62,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-QWEN2.5-72B-INSTRUCT-F073433",
+      "name": "Qwen2.5-72B-Instruct",
+      "organization": "Qwen",
+      "revision": "f073433cb484002b27d7a84e8bce1c7435e14a1c",
+      "revision_status": "frozen-ChatGPT-config; Muse rolling observation not proven identical",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0036",
+        "SRC-0039",
+        "SRC-0088",
+        "SRC-0089",
+        "SRC-0087",
+        "SRC-0090"
+      ],
+      "observations": [
+        {
+          "file": "data/models/catalog.json",
+          "id": "MDL-QWEN2.5-72B-INSTRUCT-F073433"
+        },
+        {
+          "file": "data/models.json",
+          "id": "MDL-0002"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 72.71,
+      "reported_checkpoint_or_other_count_b": 72.71,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0003",
+      "name": "Qwen3-32B",
+      "organization": "Qwen",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0091",
+        "SRC-0092",
+        "SRC-0093"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0003"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 32.76,
+      "reported_checkpoint_or_other_count_b": 32.76,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0004",
+      "name": "Llama-3.1-8B-Instruct",
+      "organization": "Meta",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0095",
+        "SRC-0096"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0004"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 8.03,
+      "reported_checkpoint_or_other_count_b": 8.03,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0005",
+      "name": "Llama-3.3-70B-Instruct",
+      "organization": "Meta",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0097",
+        "SRC-0096"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0005"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 70.55,
+      "reported_checkpoint_or_other_count_b": 70.55,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-DEEPSEEK-V2-D734100",
+      "name": "DeepSeek-V2",
+      "organization": "DeepSeek",
+      "revision": "d7341000df4bf20ca2b0935b29c929305e7ece6e",
+      "revision_status": "frozen-ChatGPT-config; Muse rolling observation not proven identical",
+      "architecture": "moe",
+      "attention": "mla",
+      "source_ids": [
+        "SRC-0037",
+        "SRC-0027",
+        "SRC-0098",
+        "SRC-0099",
+        "SRC-0100"
+      ],
+      "observations": [
+        {
+          "file": "data/models/catalog.json",
+          "id": "MDL-DEEPSEEK-V2-D734100"
+        },
+        {
+          "file": "data/models.json",
+          "id": "MDL-0006"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 21,
+      "reported_checkpoint_or_other_count_b": 235.74,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0007",
+      "name": "DeepSeek-V3",
+      "organization": "DeepSeek",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "moe",
+      "attention": "mla",
+      "source_ids": [
+        "SRC-0101",
+        "SRC-0102",
+        "SRC-0103",
+        "SRC-0104",
+        "SRC-0126"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0007"
+        }
+      ],
+      "main_parameters_b": 671,
+      "reported_active_parameters_b": 37,
+      "reported_checkpoint_or_other_count_b": 684.49,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0008",
+      "name": "DeepSeek-R1",
+      "organization": "DeepSeek",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "moe",
+      "attention": "mla",
+      "source_ids": [
+        "SRC-0105",
+        "SRC-0106",
+        "SRC-0103"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0008"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 37,
+      "reported_checkpoint_or_other_count_b": 684.49,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0009",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "organization": "Mistral AI",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0107",
+        "SRC-0108",
+        "SRC-0109"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0009"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 7.25,
+      "reported_checkpoint_or_other_count_b": 7.25,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0010",
+      "name": "Mixtral-8x7B-Instruct-v0.1",
+      "organization": "Mistral AI",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "moe",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0110",
+        "SRC-0111",
+        "SRC-0112"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0010"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 13,
+      "reported_checkpoint_or_other_count_b": 46.7,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0011",
+      "name": "Gemma-2-9b-it",
+      "organization": "Google",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0113",
+        "SRC-0114"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0011"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 9.24,
+      "reported_checkpoint_or_other_count_b": 9.24,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0012",
+      "name": "gpt-oss-120b",
+      "organization": "OpenAI",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "moe",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0115",
+        "SRC-0116",
+        "SRC-0117"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0012"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 5.1,
+      "reported_checkpoint_or_other_count_b": 116.83,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0013",
+      "name": "OPT-6.7b",
+      "organization": "Meta",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "mha",
+      "source_ids": [
+        "SRC-0118",
+        "SRC-0119",
+        "SRC-0120",
+        "SRC-0121"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0013"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 6.66,
+      "reported_checkpoint_or_other_count_b": 6.66,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    },
+    {
+      "id": "MDL-0014",
+      "name": "Falcon-7B-Instruct",
+      "organization": "TII",
+      "revision": null,
+      "revision_status": "release-name-only; revision pending",
+      "architecture": "dense",
+      "attention": "mqa",
+      "source_ids": [
+        "SRC-0122",
+        "SRC-0123",
+        "SRC-0124"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0014"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": 7.22,
+      "reported_checkpoint_or_other_count_b": 7.22,
+      "parameter_count_scope": "Muse source-specific observation; not necessarily main-model parameter count",
+      "status": "candidate"
+    }
+  ]
+}

@@ -15,6 +15,10 @@ nav:
   - 知识体系: knowledge/index.md
   - 学习路径: academy/index.md
   - 全球资料: sources.md
+  - 硬件统一目录: hardware/index.md
+  - 模型统一目录: models/index.md
+  - 模型容量预算: research/model-fit-baseline.md
+  - CPU 内存与 NUMA: research/cpu-numa.md
   - 研究课题: research/roofline.md
   - 模型量化: research/quantization.md
   - 注意力与 KV Cache: research/attention-kv.md

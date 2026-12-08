@@ -33,7 +33,7 @@
 
 batch=16 的 7B FP4：算术强度 I = 2×7B×16 / 3.5 GB = 64 FLOP/B；上界算力 R = min(500 TFLOP/s 稠密 FP4，0.273 TB/s × 64) = 17.47 TFLOP/s；总吞吐 1248 token/s，**单序列 TPOT 仍为 12.82 ms**——与 batch=1 相同。结论：batch 换的是总吞吐，不是单用户时延；交互式单用户场景下，70B 稠密模型在 DGX Spark 上读一遍权重就要 128 ms 以上，若指定 SLO 低于该假设下的时延下界，需要重新核验模型、工作负载及执行策略——这正是选型器在 batch=16 下修正 TPOT 口径的原因（MUSE-003 复验：旧口径会把 TPOT 低估 16 倍）。
 
-容量账（Qwen2.5-7B-Instruct，配置已核对 Hugging Face 官方 config.json：28 层、28 查询头、4 KV 头、BF16、上下文 32768；权重文件 15,231,233,024 字节，文件总大小不能直接精确反推参数数（含格式元数据））：权重 15.23 GB + batch 1 × 4096 token 的 KV 0.235 GB，合计约 15.5 GB，在未计系统和运行时开销的容量账中有较大余量；batch 16 × 4096 token 的 KV 为 3.76 GB，合计约 19 GB——容量初步估算有余量，带宽是否主导须实测。
+容量账（Qwen2.5-7B-Instruct，配置已核对 Hugging Face 官方 config.json：28 层、28 查询头、4 KV 头、BF16、原始上下文 32768；该冻结配置 max_position_embeddings=131072，YaRN factor=4，use_sliding_window=false；权重文件 15,231,233,024 字节，文件总大小不能直接精确反推参数数（含格式元数据））：权重 15.23 GB + batch 1 × 4096 token 的 KV 0.235 GB，合计约 15.5 GB，在未计系统和运行时开销的容量账中有较大余量；batch 16 × 4096 token 的 KV 为 3.76 GB，合计约 19 GB——容量初步估算有余量，带宽是否主导须实测。
 
 ## 工程价值
 
