@@ -1,5 +1,7 @@
 site_name: 方序｜硬件与 AI 技术研究中心
 site_url: https://fangxu-labs.github.io/hardware-ai-research/
+site_author: 方序 Fangxu Labs
+copyright: 原创文档 CC BY-SA 4.0；原创代码 Apache-2.0；第三方权利保留。品牌不在开放许可范围。
 repo_url: https://github.com/fangxu-labs/hardware-ai-research
 repo_name: fangxu-labs/hardware-ai-research
 theme:
@@ -14,4 +16,17 @@ nav:
   - 学习路径: academy/index.md
   - 全球资料: sources.md
   - 研究课题: research/roofline.md
+  - 模型量化: research/quantization.md
+  - 注意力与 KV Cache: research/attention-kv.md
+  - 统一内存推理: research/unified-memory-inference.md
+  - 实验 EXP-001: research/experiment-dgx-spark-001.md
+  - 创新课题：带宽感知准入: research/innovation-unified-memory-scheduling.md
+  - 技术反例: research/counterexample-decode.md
+  - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
+  - 容量计算器: tools/calculators.md
+  - 算力选型器: tools/selector.md
+  - 独立评审 MUSE-001: review/MUSE-001-review.md
+  - 独立评审 MUSE-002: review/MUSE-002-review.md
+  - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md
+  - 独立复验 MUSE-003: review/MUSE-003-review.md

@@ -12,7 +12,8 @@
     "checked_on",
     "status",
     "access",
-    "rights"
+    "rights",
+    "license"
   ],
   "properties": {
     "id": {
@@ -72,6 +73,93 @@
     },
     "rights": {
       "type": "string"
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "identifier",
+        "status",
+        "evidence_url",
+        "reviewed_on",
+        "scope",
+        "reuse"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "publisher-policy-identified"
+          ]
+        },
+        "evidence_url": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          ]
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuse": {
+          "const": "link-only"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identifier": {
+                "const": "NOASSERTION"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "identifier": {
+                "not": {
+                  "const": "NOASSERTION"
+                }
+              },
+              "evidence_url": {
+                "type": "string"
+              },
+              "reviewed_on": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "additionalProperties": false

@@ -1,0 +1,300 @@
+{
+  "weights": [
+    {
+      "input": {
+        "params": 7000000000,
+        "dtype": "bf16"
+      },
+      "expected": {
+        "bytes": 14000000000,
+        "GB": 14.0,
+        "GiB": 13.0385
+      }
+    },
+    {
+      "input": {
+        "params": 70000000000,
+        "dtype": "int4"
+      },
+      "expected": {
+        "bytes": 35000000000,
+        "GB": 35.0,
+        "GiB": 32.5963
+      }
+    },
+    {
+      "input": {
+        "params": 70000000000,
+        "dtype": "fp8"
+      },
+      "expected": {
+        "bytes": 70000000000,
+        "GB": 70.0,
+        "GiB": 65.1926
+      }
+    },
+    {
+      "input": {
+        "params": 46700000000,
+        "dtype": "bf16"
+      },
+      "expected": {
+        "bytes": 93400000000,
+        "GB": 93.4,
+        "GiB": 86.9855
+      }
+    },
+    {
+      "input": {
+        "params": 7000000000,
+        "dtype": "int4",
+        "metadata_fraction": 0.02
+      },
+      "expected": {
+        "bytes": 3570000000,
+        "GB": 3.57,
+        "GiB": 3.3248
+      }
+    },
+    {
+      "input": {
+        "params": 8000000000,
+        "dtype": "bf16",
+        "tied_embedding_params": 1000000000
+      },
+      "expected": {
+        "bytes": 14000000000,
+        "GB": 14.0,
+        "GiB": 13.0385
+      }
+    },
+    {
+      "input": {
+        "params": 1000000000,
+        "dtype": "fp16",
+        "metadata_fraction": 0.01
+      },
+      "expected": {
+        "bytes": 2020000000,
+        "GB": 2.02,
+        "GiB": 1.8813
+      }
+    }
+  ],
+  "kv": [
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "batch": 16,
+        "seq_len": 4096
+      },
+      "expected": {
+        "bytes": 21474836480,
+        "GB": 21.4748,
+        "GiB": 20.0,
+        "per_token_bytes": 327680,
+        "seq_effective": 4096
+      }
+    },
+    {
+      "input": {
+        "layers": 32,
+        "family": "mha",
+        "q_heads": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "batch": 8,
+        "seq_len": 8192
+      },
+      "expected": {
+        "bytes": 34359738368,
+        "GB": 34.3597,
+        "GiB": 32.0,
+        "per_token_bytes": 524288,
+        "seq_effective": 8192
+      }
+    },
+    {
+      "input": {
+        "layers": 61,
+        "family": "mla",
+        "latent_dim": 576,
+        "dtype": "bf16",
+        "batch": 32,
+        "seq_len": 8192
+      },
+      "expected": {
+        "bytes": 18421383168,
+        "GB": 18.4214,
+        "GiB": 17.1563,
+        "per_token_bytes": 70272,
+        "seq_effective": 8192
+      }
+    },
+    {
+      "input": {
+        "layers": 32,
+        "family": "gqa",
+        "q_heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "batch": 1,
+        "seq_len": 32768,
+        "sliding_window": 4096
+      },
+      "expected": {
+        "bytes": 536870912,
+        "GB": 0.5369,
+        "GiB": 0.5,
+        "per_token_bytes": 131072,
+        "seq_effective": 4096
+      }
+    },
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "batch": 7,
+        "seq_len": 32768,
+        "sliding_window": 4096,
+        "paging_block_tokens": 16,
+        "paging_overhead_fraction": 0.05
+      },
+      "expected": {
+        "bytes": 9901129728,
+        "GB": 9.9011,
+        "GiB": 9.2211,
+        "per_token_bytes": 327680,
+        "seq_effective": 4096
+      }
+    },
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "fp8",
+        "batch": 16,
+        "seq_len": 4096
+      },
+      "expected": {
+        "bytes": 10737418240,
+        "GB": 10.7374,
+        "GiB": 10.0,
+        "per_token_bytes": 163840,
+        "seq_effective": 4096
+      }
+    }
+  ],
+  "maxbatch": [
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "seq_len": 4096,
+        "kv_budget_bytes": 21474836480
+      },
+      "expected": {
+        "max_batch": 16
+      }
+    },
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "seq_len": 32768,
+        "sliding_window": 4096,
+        "kv_budget_bytes": 21474836480
+      },
+      "expected": {
+        "max_batch": 16
+      }
+    },
+    {
+      "input": {
+        "layers": 80,
+        "family": "gqa",
+        "q_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype": "bf16",
+        "seq_len": 32768,
+        "sliding_window": 4096,
+        "paging_block_tokens": 16,
+        "paging_overhead_fraction": 0.05,
+        "kv_budget_bytes": 9901129728
+      },
+      "expected": {
+        "max_batch": 7
+      }
+    }
+  ],
+  "errors": [
+    {
+      "kind": "weights",
+      "input": {
+        "params": 1000,
+        "tied_embedding_params": -1
+      }
+    },
+    {
+      "kind": "weights",
+      "input": {
+        "params": 1000,
+        "tied_embedding_params": 1001
+      }
+    },
+    {
+      "kind": "kv",
+      "input": {
+        "layers": 32,
+        "family": "gqa",
+        "q_heads": 32,
+        "kv_heads": 6,
+        "head_dim": 128
+      }
+    },
+    {
+      "kind": "kv",
+      "input": {
+        "layers": 32,
+        "family": "gqa",
+        "q_heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "sliding_window": -1
+      }
+    },
+    {
+      "kind": "kv",
+      "input": {
+        "layers": 32,
+        "family": "gqa",
+        "q_heads": 0,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    }
+  ]
+}

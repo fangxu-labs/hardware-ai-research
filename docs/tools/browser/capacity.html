@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型容量计算器（浏览器版）— 方序硬件与 AI 技术研究中心</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  label { display: block; margin: .5rem 0 .1rem; font-weight: 600; }
+  input, select { width: 100%; padding: .4rem; font-size: 1rem; box-sizing: border-box; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
+  button { margin-top: 1rem; padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+  pre { background: #f6f6f6; padding: .8rem; overflow-x: auto; white-space: pre-wrap; }
+  .err { color: #b00020; font-weight: 600; }
+  .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: .6rem .8rem; }
+  .note { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>模型容量计算器（浏览器版）</h1>
+<p class="note">无后端、无网络请求：全部计算在本页的 <code>capacity.js</code> 中完成，与 Python 版
+<code>tools/capacity.py</code> 同公式、同校验、同单位（GB = 10<sup>9</sup> 字节，GiB = 2<sup>30</sup> 字节）。
+一致性由 <code>tools/browser/test_consistency.js</code> 通过共享测试验证。
+公式与误差说明见《<a href="../calculators/">容量计算器文档</a>》。</p>
+
+<h2>1. 权重容量</h2>
+<div class="grid">
+  <div><label for="w-params">参数量 P</label><input id="w-params" type="number" value="70000000000" min="1" step="1"></div>
+  <div><label for="w-dtype">存储精度</label><select id="w-dtype">
+    <option value="fp32">FP32（4 字节/参数）</option><option value="bf16" selected>BF16（2）</option>
+    <option value="fp16">FP16（2）</option><option value="fp8">FP8（1）</option>
+    <option value="int8">INT8（1）</option><option value="int4">INT4（0.5）</option>
+    <option value="nf4">NF4（0.5）</option></select></div>
+  <div><label for="w-meta">量化元数据占比 m（0–0.99）</label><input id="w-meta" type="number" value="0" min="0" max="0.99" step="0.01"></div>
+  <div><label for="w-tied">tied embedding 参数量（无则 0）</label><input id="w-tied" type="number" value="0" min="0" step="1"></div>
+</div>
+<button id="w-run" type="button">计算权重</button>
+<pre id="w-out">—</pre>
+
+<h2>2. KV Cache</h2>
+<div class="grid">
+  <div><label for="k-family">注意力架构</label><select id="k-family">
+    <option value="mha">MHA</option><option value="gqa" selected>GQA</option>
+    <option value="mqa">MQA</option><option value="mla">MLA</option></select></div>
+  <div><label for="k-layers">层数 L</label><input id="k-layers" type="number" value="80" min="1" step="1"></div>
+  <div><label for="k-q">query 头数</label><input id="k-q" type="number" value="64" min="0" step="1"></div>
+  <div><label for="k-kv">KV 头数</label><input id="k-kv" type="number" value="8" min="0" step="1"></div>
+  <div><label for="k-dim">head_dim</label><input id="k-dim" type="number" value="128" min="0" step="1"></div>
+  <div><label for="k-latent">MLA latent_dim（仅 MLA）</label><input id="k-latent" type="number" value="576" min="0" step="1"></div>
+  <div><label for="k-dtype">KV 精度</label><select id="k-dtype">
+    <option value="bf16" selected>BF16（2 字节/元素）</option><option value="fp16">FP16（2）</option><option value="fp8">FP8（1）</option></select></div>
+  <div><label for="k-window">滑动窗口（0 = 无窗口）</label><input id="k-window" type="number" value="0" min="0" step="1"></div>
+  <div><label for="k-batch">batch</label><input id="k-batch" type="number" value="16" min="1" step="1"></div>
+  <div><label for="k-seq">保留序列长 S</label><input id="k-seq" type="number" value="4096" min="1" step="1"></div>
+  <div><label for="k-block">分页块大小（0 = 不分页）</label><input id="k-block" type="number" value="0" min="0" step="1"></div>
+  <div><label for="k-frac">分页开销比例</label><input id="k-frac" type="number" value="0" min="0" step="0.01"></div>
+</div>
+<button id="k-run" type="button">计算 KV Cache</button>
+<pre id="k-out">—</pre>
+
+<h2>3. 组合足迹（权重 + KV + 激活 + 预留）</h2>
+<p class="note">组合计算自动读取当前权重、KV Cache、激活和预留参数，给出容量预算结论。
+只看权重是否能装下 ≠ 能部署。</p>
+<div class="grid">
+  <div><label for="c-act">激活（字节）</label><input id="c-act" type="number" value="0" min="0" step="1"></div>
+  <div><label for="c-res">运行时预留（字节）</label><input id="c-res" type="number" value="2000000000" min="0" step="1"></div>
+  <div><label for="c-vram">显存预算（字节）</label><input id="c-vram" type="number" value="80000000000" min="1" step="1"></div>
+</div>
+<button id="c-run" type="button">计算组合足迹</button>
+<pre id="c-out">—</pre>
+<p class="warn">注意：80 GB（十进制）= 80,000,000,000 字节；80 GiB = 85,899,345,920 字节。
+填预算时请以 <code>nvidia-smi</code> 可见的实际可用字节数为准，不要只填“80GB”。</p>
+
+<script src="capacity.js"></script>
+<script>
+(function () {
+  var C = window.HarCapacity;
+  function num(id) {
+    var raw = document.getElementById(id).value, v = Number(raw);
+    if (raw.trim() === "" || !Number.isFinite(v)) throw new Error("请输入有效数字：" + id);
+    if (["w-meta","k-frac"].indexOf(id) < 0 && !Number.isSafeInteger(v)) throw new Error("请输入安全范围内的整数：" + id);
+    return v;
+  }
+  function show(id, obj) { document.getElementById(id).textContent = JSON.stringify(obj, null, 2); }
+  function fail(id, e) { document.getElementById(id).innerHTML = ""; document.getElementById(id).textContent = "错误：" + e.message; document.getElementById(id).className = "err"; }
+  function ok(id) { document.getElementById(id).className = ""; }
+  var lastW = null, lastK = null;
+  document.getElementById("w-run").addEventListener("click", function () {
+    try {
+      lastW = C.weightBytes({ params: num("w-params"), dtype: document.getElementById("w-dtype").value,
+        metadataFraction: num("w-meta"), tiedEmbeddingParams: num("w-tied") });
+      ok("w-out"); show("w-out", lastW);
+    } catch (e) { lastW = null; fail("w-out", e); }
+  });
+  document.getElementById("k-run").addEventListener("click", function () {
+    try {
+      var spec = { layers: num("k-layers"), family: document.getElementById("k-family").value,
+        qHeads: num("k-q"), kvHeads: num("k-kv"), headDim: num("k-dim"),
+        latentDim: num("k-latent"), dtype: document.getElementById("k-dtype").value,
+        slidingWindow: num("k-window") };
+      lastK = C.kvBytes(spec, num("k-batch"), num("k-seq"),
+        { pagingBlockTokens: num("k-block"), pagingOverheadFraction: num("k-frac") });
+      lastK.spec = spec;
+      ok("k-out"); show("k-out", lastK);
+    } catch (e) { lastK = null; fail("k-out", e); }
+  });
+  document.getElementById("c-run").addEventListener("click", function () {
+    try {
+      document.getElementById("w-run").click();
+      document.getElementById("k-run").click();
+      if (!lastW || !lastK) throw new Error("请修正权重或 KV Cache 输入");
+      var act = num("c-act"), reserve = num("c-res"), budget = num("c-vram");
+      if (act < 0 || reserve < 0 || budget <= 0) throw new Error("激活及预留不得为负，显存预算必须为正");
+      var total = lastW.bytes + lastK.bytes + act + reserve;
+      if (!Number.isSafeInteger(total)) throw new Error("组合容量超出安全整数范围");
+      var out = { total: C.formatSizes(total), weights: C.formatSizes(lastW.bytes),
+        kv_cache: C.formatSizes(lastK.bytes), activations: C.formatSizes(num("c-act")),
+        runtime_reserved: C.formatSizes(num("c-res")),
+        fits_in_budget: total <= budget, headroom_bytes: budget - total };
+      ok("c-out"); show("c-out", out);
+    } catch (e) { fail("c-out", e); }
+  });
+})();
+</script>
+</body>
+</html>
