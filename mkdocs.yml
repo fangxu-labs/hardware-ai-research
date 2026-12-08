@@ -13,7 +13,16 @@ plugins:
 nav:
   - 首页: index.md
   - 知识体系: knowledge/index.md
-  - 学习路径: academy/index.md
+  - 学习学院:
+      - 学习路线: academy/index.md
+      - 零基础学习者: academy/foundation.md
+      - IT 运维工程师: academy/operations.md
+      - AI 工程师: academy/ai-engineering.md
+      - 算力架构师: academy/architecture.md
+      - 技术售前: academy/presales.md
+      - 研究与研发人员: academy/researcher.md
+      - 企业管理者: academy/management.md
+  - 企业解决方案: solutions/index.md
   - 全球资料: sources.md
   - 硬件统一目录: hardware/index.md
   - 模型统一目录: models/index.md
