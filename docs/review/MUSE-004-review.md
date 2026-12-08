@@ -42,8 +42,8 @@
 
 ## 校验脚本与 CI
 
-- 新增 `scripts/check_catalogs.py`：校验两个 JSON 可解析、数量 ≥20/≥10、ID 唯一、license 均为 link-only、每条记录至少一条来源、硬件不与 PR #8 重名；模型与 PR #8 同版本只报警告。
-- `check.yml` 新增 `python scripts/check_catalogs.py` 一步。
+- 新增 `scripts/check_catalogs.py`：校验两个 JSON 可解析、数量 ≥20/≥10、ID 唯一、license 均为 link-only、每条记录至少一条来源、硬件不与 PR #8 重名；模型与 PR #8 同版本只报警告。脚本已随本 PR 提交并在本地通过（见下文）。
+- `check.yml` 的一步新增（`python scripts/check_catalogs.py`）**未随本 PR 提交**：Muse 的 GitHub App 无 `workflow` 权限，API 写入 `.github/workflows/` 返回 403（与 MUSE-001 同一限制）。该行在本地分支 `muse-004/p2-research` 的 commit `96a0421` 中已改好，需 ChatGPT 或所有者以有权限的方式补入，否则 CI 不会运行新校验。
 
 ## 测试证据（2026-12-08，Python 3.12.3）
 
