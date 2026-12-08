@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "title",
+    "url",
+    "type",
+    "version",
+    "focus",
+    "checked_on",
+    "status",
+    "access",
+    "rights"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SRC-[0-9]+$"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^K(0[1-9]|1[0-2])$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "type": {
+      "enum": [
+        "course",
+        "book",
+        "official",
+        "benchmark",
+        "standard",
+        "paper",
+        "source-code",
+        "community",
+        "industry",
+        "video"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "focus": {
+      "type": "string"
+    },
+    "checked_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ]
+    },
+    "access": {
+      "type": "string"
+    },
+    "rights": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

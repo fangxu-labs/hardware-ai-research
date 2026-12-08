@@ -1,0 +1,17 @@
+site_name: 方序｜硬件与 AI 技术研究中心
+site_url: https://fangxu-labs.github.io/hardware-ai-research/
+repo_url: https://github.com/fangxu-labs/hardware-ai-research
+repo_name: fangxu-labs/hardware-ai-research
+theme:
+  name: material
+  language: zh
+plugins:
+  - search:
+      lang: [zh, en]
+nav:
+  - 首页: index.md
+  - 知识体系: knowledge/index.md
+  - 学习路径: academy/index.md
+  - 全球资料: sources.md
+  - 研究课题: research/roofline.md
+  - 工具中心: tools/index.md

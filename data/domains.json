@@ -1,0 +1,74 @@
+[
+  {
+    "id": "K01",
+    "title": "数学与计算机基础",
+    "scope": "线性代数、概率、优化、算法、数字电路、编译",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K02",
+    "title": "半导体与芯片",
+    "scope": "制程、EDA、封装、Chiplet、设计制造",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K03",
+    "title": "处理器与计算架构",
+    "scope": "CPU、GPU、NPU、TPU、FPGA、ASIC、ISA",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K04",
+    "title": "内存与存储",
+    "scope": "DDR、HBM、GDDR、CXL、NVMe、分布式存储",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K05",
+    "title": "网络与通信",
+    "scope": "Ethernet、IB、RDMA、RoCE、DPU、光通信",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K06",
+    "title": "服务器与数据中心",
+    "scope": "整机、BMC、液冷、供电、机柜、智算中心",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K07",
+    "title": "系统软件与计算生态",
+    "scope": "Linux、虚拟化、容器、CUDA、ROCm、CANN、算子",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K08",
+    "title": "AI 理论",
+    "scope": "机器学习、深度学习、Transformer、强化学习",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K09",
+    "title": "全球模型与模型工程",
+    "scope": "LLM、MoE、多模态、训练、量化、推理、评测",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K10",
+    "title": "AI 应用与平台",
+    "scope": "RAG、Agent、MCP、平台、安全",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K11",
+    "title": "性能研究与实验",
+    "scope": "Roofline、Benchmark、调优、复现",
+    "status": "taxonomy-draft"
+  },
+  {
+    "id": "K12",
+    "title": "产业与商业",
+    "scope": "厂商、产品、价格、供应链、采购、方案",
+    "status": "taxonomy-draft"
+  }
+]

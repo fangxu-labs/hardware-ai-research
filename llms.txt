@@ -1,0 +1,7 @@
+# Fangxu Hardware & AI Research
+
+> P1-R01 initial knowledge system, not a completed release. Read source evidence and status before relying on claims.
+
+- [Governance](https://github.com/fangxu-labs/hardware-ai-research/blob/main/GOVERNANCE.md)
+- [Source registry](https://github.com/fangxu-labs/hardware-ai-research/blob/main/sources/registry.json)
+- [Knowledge map](https://github.com/fangxu-labs/hardware-ai-research/blob/main/docs/knowledge/index.md)
