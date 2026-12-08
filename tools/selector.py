@@ -29,16 +29,14 @@ Verdicts
 ---------
 * INFEASIBLE -- capacity: weights + KV + reserve do not fit VRAM.
 * INFEASIBLE -- bound: even the Roofline upper bound misses the SLO.
-  No measurement can rescue this card for this workload.
+  Conditional on the simplified model; verify assumptions first.
 * UNDECIDABLE -- passes at peak bandwidth, fails at the achievable
   fraction: the answer depends on a measurement you do not have.
 * SURVIVOR -- passes both bounds, ranked by cost per 1M tokens at
   the achievable bound. Still requires a measured TPOT before any
   purchase; the selector says so in the output.
 
-Cost is computed at the achievable bound, which is an *upper* bound
-on throughput, hence a *lower* bound on cost per token: the real
-cost per token will be higher. The output says this explicitly.
+Cost is a scenario estimate at assumed bandwidth, not an unconditional lower bound. Performance scope: dense synchronous decode, one full weight read per step. All verdicts are conditional on these assumptions.
 """
 
 from __future__ import annotations
@@ -94,8 +92,11 @@ class Workload:
     # Activations + runtime reserve in bytes (conservative estimate).
     activations_bytes: int = 0
     runtime_reserved_bytes: int = 0
+    model_family: str = "dense"
 
     def __post_init__(self) -> None:
+        if self.model_family != "dense":
+            raise ValueError("selector supports dense synchronous decode only; MoE requires a separate active-parameter and traffic model")
         if self.batch <= 0 or self.seq_len <= 0:
             raise ValueError("batch and seq_len must be positive")
         if self.slo_tpot_ms <= 0:
@@ -147,12 +148,11 @@ def evaluate(candidate: GPUCandidate, workload: Workload) -> dict:
                      candidate.bandwidth_tbps * candidate.achievable_fraction
                      * intensity)
     ach_tok_s = ach_tflops * 1e12 / flops_per_token if flops_per_token else 0.0
-    tpot_peak_ms = 1000.0 / bound_tok_s if bound_tok_s else float("inf")
-    tpot_ach_ms = 1000.0 / ach_tok_s if ach_tok_s else float("inf")
+    tpot_peak_ms = 1000.0 * workload.batch / bound_tok_s if bound_tok_s else float("inf")
+    tpot_ach_ms = 1000.0 * workload.batch / ach_tok_s if ach_tok_s else float("inf")
     bottleneck = ("bandwidth" if candidate.bandwidth_tbps * intensity < peak_tflops
                   else "compute")
-    # Cost per 1M tokens at the achievable bound: a LOWER bound on
-    # real cost (throughput here is an upper bound).
+    # Scenario cost per 1M tokens at assumed bandwidth.
     cost_per_million = (candidate.price_per_hour_usd / (ach_tok_s * 3600)
                         * 1_000_000) if ach_tok_s else float("inf")
     max_batch = max_batch_for_kv(workload.kv, seq_len=workload.seq_len,
@@ -169,7 +169,7 @@ def evaluate(candidate: GPUCandidate, workload: Workload) -> dict:
         verdict = "INFEASIBLE -- bound"
         reason = (f"even the Roofline upper bound ({tpot_peak_ms:.2f} ms/token) "
                   f"misses the SLO ({workload.slo_tpot_ms} ms/token); "
-                  f"no measurement can rescue this card")
+                  f"under the simplified dense full-weight-read assumptions; verify before excluding hardware")
     elif tpot_ach_ms > workload.slo_tpot_ms:
         verdict = "UNDECIDABLE"
         reason = (f"passes at peak bandwidth ({tpot_peak_ms:.2f} ms/token) "
@@ -198,9 +198,8 @@ def evaluate(candidate: GPUCandidate, workload: Workload) -> dict:
         "tpot_bound_ms_peak": round(tpot_peak_ms, 2),
         "tpot_bound_ms_achievable": round(tpot_ach_ms, 2),
         "achievable_fraction_assumed": candidate.achievable_fraction,
-        "cost_per_million_tokens_usd_lower_bound": round(cost_per_million, 4),
-        "cost_note": ("Lower bound only: bound throughput is an upper "
-                      "bound, so real cost per token will be higher."),
+        "cost_per_million_tokens_usd_scenario": round(cost_per_million, 4),
+        "cost_note": ("Scenario estimate at assumed bandwidth, not an unconditional cost lower bound; measure throughput and utilization."),
     }
 
 
@@ -210,12 +209,11 @@ def select(candidates: list, workload: Workload) -> dict:
     Returns all evaluations plus the survivor ranking (cheapest
     cost-per-1M-tokens at the achievable bound first) and the
     elimination summary. An empty survivor list is a result, not
-    an error: it means the workload as stated cannot be bought
-    into existence at any listed price.
+    an error: measure undecidable candidates and verify assumptions.
     """
     rows = [evaluate(c, workload) for c in candidates]
     survivors = [r for r in rows if r["verdict"] == "SURVIVOR"]
-    survivors.sort(key=lambda r: r["cost_per_million_tokens_usd_lower_bound"])
+    survivors.sort(key=lambda r: r["cost_per_million_tokens_usd_scenario"])
     undecidable = [r for r in rows if r["verdict"] == "UNDECIDABLE"]
     infeasible = [r for r in rows if r["verdict"].startswith("INFEASIBLE")]
     return {
@@ -231,6 +229,5 @@ def select(candidates: list, workload: Workload) -> dict:
         "recommendation": (
             ("Measure TPOT on the cheapest survivor before buying: "
              + survivors[0]["gpu"]) if survivors else
-            ("No survivor: relax the SLO, shrink batch/seq, quantise, "
-             "or add VRAM -- see the per-GPU reasons above.")),
+            ("Measure TPOT on undecidable candidates before changing requirements: " + ", ".join(r["gpu"] for r in undecidable) if undecidable else "No candidate passes the simplified model; verify assumptions before changing requirements.")),
     }
