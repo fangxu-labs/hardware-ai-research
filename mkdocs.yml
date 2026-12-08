@@ -16,6 +16,11 @@ nav:
   - 学习路径: academy/index.md
   - 全球资料: sources.md
   - 研究课题: research/roofline.md
+  - 模型量化: research/quantization.md
+  - 注意力与 KV Cache: research/attention-kv.md
+  - 统一内存推理: research/unified-memory-inference.md
+  - 实验 EXP-001: research/experiment-dgx-spark-001.md
+  - 创新课题：带宽感知准入: research/innovation-unified-memory-scheduling.md
   - 技术反例: research/counterexample-decode.md
   - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
@@ -24,3 +29,4 @@ nav:
   - 独立评审 MUSE-001: review/MUSE-001-review.md
   - 独立评审 MUSE-002: review/MUSE-002-review.md
   - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md
+  - 独立复验 MUSE-003: review/MUSE-003-review.md
