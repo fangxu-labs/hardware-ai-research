@@ -1,6 +1,6 @@
 # 全球资料索引
 
-2026-12-08。仅链接与独立说明。M2 表示资料入口状态，不表示全文研究或掌握。许可证列为来源条款线索，NOASSERTION 表示待核验；所有来源当前均仅链接，不授权转载。滚动入口并非冻结版本。
+2026-12-08。仅链接与独立说明。M2 为资料入口状态；NOASSERTION 为待核验，不是公有领域。所有来源当前仅链接。滚动入口不等于冻结版本。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -35,3 +35,11 @@
 | SRC-0029 | K09 | [Qwen2.5-7B-Instruct config.json](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb/config.json) · d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb | 模型配置、层数及隐藏维度；不是权重文件 | NOASSERTION（待核验） |
 | SRC-0030 | K07 | [llama.cpp model format documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md) · dynamic master observed 2026-12-08 | GGUF 格式要求；引擎版本待实验冻结 | NOASSERTION（待核验） |
 | SRC-0031 | K11 | [llama-bench README](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md) · dynamic master observed 2026-12-08 | 合成 prompt processing 与 token generation 性能测试；非端到端 TTFT | NOASSERTION（待核验） |
+| SRC-0032 | K03 | [NVIDIA HGX H100/H200/B200 reference architecture: GPU specifications](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components) · dynamic; Table 1 observed 2026-12-08 | SXM 单卡内存、带宽及八卡节点规格 | NOASSERTION（待核验） |
+| SRC-0033 | K03 | [AMD Instinct MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html) · MI300X product page observed 2026-12-08 | HBM3 容量与标称带宽 | NOASSERTION（待核验） |
+| SRC-0034 | K03 | [AMD Radeon RX 7900 XTX specifications](https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html) · RX 7900 XTX product page observed 2026-12-08 | GDDR6、物理带宽与缓存有效带宽区别 | NOASSERTION（待核验） |
+| SRC-0035 | K03 | [Intel Gaudi 3 announcement](https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html) · 2024 announcement | Gaudi 3 HBM2e 容量及带宽；不采纳营销性能排序 | NOASSERTION（待核验） |
+| SRC-0036 | K09 | [Qwen2.5-72B-Instruct config.json](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/f073433cb484002b27d7a84e8bce1c7435e14a1c/config.json) · f073433cb484002b27d7a84e8bce1c7435e14a1c | 冻结模型配置、注意力结构及位置编码配置 | NOASSERTION（待核验） |
+| SRC-0037 | K09 | [DeepSeek-V2 config.json](https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/d7341000df4bf20ca2b0935b29c929305e7ece6e/config.json) · d7341000df4bf20ca2b0935b29c929305e7ece6e | 冻结 MLA、专家与层数配置 | NOASSERTION（待核验） |
+| SRC-0038 | K09 | [Qwen2.5-7B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) · dynamic card observed 2026-12-08 | 发布者模型说明和 Apache-2.0 标签 | NOASSERTION（待核验） |
+| SRC-0039 | K09 | [Qwen2.5-72B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct) · dynamic card observed 2026-12-08 | 发布者模型说明及 Qwen 专用许可标签 | NOASSERTION（待核验） |
