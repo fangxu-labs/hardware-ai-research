@@ -33,6 +33,15 @@ nav:
   - Dense 与 MoE: research/dense-vs-moe.md
   - 高速互联: research/interconnects.md
   - Prefill 与 Decode: research/prefill-decode-batching.md
+  - CPU 指令集与微架构: research/cpu-instruction-sets.md
+  - 半导体制程与先进封装: research/semiconductor-process-packaging.md
+  - CUDA、ROCm、CANN 计算生态: research/compute-ecosystems.md
+  - Transformer 计算与源码分析: research/transformer-computation-source.md
+  - 大模型预训练与分布式训练: research/pretraining-distributed.md
+  - SFT、LoRA、QLoRA 与强化学习: research/finetuning-rl.md
+  - TP、PP、DP、EP 与集群通信: research/parallelism-communication.md
+  - 主流推理引擎架构: research/inference-engines.md
+  - 企业算力选型与 TCO: research/enterprise-selection-tco.md
   - 技术反例: research/counterexample-decode.md
   - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
@@ -43,3 +52,4 @@ nav:
   - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md
   - 独立复验 MUSE-003: review/MUSE-003-review.md
   - 独立评审 MUSE-004: review/MUSE-004-review.md
+  - 独立验收 MUSE-005: review/MUSE-005-review.md

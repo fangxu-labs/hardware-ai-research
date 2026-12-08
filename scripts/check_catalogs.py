@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Validate the MUSE-004 hardware and model catalogs (data/*.json).
+"""Validate the hardware and model catalogs (data/*.json).
+
+Covers the MUSE-004 files (data/hardware.json, data/models.json) and the
+PR #8 files merged via PR #10 (data/hardware/catalog.json,
+data/models/catalog.json).
 
 Checks, all without network access:
-- both files parse as JSON lists;
-- at least 20 hardware records and 10 model records;
+- all four files parse as JSON lists;
+- data/hardware.json >= 20 records, data/models.json >= 30 records;
 - record IDs are unique within each file;
-- every record has a link-only license;
-- every filled spec group has at least one source entry;
-- no record duplicates a ChatGPT P2-R01 (PR #8) product/model by name
-  (dedup is done later by product ID / model version / source URL;
-  this guard only catches an accidental re-add);
+- every record in the MUSE-004 files has a link-only license and at
+  least one source entry;
+- no product-name overlap between the two hardware files, and no
+  model-name overlap between the two model files except the three
+  known same-version duplicates (warned, not failed);
+- valid-spec hardware identities across both hardware files >= 50
+  (a record counts when it carries at least one numeric spec:
+  memory size/bandwidth/bus width, compute, or TDP);
 - null fields are counted and reported (not an error).
 
 Exit 0 on pass, 1 on failure. Run from the repo root.
@@ -20,12 +27,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Products/models already catalogued by ChatGPT P2-R01 (PR #8, 85b823a).
-PR8_HARDWARE_NAMES = {
-    "DGX Spark (GB10)", "H100 SXM", "H200 SXM", "B200 SXM",
-    "MI300X", "RX 7900 XTX", "Gaudi 3",
-}
-PR8_MODEL_NAMES = {
+# Models in data/models/catalog.json that data/models.json also carries
+# as independently verified duplicates (same version; dedup later by
+# model version). Warned, not failed.
+KNOWN_MODEL_DUP_NAMES = {
     "Qwen2.5-7B-Instruct", "Qwen2.5-72B-Instruct", "DeepSeek-V2",
 }
 
@@ -35,23 +40,39 @@ def load(rel):
         return json.load(f)
 
 
+def hw_has_spec(r):
+    m, c = r["memory"], r["compute"]
+    return any([m["size_gb"], m["bandwidth_gb_s"], m["bus_width_bits"],
+                c["fp16_tflops"], c["bf16_tflops"], c["fp8_tflops"],
+                c["int8_tops"], r["tdp_w"]])
+
+
+def cat_has_spec(r):
+    return r.get("memory_gb") is not None or r.get("bandwidth_gb_s") is not None
+
+
 def main():
     errors = []
     hw = load("data/hardware.json")
     md = load("data/models.json")
+    hw_cat = load("data/hardware/catalog.json")
+    md_cat = load("data/models/catalog.json")
 
     if not isinstance(hw, list) or len(hw) < 20:
-        errors.append("hardware: need >= 20 records, got %s"
+        errors.append("hardware.json: need >= 20 records, got %s"
                       % (len(hw) if isinstance(hw, list) else type(hw)))
-    if not isinstance(md, list) or len(md) < 10:
-        errors.append("models: need >= 10 records, got %s"
+    if not isinstance(md, list) or len(md) < 30:
+        errors.append("models.json: need >= 30 records, got %s"
                       % (len(md) if isinstance(md, list) else type(md)))
 
-    for label, rows, id_key in (("hardware", hw, "id"),
-                                ("models", md, "id")):
-        ids = [r.get(id_key) for r in rows]
+    for label, rows in (("hardware.json", hw), ("models.json", md),
+                        ("hardware/catalog.json", hw_cat),
+                        ("models/catalog.json", md_cat)):
+        ids = [r.get("id") for r in rows]
         if len(set(ids)) != len(ids):
             errors.append("%s: duplicate IDs" % label)
+
+    for label, rows in (("hardware.json", hw), ("models.json", md)):
         for r in rows:
             lic = r.get("license")
             if isinstance(lic, dict):
@@ -63,29 +84,50 @@ def main():
                            r.get("license_note", "").startswith("link-only"))
             if not ok_link:
                 errors.append("%s %s: license reuse is not link-only"
-                              % (label, r.get(id_key)))
+                              % (label, r.get("id")))
             if not r.get("sources"):
-                errors.append("%s %s: no sources" % (label, r.get(id_key)))
+                errors.append("%s %s: no sources" % (label, r.get("id")))
 
-    for r in hw:
-        if r.get("product") in PR8_HARDWARE_NAMES:
-            errors.append("hardware %s duplicates PR #8 product %r"
-                          % (r.get("id"), r.get("product")))
+    for r in hw_cat:
+        if not r.get("source_id") or not r.get("evidence"):
+            errors.append("hardware/catalog.json %s: missing source_id/evidence"
+                          % r.get("id"))
+    for r in md_cat:
+        if not r.get("source_ids"):
+            errors.append("models/catalog.json %s: missing source_ids"
+                          % r.get("id"))
+
+    hw_names = {r["product"].casefold() for r in hw}
+    for r in hw_cat:
+        if r["name"].casefold() in hw_names:
+            errors.append("hardware %s duplicates hardware.json product %r"
+                          % (r.get("id"), r.get("name")))
+    md_names = {r["name"] for r in md}
+    for r in md_cat:
+        if r["name"] in md_names and r["name"] not in KNOWN_MODEL_DUP_NAMES:
+            errors.append("models/catalog.json %s duplicates models.json %r"
+                          % (r.get("id"), r.get("name")))
     for r in md:
-        if r.get("name") in PR8_MODEL_NAMES:
-            # These three are independently verified duplicates, kept
-            # deliberately; the later unification step dedups by model
-            # version. Report as a warning, not an error.
-            print("WARN: model %s duplicates PR #8 model %r "
+        if r.get("name") in KNOWN_MODEL_DUP_NAMES:
+            print("WARN: model %s duplicates catalog.json model %r "
                   "(independent verification; dedup later)"
                   % (r.get("id"), r.get("name")))
+
+    valid_specs = (sum(1 for r in hw if hw_has_spec(r)) +
+                   sum(1 for r in hw_cat if cat_has_spec(r)))
+    if valid_specs < 50:
+        errors.append("valid-spec hardware identities: need >= 50, got %d"
+                      % valid_specs)
 
     nulls = 0
     for rows in (hw, md):
         for r in rows:
             nulls += sum(1 for v in r.values() if v is None)
-    print("hardware: %d records; models: %d records; top-level nulls: %d"
-          % (len(hw), len(md), nulls))
+    print("hardware.json: %d records; hardware/catalog.json: %d records; "
+          "valid-spec identities: %d"
+          % (len(hw), len(hw_cat), valid_specs))
+    print("models.json: %d records; models/catalog.json: %d records; "
+          "top-level nulls: %d" % (len(md), len(md_cat), nulls))
     if errors:
         for e in errors:
             print("FAIL:", e)

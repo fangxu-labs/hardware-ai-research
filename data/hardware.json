@@ -1435,5 +1435,1524 @@
       "reuse": "link-only"
     },
     "notes": "Loongson product page (loongson.cn/product/show?id=26): 64-bit LA664 core, LoongArch, 128/256-bit vector, 4 physical / 8 logical cores, 2.0-2.5GHz, 2x 72-bit DDR4-3200 controllers with ECC, 1x HyperTransport 3.0, typical power 38W@2.5GHz, FP double-precision peak 240 GFlops. Datasheet V1.5 Table 7.2 gives TDP Max Power by variant: LS3A6000-HV 80W, BLL 85W, LL 60W, M 30W; tdp_w=80 is the HV (standard 2.5GHz desktop) variant — typical power (~38W) is NOT the TDP. No maximum memory capacity is stated on the product page or datasheet, so size_gb is null (system-configurable, no fixed size). No rated memory bandwidth figure is stated; the vendor launch news reports a Stream measured bandwidth over 42GB/s, but that is a benchmark result, not a rated spec, so bandwidth_gb_s is null. The 240 GFlops figure is FP64 double-precision, not FP16/BF16/FP8/INT8, so it is not mapped into compute fields (all null). Launch 2023-11: vendor launch news dated Nov 28, 2023 (3A6000 released at the Nov 28, 2023 product launch conference); note the news page itself failed to open directly (network/DNS error on browser.open) and the date is taken from the loongson.cn search-result excerpt for that URL — treat as to be re-confirmed by direct page read if the assembler requires it."
+  },
+  {
+    "architecture": "Hopper",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 756.5,
+      "fp16_tflops": 756.5,
+      "fp8_tflops": 1513,
+      "int8_tops": 1513
+    },
+    "id": "HW-0023",
+    "interconnect": "NVLink bridge (600 GB/s), PCIe Gen5 x16 (128 GB/s)",
+    "launch": "2022-03",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 2000,
+      "bus_width_bits": 5120,
+      "size_gb": 80,
+      "type": "HBM2e"
+    },
+    "notes": "PCIe variant (distinct from H100 SXM already in the catalog and from H100 NVL 94GB). Dense compute = datasheet sparse figures halved (footnote: 'Shown with sparsity. Specifications 1/2 lower without sparsity'): FP16/BF16 1513 | 756.5, FP8 3026 | 1513, INT8 3026 | 1513. TDP 350W is the top of the datasheet '300-350W (configurable)' range. Datasheet lists NVLink 600GB/s (bridge) and PCIe Gen5 128GB/s; this is NOT the 900GB/s NVLink of the SXM variant. Known discrepancy flagged: the NVIDIA H100 whitepaper v1.04 table gives the PCIe variant 2039 GB/s memory bandwidth (1593 MHz DDR x 5120-bit), while the Feb23 datasheet rounds it to 2TB/s; this record uses the datasheet 2000. The datasheet PDF itself is NVIDIA's document; it was read as a verbatim copy hosted by Cisco because no NVIDIA-hosted copy of this datasheet surfaced in search (see batch-A.log). The current NVIDIA H100 product page no longer lists the PCIe 80GB variant (only SXM and NVL), so PCIe-specific figures come from the Feb23 datasheet, not the live page.",
+    "process_nm": 4,
+    "product": "H100 PCIe 80GB",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf",
+        "version": "NVIDIA H100 Tensor Core GPU Datasheet, Feb23 (2569583), specifications table (H100 PCIe column)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.type",
+        "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "version": "NVIDIA Hopper Architecture In-Depth (developer blog): H100 PCIe, 80GB HBM2e, 5 HBM2e stacks, 10 512-bit memory controllers"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bus_width_bits",
+        "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
+        "version": "NVIDIA Hopper Architecture In-Depth (developer blog): H100 PCIe, 10 512-bit memory controllers (= 5120-bit)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf",
+        "version": "NVIDIA H100 Tensor Core GPU Datasheet, Feb23 (2569583), specifications table (H100 PCIe column)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf",
+        "version": "NVIDIA H100 Tensor Core GPU Datasheet, Feb23 (2569583), specifications table (H100 PCIe column)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf",
+        "version": "NVIDIA H100 Tensor Core GPU Datasheet, Feb23 (2569583), specifications table (H100 PCIe column)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/data-center/h100.html",
+        "version": "H100 product page (Hopper architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6239f3cbb3aed33ec5670d40/",
+        "version": "NVIDIA press release, March 22, 2022 (GTC 2022): H100 built on TSMC 4N process"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6239f3cbb3aed33ec5670d40/",
+        "version": "NVIDIA press release, March 22, 2022 (GTC 2022): H100 announced; SXM and PCIe form factors"
+      }
+    ],
+    "tdp_w": 350,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Ada Lovelace",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 121,
+      "fp16_tflops": 121,
+      "fp8_tflops": 242.5,
+      "int8_tops": 242.5
+    },
+    "id": "HW-0024",
+    "interconnect": "PCIe Gen4 x16 (64 GB/s)",
+    "launch": "2023-03",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 300,
+      "bus_width_bits": null,
+      "size_gb": 24,
+      "type": "GDDR6"
+    },
+    "notes": "Dense compute = product-page sparse figures halved (footnote: 'Shown with sparsity. Specifications are one-half lower without sparsity'): FP16/BF16 242 | 121, FP8 485 | 242.5, INT8 485 | 242.5. Process TSMC 4N (Ada architecture, custom TSMC 4N process). unknown: memory.bus_width_bits — not confirmed; 192-bit appears only in a developer-forum deviceQuery dump and partner-hosted copies of the L4 whitepaper, not on the NVIDIA L4 product page or in an NVIDIA-hosted L4 datasheet. Announced March 21, 2023 (GTC 2023).",
+    "process_nm": 4,
+    "product": "L4",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-au/data-center/l4/",
+        "version": "L4 product page, Product Specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.type",
+        "url": "https://docs.nvidia.com/vgpu/sizing/virtual-workstation/latest/gpus-vws.html",
+        "version": "NVIDIA RTX vWS Sizing Guide, Table 1: L4 24GB GDDR6 with ECC"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/en-au/data-center/l4/",
+        "version": "L4 product page, Product Specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/en-au/data-center/l4/",
+        "version": "L4 product page, Product Specifications (Max TDP 72W)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/en-au/data-center/l4/",
+        "version": "L4 product page, Product Specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-au/data-center/l4/",
+        "version": "L4 product page (Ada Lovelace architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf",
+        "version": "NVIDIA Ada GPU Architecture whitepaper v2.02 (TSMC 4N process)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-and-Google-Cloud-Deliver-Powerful-New-Generative-AI-Platform-Built-on-the-New-L4-GPU-and-Vertex-AI/default.aspx",
+        "version": "NVIDIA press release, March 21, 2023 (GTC 2023): newly launched L4 GPU"
+      }
+    ],
+    "tdp_w": 72,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Ampere",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 125,
+      "fp16_tflops": 125,
+      "fp8_tflops": null,
+      "int8_tops": 250
+    },
+    "id": "HW-0025",
+    "interconnect": "PCIe Gen4 x16 (64 GB/s)",
+    "launch": "2021-04",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 600,
+      "bus_width_bits": 384,
+      "size_gb": 24,
+      "type": "GDDR6"
+    },
+    "notes": "Dense compute from product-page 'dense | sparse' pairs: BF16/FP16 125 | 250, INT8 250 | 500 (asterisk = with sparsity). unknown: compute.fp8_tflops — not confirmed; Ampere has no FP8 Tensor Core path and NVIDIA lists none for A10. Process Samsung 8N (GA102 whitepaper; A10 is GA102-890). Announced April 12, 2021 (GTC 2021). A10 product-page and datasheet values were verified from the nvidia.com search-result text because direct page opens were rate-limited (429) at verification time (see batch-A.log).",
+    "process_nm": 8,
+    "product": "A10",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/",
+        "version": "A10 product page, Technical Specifications and Features"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/datasheet-new/nvidia-a10-datasheet.pdf",
+        "version": "NVIDIA A10 Datasheet (specifications table)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bus_width_bits",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf",
+        "version": "NVIDIA A10 Product Brief PB-10415-001_v04, March 2022, Table 2 (Memory bus width 384 bits)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/",
+        "version": "A10 product page, Technical Specifications and Features"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/",
+        "version": "A10 product page, Technical Specifications and Features (Max TDP 150W)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/",
+        "version": "A10 product page, Technical Specifications and Features (PCIe Gen4 64GB/s)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/",
+        "version": "A10 product page (Ampere architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf",
+        "version": "NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0 (Samsung 8nm 8N NVIDIA Custom Process); A10 GPU SKU is GA102-890 per A10 Product Brief Table 1"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://rss.globenewswire.com/fr/news-release/2021/04/12/2208492/0/en/NVIDIA-and-Global-Computer-Makers-Launch-Industry-Standard-Enterprise-Server-Platforms-for-AI.html",
+        "version": "NVIDIA press release, April 12, 2021 (GTC 2021): A10 announced today"
+      }
+    ],
+    "tdp_w": 150,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Ada Lovelace",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": 728.5,
+      "int8_tops": null
+    },
+    "id": "HW-0026",
+    "interconnect": "PCIe Gen4 x16; no NVLink",
+    "launch": "2022-09",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 960,
+      "bus_width_bits": 384,
+      "size_gb": 48,
+      "type": "GDDR6"
+    },
+    "notes": "Full product name is NVIDIA RTX 6000 Ada Generation. Tensor performance 1457.0 TFLOPS is FP8 with sparsity (datasheet footnote 4: 'Effective FP8 teraFLOPS (TFLOPS) using the new sparsity feature'), so dense FP8 = 1457.0 / 2 = 728.5. unknown: compute.fp16_tflops, compute.bf16_tflops, compute.int8_tops — not confirmed; the datasheet lists only single-precision (91.1 TFLOPS), RT Core (210.6 TFLOPS) and the single FP8 tensor figure, and the product page specs table lists no per-precision tensor figures, so no FP16/BF16/INT8 rate is filled (not derived from CUDA/Tensor core counts). Process TSMC 4N (Ada architecture). Announced Sep 20, 2022 (GTC 2022); available December 2022. Datasheet values were verified from the nvidia.com search-result text because the direct datasheet open was rate-limited (429) at verification time (see batch-A.log).",
+    "process_nm": 4,
+    "product": "RTX 6000 Ada",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bus_width_bits",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications (Memory interface 384-bit)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications (Tensor performance 1457.0 TFLOPS, footnote 4)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications (Total board power 300W)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications (System interface PCIe 4.0 x16; NVLink: No)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+        "version": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623) (Ada Lovelace architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf",
+        "version": "NVIDIA Ada GPU Architecture whitepaper v2.02 (TSMC 4N process)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6329dafaed6ae51f13c89be9/",
+        "version": "NVIDIA press release, Sep 20, 2022 (GTC 2022): RTX 6000 announced; shipping from Q4 / available December"
+      }
+    ],
+    "tdp_w": 300,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Ampere",
+    "category": "soc",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": 137.5
+    },
+    "id": "HW-0027",
+    "interconnect": "Unified memory",
+    "launch": "2021-11",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 204.8,
+      "bus_width_bits": 256,
+      "size_gb": 64,
+      "type": "LPDDR5"
+    },
+    "notes": "System-on-module (Orin SoC: Ampere GPU with 2048 CUDA cores / 64 Tensor Cores + 12-core Arm Cortex-A78AE CPU + 2x NVDLA v2.0 + PVA). Memory is on-module unified memory shared by CPU, GPU and DLA — 64GB is the whole-module capacity, not dedicated GPU VRAM. INT8: brief Table 1 headline is 275 TOPS (INT8) for the module; the brief's sparsity section states sparsity doubles Tensor Core throughput and NVIDIA's developer blog lists 275 SPARSE | 138 DENSE, so dense INT8 = 275 / 2 = 137.5 (blog rounds dense to 138). Note the GPU alone is 'up to 170 Sparse TOPs of INT8 Tensor compute' per the brief — the 275 figure is module-level (GPU + DLA). tdp_w 60 is the top of the brief's configurable 15W-60W power range, not a fixed TDP. Announced Nov 9, 2021 at 200 TOPS; the 64GB figure was updated to 275 TOPS in brief v1.1 (March 2022); module/developer kit shipped Q1 2022. unknown: compute.fp16_tflops, compute.bf16_tflops, compute.fp8_tflops — not confirmed; the brief gives only FP32 CUDA compute (5.3 TFLOPS) and INT8 TOPS, no FP16/BF16/FP8 rates. unknown: process_nm — not confirmed; no NVIDIA primary source found stating the Orin SoC process node.",
+    "process_nm": null,
+    "product": "Jetson AGX Orin 64GB",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022, Table 1"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bus_width_bits",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022, Table 1 (64GB 256-bit LPDDR5)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022, Table 1 (AI Performance 275 TOPS INT8) and GPU section (sparsity doubles throughput)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://developer.nvidia.com/blog/delivering-server-class-performance-at-the-edge-with-nvidia-jetson-orin/",
+        "version": "NVIDIA developer blog: Jetson AGX Orin 64GB, 275 SPARSE | 138 DENSE INT8 TOPS"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022, Table 1 (Power 15W-60W)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022 (Orin SoC system-on-module; CPU/GPU/DLA share on-module LPDDR5)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+        "version": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022 (Orin SoC with Ampere architecture GPU)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://developer.nvidia.com/blog/nvidia-jetson-agx-orin-charts-new-path-for-edge-ai-and-robotics",
+        "version": "NVIDIA developer blog, published 2021-11-09 (GTC Nov 2021): Jetson AGX Orin announced today"
+      }
+    ],
+    "tdp_w": 60,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Ampere",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": 154.85,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0028",
+    "interconnect": "NVLink 3 (112.5 GB/s bidirectional), PCIe Gen4 x16",
+    "launch": "2020-10",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 768,
+      "bus_width_bits": 384,
+      "size_gb": 48,
+      "type": "GDDR6"
+    },
+    "notes": "Tensor performance 309.7 TFLOPS is with sparsity (datasheet footnote 8: 'Effective teraFLOPS (TFLOPS) using the new sparsity feature'), so dense FP16 = 309.7 / 2 = 154.85. unknown: compute.bf16_tflops — not confirmed; the datasheet gives a single aggregate tensor figure and no separate BF16 rate (not inferred from FP16 even though Ampere BF16 runs at the FP16 rate). unknown: compute.int8_tops — not confirmed; no INT8 rate in the datasheet (the 309.7 figure is FP16 TFLOPS, not INT8 TOPS). unknown: compute.fp8_tflops — not confirmed; Ampere has no FP8 Tensor Core path. Process Samsung 8N (GA102 whitepaper V2.0, updated with RTX A6000 information). Announced Oct 5, 2020 (GTC Oct 2020); available mid-December 2020.",
+    "process_nm": 8,
+    "product": "RTX A6000",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bus_width_bits",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications (Memory interface 384-bit)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications (Tensor performance 309.7 TFLOPS, footnote 8)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications (Total board power 300W)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications (NVLink bandwidth 112.5 GB/s bidirectional; System interface PCIe 4.0 x16)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
+        "version": "NVIDIA RTX A6000 Datasheet, MAY22 (Ampere architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf",
+        "version": "NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0, updated with RTX A6000 information (Samsung 8nm 8N NVIDIA Custom Process; full GA102 = 10752 CUDA cores / 336 Tensor Cores)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://blogs.nvidia.com/blog/2020/10/05/nvidia-ampere-pro-graphics/",
+        "version": "NVIDIA blog, Oct 5, 2020: RTX A6000 and A40 announced; A6000 available mid-December 2020"
+      }
+    ],
+    "tdp_w": 300,
+    "vendor": "NVIDIA"
+  },
+  {
+    "architecture": "Apple M3",
+    "category": "soc",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0029",
+    "interconnect": "Unified memory",
+    "launch": "2023-10",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 400,
+      "bus_width_bits": null,
+      "size_gb": 128,
+      "type": null
+    },
+    "notes": "Top-end configuration: up to 16-core CPU (12 performance + 4 efficiency), up to 40-core GPU, 16-core Neural Engine; 400GB/s applies to the 16-core CPU / 40-core GPU configuration (the 14-core CPU / 30-core GPU configuration is 300GB/s). Memory is unified memory shared by CPU and GPU — 128GB is the maximum unified-memory configuration (base 36GB; 48/64/96/128GB options by configuration), not dedicated GPU VRAM. Apple states 3-nanometer technology for the M3 family, hence process_nm 3. unknown: compute.fp16_tflops, compute.bf16_tflops, compute.fp8_tflops, compute.int8_tops — not confirmed; Apple publishes no TFLOPS/TOPS figures for M3 Max. unknown: tdp_w — not confirmed; Apple publishes no TDP for M3 Max. unknown: memory.type — not confirmed; Apple calls it only 'unified memory' and the sources read contain no Apple statement of LPDDR5X (cf. M4 Max record). unknown: memory.bus_width_bits — not confirmed; Apple publishes no bus width. Newsroom and support-page values were verified from the apple.com search-result text because direct page opens failed (browser service errors) at verification time (see batch-A.log).",
+    "process_nm": 3,
+    "product": "Apple M3 Max",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.size_gb",
+        "url": "https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+        "version": "Press release 30 October 2023 (M3 Max supports up to 128GB of unified memory)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.bandwidth_gb_s",
+        "url": "https://support.apple.com/en-us/117736",
+        "version": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs (M3 Max with 16-core CPU and 40-core GPU: 400GB/s memory bandwidth)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://www.apple.com/business/docs/site/Whats_New_for_Business.pdf",
+        "version": "What's New for Business, October 2023 (M3 family: industry-leading 3-nanometer process technology)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+        "version": "Press release 30 October 2023 (M3 Max: 92 billion transistors, up to 16-core CPU, 40-core GPU)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+        "version": "Press release 30 October 2023 (unified memory architecture)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+        "version": "Press release 30 October 2023"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Apple"
+  },
+  {
+    "architecture": "CDNA 3",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 980.6,
+      "fp16_tflops": 980.6,
+      "fp8_tflops": 1960,
+      "int8_tops": 1960
+    },
+    "id": "HW-0030",
+    "interconnect": "Infinity Fabric (8 links, 128 GB/s each); PCIe 5.0 x16",
+    "launch": "2023-12-06",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 5300,
+      "bus_width_bits": 8192,
+      "size_gb": 128,
+      "type": "HBM3"
+    },
+    "notes": "Dense values; sparsity values (2x) excluded. APU: 24 Zen 4 CPU cores + 228 CDNA 3 CUs, 128 GB unified HBM3 shared by CPU/GPU. TDP 550W (760W peak, liquid cooling). process_nm null: 5nm compute + 6nm IOD, single value not applicable.",
+    "process_nm": null,
+    "product": "MI300A",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+        "version": "product page (crawled 2026-11-26)"
+      }
+    ],
+    "tdp_w": 550,
+    "vendor": "AMD"
+  },
+  {
+    "architecture": "CDNA",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 92.3,
+      "fp16_tflops": 184.6,
+      "fp8_tflops": null,
+      "int8_tops": 92.3
+    },
+    "id": "HW-0031",
+    "interconnect": "Infinity Fabric (3 links, 92 GB/s each); PCIe 4.0 x16",
+    "launch": "2020-11-16",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 1200,
+      "bus_width_bits": 4096,
+      "size_gb": 32,
+      "type": "HBM2"
+    },
+    "notes": "First-gen CDNA; no FP8 support (fp8 null). TDP 300W peak. Bandwidth 1.2 TB/s per product page (AMD brief lists up to 1228.8 GB/s).",
+    "process_nm": 7,
+    "product": "MI100",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html",
+        "version": "product page (crawled 2026-11-26)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html",
+        "version": "product page (crawled 2026-11-26)"
+      }
+    ],
+    "tdp_w": 300,
+    "vendor": "AMD"
+  },
+  {
+    "architecture": "Zen 4",
+    "category": "cpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0032",
+    "interconnect": "PCIe 5.0 x128",
+    "launch": "2022-11-10",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 460.8,
+      "bus_width_bits": null,
+      "size_gb": 6144,
+      "type": "DDR5"
+    },
+    "notes": "96 cores / 192 threads, 384 MB L3. compute all null: AMD publishes no TFLOPS for CPUs. memory.size_gb 6144 = 6 TB max DDR5-4800 support (per AMD brief; maximum, system config decides). process_nm null: not stated on product page. cTDP 320-400W, default 360W.",
+    "process_nm": null,
+    "product": "EPYC 9654",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html",
+        "version": "product page (crawled 2026-11-28)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://docs.amd.com/api/khub/documents/gAcnCLJStNQa51UHS_mwyg/content",
+        "version": "AMD EPYC Cloudera performance brief, Sep 2023"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html",
+        "version": "product page (crawled 2026-11-28)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html",
+        "version": "product page (crawled 2026-11-28)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html",
+        "version": "product page (crawled 2026-11-28)"
+      }
+    ],
+    "tdp_w": 360,
+    "vendor": "AMD"
+  },
+  {
+    "architecture": "Sapphire Rapids HBM",
+    "category": "cpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0033",
+    "interconnect": "PCIe 5.0, up to 80 lanes; CXL 1.1; UPI up to 16 GT/s",
+    "launch": "2023-01",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": 4096,
+      "type": "DDR5"
+    },
+    "notes": "Top SKU of the Max Series (up to 56 cores/112 threads per Intel overview). memory.size_gb 4096 = 4 TB max DDR5 support (maximum, system config decides). On-package HBM2e is 64 GB/socket, up to ~1 TB/s per Intel (rounded figure, not entered as bandwidth_gb_s; bandwidth_gb_s is null: the DDR5 figure 307.2 GB/s would be derived (8ch x DDR5-4800 x 8 B), not stated by Intel). compute all null: Intel publishes no TFLOPS for this CPU. TDP 350 W is the Max Series ceiling stated by Intel (family-level).",
+    "process_nm": 10,
+    "product": "Xeon Max 9480",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.intel.com/content/www/us/en/products/compare.html?productIds=232597,232592,232594,232595,232596",
+        "version": "Intel ARK Compare Products, Xeon CPU Max Series (9480: Max Memory Size 4 TB; DDR5 4800 MT/s 1DPC / 4400 2DPC; 8 channels; Max HBM 64 GB; Lithography Intel 7; Launch Q1'23)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html",
+        "version": "Intel Xeon Scalable processor Max Series technical overview (HBM: up to 64 GB HBM2e per socket, up to 1 TB/s BW; DDR5 up to 8 channels, 4800 MT/s 1DPC)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html",
+        "version": "Intel Xeon Scalable processor Max Series technical overview, Table 1 (TDP up to 350 W, Max Series column)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html",
+        "version": "Intel Xeon Scalable processor Max Series technical overview, Table 1 (80 PCIe lanes with Flex Bus/CXL, PCIe Gen 5.0; UPI up to 16 GT/s)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://download.intel.com/newsroom/archive/2025/en-us-2023-01-10-intel-launches-4th-gen-xeon-scalable-processors-max-series-cpus.pdf",
+        "version": "Intel newsroom press release, Jan 10, 2023 (Xeon CPU Max Series, code-named Sapphire Rapids HBM; 64 GB HBM2e on package)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html",
+        "version": "Intel Xeon Scalable processor Max Series technical overview, Table 1 (Die Size 10nm enhanced SuperFin); ARK compare lists Lithography Intel 7"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://download.intel.com/newsroom/archive/2025/en-us-2023-01-10-intel-launches-4th-gen-xeon-scalable-processors-max-series-cpus.pdf",
+        "version": "Intel newsroom press release, Jan 10, 2023 (Xeon CPU Max Series introduced)"
+      }
+    ],
+    "tdp_w": 350,
+    "vendor": "Intel"
+  },
+  {
+    "architecture": null,
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0034",
+    "interconnect": null,
+    "launch": "2022-10",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": 16,
+      "type": null
+    },
+    "notes": "Thin record. Intel ARK spec table is JS-rendered: text fetch of the ARK page returned only the header/title, so GDDR6 / 256-bit / 560 GB/s / 225 W TBP / PCIe 4.0 x16 / FP16 138 TFLOPS could not be verified from an Intel-hosted source in this batch and are left null (they appear only in press reproductions of Intel's launch table). Verified from Intel-hosted pages: 16 GB (ARK page title) and Oct 12, 2022 launch. Re-verify against ARK in a live browser before using this record for decisions.",
+    "process_nm": null,
+    "product": "Arc A770 16GB",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory.size_gb",
+        "url": "https://ark.intel.com/content/www/us/en/ark/products/229151/intel-arc-a770-graphics.html",
+        "version": "Intel ARK, Intel Arc A770 Graphics (16GB) product specifications page (title confirms 16GB; spec table did not render in text fetch)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://game.intel.com/stories/intel-arc-graphics-release/",
+        "version": "Intel Gaming Access, Oct 12, 2022 (Arc A750 and A770 GPUs officially launch today, October 12th)"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Intel"
+  },
+  {
+    "architecture": "Armv8.2-A SVE",
+    "category": "cpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0035",
+    "interconnect": "Tofu Interconnect D (integrated, 6.8 GB/s per link)",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 1024,
+      "bus_width_bits": null,
+      "size_gb": 32,
+      "type": "HBM2"
+    },
+    "notes": "48 compute cores + 2-4 assistant cores; 1.8/2.0 GHz (FX700) or 2.2 GHz (FX1000/Fugaku). 32 GiB HBM2 is on-package integrated memory (4 stacks x 8 GiB), fixed, not expandable. compute all null: schema has no FP64 field; Fujitsu states DP peak 3.072 TFLOPS at 2.0 GHz (FX700) / 3.3792 at 2.2 GHz (FX1000). No TDP in Fujitsu catalogs read; launch date not stated in Fujitsu catalogs. FX700 nodes use InfiniBand EDR/HDR100 between nodes; TofuD is the on-chip interconnect.",
+    "process_nm": 7,
+    "product": "A64FX",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://info.archives.global.fujitsu/fr/imagesgig5/primehpc-fx700-datasheet-en.pdf",
+        "version": "FUJITSU Supercomputer PRIMEHPC FX700 Product Catalog (Copyright 2021): 32 GiB HBM2, 4 stacks; 1,024 GB/s; 48 cores; 1.8/2.0 GHz; DP peak 2.7648/3.072 TFLOPS"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://info.archives.global.fujitsu/fr/imagesgig5/primehpc-fx700-datasheet-en.pdf",
+        "version": "FUJITSU PRIMEHPC FX700 catalog: Armv8.2-A SVE, world's first CPU with SVE; 7nm process; 512-bit SIMD"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://info.archives.global.fujitsu/fr/imagesgig5/primehpc-fx700-datasheet-en.pdf",
+        "version": "FUJITSU PRIMEHPC FX700 catalog (state-of-the-art 7nm process)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/technology/research/events/isc21/primehpc-fx1000-fx700-a64fx-fugaku-en.pdf?sc_lang=en-001",
+        "version": "FUJITSU PRIMEHPC FX1000 catalog (Copyright 2020): Interconnect Tofu Interconnect D; A64FX datasheet section: TofuD 28 Gbps x 2 lanes x 10 ports, 6.8 GB/s per link; PCIe Gen3 16 lanes"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Fujitsu"
+  },
+  {
+    "architecture": "Ampere custom Arm v8.6+",
+    "category": "cpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0036",
+    "interconnect": "128 lanes PCIe Gen5",
+    "launch": "2023-05",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": 4096,
+      "type": "DDR5"
+    },
+    "notes": "192 single-threaded cores, 3.2 GHz. memory.size_gb 4096 = 4 TB max addressable (maximum, system config decides). bandwidth_gb_s null: 332.8 GB/s would be derived (8ch x DDR5-5200 x 8 B), not stated by Ampere. tdp_w null: Ampere publishes no per-SKU TDP (family range 200-400 W); the brief's 283 W is SPECrate usage power, not TDP. compute all null: Ampere publishes no TFLOPS; 2x128-bit SIMD supports FP16/BF16/INT8 but no rates given.",
+    "process_nm": 5,
+    "product": "AmpereOne A192-32X",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://amperecomputing.com/briefs/ampereone-family-product-brief",
+        "version": "AmpereOne Product Brief (8 channel DDR5 up to 5200; up to 4 TB addressable capacity; SKU table: A192-32X, 192 cores, 3.2 GHz)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "process_nm",
+        "url": "https://amperecomputing.com/briefs/ampereone-family-product-brief",
+        "version": "AmpereOne Product Brief (TSMC 5 nm Process)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://amperecomputing.com/briefs/ampereone-family-product-brief",
+        "version": "AmpereOne Product Brief (128 lanes PCIe 5.0 with 32 controllers)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://amperecomputing.com/press/ampere-unveils-processor-ampereone-192-cores",
+        "version": "Ampere press release, May 18, 2023 (AmpereOne family announced; up to 192 cores; 8 channels DDR5; 128 lanes PCIe Gen5; 5nm process)"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Ampere"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": 459,
+      "fp16_tflops": null,
+      "fp8_tflops": 459,
+      "int8_tops": null
+    },
+    "id": "HW-0037",
+    "interconnect": "ICI",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 2765,
+      "bus_width_bits": null,
+      "size_gb": 95,
+      "type": "HBM"
+    },
+    "notes": "官方文档表：单芯片 BF16 峰值 459 TFLOPS、FP8 峰值 459 TFLOPS、HBM 95 GiB、HBM 带宽 2765 GBps；ICI 双向带宽 1200 GBps，3D torus。官方文档页未单独列出 INT8 峰值，int8_tops 记 null，不按 2x BF16 推导；FP16 未单独列出，记 null；TDP 与制程官方文档未公布，记 null。算力为稠密峰值。",
+    "process_nm": null,
+    "product": "TPU v5p",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://cloud.google.com/tpu/docs/v5p",
+        "version": "TPU v5p | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://cloud.google.com/tpu/docs/v5p",
+        "version": "TPU v5p | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://cloud.google.com/tpu/docs/v5p",
+        "version": "TPU v5p | Google Cloud Documentation"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Google"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": 275,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": 275
+    },
+    "id": "HW-0038",
+    "interconnect": "ICI",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 1200,
+      "bus_width_bits": null,
+      "size_gb": 32,
+      "type": "HBM2"
+    },
+    "notes": "官方文档表原文：Peak compute per chip 275 teraflops (bf16 or int8)，即 BF16 与 INT8 共用同一峰值数字 275，故 bf16_tflops 与 int8_tops 均记 275；HBM2 32 GiB、1200 GBps；互连拓扑 3D mesh（可配为 3D torus）。官方给的是实测功耗 min/mean/max 90/170/192 W，不是 TDP，tdp_w 记 null；FP16、FP8 与制程官方文档未单独公布，记 null。算力为稠密峰值。",
+    "process_nm": null,
+    "product": "TPU v4",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://docs.cloud.google.com/tpu/docs/v4",
+        "version": "TPU v4 | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://docs.cloud.google.com/tpu/docs/v4",
+        "version": "TPU v4 | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://docs.cloud.google.com/tpu/docs/v4",
+        "version": "TPU v4 | Google Cloud Documentation"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Google"
+  },
+  {
+    "architecture": "NeuronCore-v3",
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": 667,
+      "fp16_tflops": 667,
+      "fp8_tflops": 1299,
+      "int8_tops": null
+    },
+    "id": "HW-0039",
+    "interconnect": "NeuronLink",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 2900,
+      "bus_width_bits": null,
+      "size_gb": 96,
+      "type": "HBM"
+    },
+    "notes": "AWS Neuron 官方架构文档：单芯片 8 个 NeuronCore-v3，1299 FP8 TFLOPS、667 BF16/FP16/TF32 TFLOPS（稠密；稀疏 2563 TFLOPS 不入本表）、96 GiB HBM、2.9 TB/s 带宽（记 2900 GB/s）；NeuronLink-v3 单芯片 1.28 TB/s。AWS Trainium 产品页（aws.amazon.com）亦列 667 FP16 TFLOPS、96GB HBM、2.9 TB/s，与 Neuron 文档一致；AWS Trn2 博客称单芯片 up to 1.3 PFLOPS 稠密 FP8，与 1299 一致（取精确值 1299）。INT8 峰值、TDP、制程官方未公布，记 null。",
+    "process_nm": null,
+    "product": "AWS Trainium2",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/about-neuron/arch/neuron-hardware/trainium2.html",
+        "version": "AWS Neuron Documentation v2.32.0 - Trainium2 Architecture"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/about-neuron/arch/neuron-hardware/trainium2.html",
+        "version": "AWS Neuron Documentation v2.32.0 - Trainium2 Architecture"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+        "version": "AWS Trainium product page - Trainium2 section"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/about-neuron/arch/neuron-hardware/trainium2.html",
+        "version": "AWS Neuron Documentation v2.32.0 - Trainium2 Architecture"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "AWS"
+  },
+  {
+    "architecture": "NeuronCore-v2",
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": 190,
+      "fp16_tflops": 190,
+      "fp8_tflops": 190,
+      "int8_tops": 380
+    },
+    "id": "HW-0040",
+    "interconnect": "NeuronLink",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 820,
+      "bus_width_bits": null,
+      "size_gb": 32,
+      "type": "HBM"
+    },
+    "notes": "AWS 官方博客单芯片规格：2 个 NeuronCore-v2，共 380 INT8 TOPS、190 FP16/BF16/cFP8/TF32 TFLOPS、47.5 FP32 TFLOPS；32 GB HBM、820 GB/s；NeuronLink 单设备 384 GB/s。fp8_tflops 记 190，口径为可配置 FP8（cFP8），与 FP16/BF16 共用同一 190 数字；FP32 不入本 schema。TDP 与制程官方未公布，记 null。算力为稠密峰值。",
+    "process_nm": null,
+    "product": "AWS Inferentia2",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/",
+        "version": "AWS Machine Learning Blog - AWS Inferentia2 builds on AWS Inferentia1"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/",
+        "version": "AWS Machine Learning Blog - AWS Inferentia2 builds on AWS Inferentia1"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/",
+        "version": "AWS Machine Learning Blog - AWS Inferentia2 builds on AWS Inferentia1"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "AWS"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0041",
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": null,
+      "type": "LPDDR5"
+    },
+    "notes": "Meta 官方博客（ai.meta.com，2024-04-10）正文可核实的部分：8x8 PE 网格、主频 1.35 GHz（v1 为 800 MHz）、功耗 90 W（v1 为 25 W）、LPDDR5 容量相对 v1 翻倍、片上 SRAM 翻倍、主机/加速器间 fabric 升级为 PCIe Gen5、机架系统最多 72 个加速器、稠密算力为 v1 的 3.5 倍、稀疏 7 倍。官方博客正文未给出算力 TFLOPS/TOPS 数值、内存容量 GB 数、内存带宽 GB/s、制程节点，故 compute 全 null、memory 容量与带宽 null、process_nm null；二手媒体转载的规格表（354 INT8 TOPS / 177 FP16 TFLOPS / 128 GB LPDDR5 / 204.8 GB/s / 5nm）按铁律不采用、不填数。Meta 后期将其命名为 MTIA 2i / MTIA 200（见 Meta MTIA 路线图博客），本条仍按任务指定名称 MTIA v2 入库。",
+    "process_nm": null,
+    "product": "Meta MTIA v2",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+        "version": "Our next generation Meta Training and Inference Accelerator - April 10, 2024"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp",
+        "url": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+        "version": "Our next generation Meta Training and Inference Accelerator - April 10, 2024"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+        "version": "Our next generation Meta Training and Inference Accelerator - April 10, 2024"
+      }
+    ],
+    "tdp_w": 90,
+    "vendor": "Meta"
+  },
+  {
+    "architecture": "Arm Neoverse V2",
+    "category": "cpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0042",
+    "interconnect": null,
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": null,
+      "type": "DDR5"
+    },
+    "notes": "CPU，无 AI 加速器算力口径，compute 全 null。AWS 官方博客：96 个 Neoverse V2 核心、每核 2 MB L2、12 条 DDR5-5600 通道。AWS 未公布单路（单芯片）内存容量上限，memory.size_gb 按任务要求记 null，不推导（实例级 1.5 TiB / 1536 GiB 为整机实例内存，不是单芯片容量）；内存带宽官方仅有相对表述（较 Graviton3 高 75%）与约数表述，未给精确 GB/s，bandwidth_gb_s 记 null。TDP、制程、互连官方未公布，记 null。",
+    "process_nm": null,
+    "product": "AWS Graviton4",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://aws.amazon.com/blogs/aws/join-the-preview-for-new-memory-optimized-aws-graviton4-powered-amazon-ec2-instances-r8g/",
+        "version": "AWS News Blog - Join the preview for new memory-optimized, AWS Graviton4-powered Amazon EC2 instances (R8g)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://aws.amazon.com/blogs/aws/join-the-preview-for-new-memory-optimized-aws-graviton4-powered-amazon-ec2-instances-r8g/",
+        "version": "AWS News Blog - Join the preview for new memory-optimized, AWS Graviton4-powered Amazon EC2 instances (R8g)"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "AWS"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": 256,
+      "fp8_tflops": null,
+      "int8_tops": 512
+    },
+    "id": "HW-0043",
+    "interconnect": null,
+    "launch": "2019-08",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": null,
+      "type": null
+    },
+    "notes": "Chip-level figures from Huawei's own launch release: FP16 256 TFLOPS, INT8 512 TOPS, max power 310 W (planned spec was 350 W), launched 2019-08-23. Dense values: the release states no sparse figures. unknown: architecture, process_nm, memory, interconnect — not stated in the release; widely reported values (Da Vinci architecture, TSMC 7nm, 32 GB HBM2, ~1,228 GB/s) appear only in secondary sources / conference decks, not on any huawei.com or ascend.huawei.com page found, so not used. Chip vs card distinction: the Atlas 300T card (model 9000) based on this chip is de-rated to 220 TFLOPS FP16 (280 TFLOPS Pro) per Huawei's Atlas 300T technical white paper; card figures were not used for the chip record.",
+    "process_nm": null,
+    "product": "Ascend 910",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.mindspore.cn/news/en/172",
+        "version": "Huawei press release 'Huawei Launches Ascend 910 and MindSpore', 2019-08-23 (republished on Huawei's MindSpore site; original huawei.com URL returns 404 as of 2026-12-08)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.mindspore.cn/news/en/172",
+        "version": "Huawei press release 'Huawei Launches Ascend 910 and MindSpore', 2019-08-23 (republished on Huawei's MindSpore site; original huawei.com URL returns 404 as of 2026-12-08)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://www.mindspore.cn/news/en/172",
+        "version": "Huawei press release 'Huawei Launches Ascend 910 and MindSpore', 2019-08-23 (republished on Huawei's MindSpore site; original huawei.com URL returns 404 as of 2026-12-08)"
+      }
+    ],
+    "tdp_w": 310,
+    "vendor": "Huawei"
+  },
+  {
+    "architecture": "MUSA 1st Gen",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0044",
+    "interconnect": "PCIe Gen3 x16",
+    "launch": "2022-03",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256,
+      "size_gb": 32,
+      "type": null
+    },
+    "notes": "Official product page lists only FP32 10.4 TFLOPS (4096 MUSA cores); the schema has no FP32 field, so compute is all null — no FP16/BF16/FP8/INT8 peak is published on the official page. Dual-chip design: the official white paper states MTT S2000 is built on the Sudi chip, contains two Sudi chips joined by an internal PCIe Switch, passive cooling, 150 W board power. Launch 2022-03 is the Sudi chip release month per the vendor white paper (the S2000 card was unveiled at Moore Threads' 2022-03-30 spring launch event; the product page itself states no date). unknown: memory.type, memory.bandwidth_gb_s — not on the official page; secondary sources conflict (LPDDR4X 136.5 GB/s vs GDDR6 448 GB/s), not used. unknown: process_nm — 12nm appears only in secondary sources, not used.",
+    "process_nm": null,
+    "product": "MTT S2000",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "architecture",
+        "url": "https://www.mthreads.com/product/S2000",
+        "version": "MTT S2000 product page, specifications section (mthreads.com)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.mthreads.com/product/S2000",
+        "version": "MTT S2000 product page, specifications table: 32GB, 256-bit (mthreads.com)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.mthreads.com/product/S2000",
+        "version": "MTT S2000 product page, specifications table: 150W (mthreads.com)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.mthreads.com/product/S2000",
+        "version": "MTT S2000 product page, specifications table: PCIe Gen3 (mthreads.com)"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://docs.mthreads.com/cloud-native/cloud-native-doc-online/history_version/v1.9.0/white_paper/",
+        "version": "Moore Threads product white paper (docs.mthreads.com): Sudi chip released 2022-03; MTT S2000 built on Sudi"
+      }
+    ],
+    "tdp_w": 150,
+    "vendor": "Moore Threads"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": null,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "id": "HW-0045",
+    "interconnect": "MetaXLink (2- or 4-card interconnect)",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null,
+      "size_gb": 64,
+      "type": null
+    },
+    "notes": "Official Chinese product name is 曦云C500; flagship PCIe full-height full-length dual-slot general-purpose GPU for training + inference, MXMACA software stack. Official page states 64 GB high-bandwidth memory but does not name the memory type (HBM2e appears only in secondary sources, not used) and gives no bandwidth, no TFLOPS/TOPS figures, no process node, no architecture name, and no launch date. unknown: architecture, process_nm, memory.type, memory.bandwidth_gb_s, memory.bus_width_bits, compute (all), launch — not published on the official product page. Secondary claims not used: FP32 15 TFLOPS / INT8 480 TOPS, XCORE 1.0 architecture, 2024-02 mass production.",
+    "process_nm": null,
+    "product": "MetaX C500",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.metax-tech.com/prod.html?cid=107&id=21",
+        "version": "曦云C500 product page (metax-tech.com): 64GB high-bandwidth memory"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.metax-tech.com/prod.html?cid=107&id=21",
+        "version": "曦云C500 product page (metax-tech.com): max power 350W"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://www.metax-tech.com/prod.html?cid=107&id=21",
+        "version": "曦云C500 product page (metax-tech.com): MetaXLink 2- or 4-card interconnect"
+      }
+    ],
+    "tdp_w": 350,
+    "vendor": "MetaX"
+  },
+  {
+    "architecture": null,
+    "category": "accelerator",
+    "compute": {
+      "bf16_tflops": 918,
+      "fp16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": 1836
+    },
+    "id": "HW-0046",
+    "interconnect": "ICI (800 GBps bidirectional per chip), 2D torus; host PCIe Gen5 x8",
+    "launch": null,
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 1638,
+      "bus_width_bits": null,
+      "size_gb": 32,
+      "type": "HBM"
+    },
+    "notes": "Google Cloud official TPU v6e (Trillium) documentation, read directly 2026-12-08: BF16 918 TFLOPS, INT8 1836 TOPS, HBM 32 GB, 1638 GBps per chip; ICI 800 GBps bidirectional, 2D torus. Dense values (no sparse figures published on the page). unknown: launch, tdp_w, process_nm — not on the documentation page. Backup record added by the coordinator to reach the 24-record target.",
+    "process_nm": null,
+    "product": "Google TPU v6e",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://cloud.google.com/tpu/docs/v6e",
+        "version": "TPU v6e | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://cloud.google.com/tpu/docs/v6e",
+        "version": "TPU v6e | Google Cloud Documentation"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "interconnect",
+        "url": "https://cloud.google.com/tpu/docs/v6e",
+        "version": "TPU v6e | Google Cloud Documentation"
+      }
+    ],
+    "tdp_w": null,
+    "vendor": "Google"
+  },
+  {
+    "architecture": "Ampere",
+    "category": "gpu",
+    "compute": {
+      "bf16_tflops": 165,
+      "fp16_tflops": 165,
+      "fp8_tflops": null,
+      "int8_tops": 330
+    },
+    "id": "HW-0047",
+    "interconnect": "PCIe Gen4 (64 GB/s), NVLink 3rd gen (200 GB/s)",
+    "launch": "2021-04",
+    "license": {
+      "identifier": "NOASSERTION",
+      "reuse": "link-only",
+      "status": "pending"
+    },
+    "memory": {
+      "bandwidth_gb_s": 933,
+      "bus_width_bits": null,
+      "size_gb": 24,
+      "type": "HBM2"
+    },
+    "notes": "NVIDIA A30 datasheet (APR21/MAR22) and product page, read 2026-12-08: FP16/BF16 Tensor Core 165 TFLOPS dense (330 sparse, marked *), INT8 330 TOPS dense (661 sparse); HBM2 24 GB, 933 GB/s; TDP 165 W; PCIe Gen4 64 GB/s, NVLink 200 GB/s. Dense values used. Launch 2021-04 per the April 2021 datasheet date. unknown: process_nm, memory.bus_width_bits — not in the datasheet. Backup record added by the coordinator to reach the 24-record target.",
+    "process_nm": null,
+    "product": "NVIDIA A30",
+    "sources": [
+      {
+        "checked_on": "2026-12-08",
+        "field": "compute",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-datasheet.pdf",
+        "version": "NVIDIA A30 Datasheet, APR21"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a30-gpu/",
+        "version": "A30 Tensor Core GPU product page, specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/en-eu/data-center/products/a30-gpu/",
+        "version": "A30 Tensor Core GPU product page, specifications"
+      },
+      {
+        "checked_on": "2026-12-08",
+        "field": "launch",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-datasheet.pdf",
+        "version": "NVIDIA A30 Datasheet, APR21"
+      }
+    ],
+    "tdp_w": 165,
+    "vendor": "NVIDIA"
   }
 ]
