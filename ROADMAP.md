@@ -7,3 +7,6 @@ P0 战略治理；P1 最小可用知识平台；P2 全面知识体系；P3 学�
 
 ## 当前
 P1-R01：治理、首批资料索引、初步知识地图、网站源文件、候审研究课题。尚未完成发布、实验、自动化和三 AI 评审。禁止将规划或目录计入教材、模型档案或实测数量。
+
+## P2-R01
+P1 已按所有者批准阶段性合入 main；V0.1.0 未发布。P2 首批候审硬件、模型及案例见 data/hardware/catalog.json、data/models/catalog.json、docs/research/model-fit-baseline.md。未执行真实实验。
