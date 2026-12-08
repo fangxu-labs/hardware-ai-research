@@ -84,13 +84,30 @@ class TestSelector(unittest.TestCase):
         self.assertEqual(r["total_footprint_bytes"], 78_368_709_120)
         self.assertGreaterEqual(r["max_batch_at_this_vram"], 4)
 
-    def test_cost_is_a_lower_bound_and_labelled(self):
+    def test_cost_is_a_scenario_and_labelled(self):
         r = evaluate(GPU_B, decode_workload(slo_tpot_ms=12.0))
-        self.assertIn("Lower bound only", r["cost_note"])
+        self.assertIn("Scenario estimate", r["cost_note"])
         # At achievable bound 150 tok/s, $1.5/h -> $2.78 per 1M tokens.
         self.assertAlmostEqual(
-            r["cost_per_million_tokens_usd_lower_bound"],
+            r["cost_per_million_tokens_usd_scenario"],
             1.5 / (150 * 3600) * 1_000_000, delta=0.01)
+
+    def test_batch_tpot_uses_per_sequence_rate(self):
+        from dataclasses import replace
+        wl = replace(decode_workload(5.0), batch=16)
+        r = evaluate(GPU_A, wl)
+        self.assertAlmostEqual(r["tpot_bound_ms_peak"], 7.0, places=2)
+        self.assertEqual(r["verdict"], "INFEASIBLE -- bound")
+
+    def test_undecidable_not_a_rejection(self):
+        out = select([GPU_A, GPU_B], decode_workload(5.0))
+        self.assertIn("Measure TPOT on undecidable", out["recommendation"])
+        self.assertIn("GPU-B", out["recommendation"])
+
+    def test_moe_not_supported_in_performance_model(self):
+        from dataclasses import replace
+        with self.assertRaises(ValueError):
+            replace(decode_workload(), model_family="moe")
 
     def test_invalid_inputs_rejected(self):
         with self.assertRaises(ValueError):

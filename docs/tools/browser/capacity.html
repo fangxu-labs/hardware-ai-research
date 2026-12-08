@@ -21,7 +21,7 @@
 <h1>模型容量计算器（浏览器版）</h1>
 <p class="note">无后端、无网络请求：全部计算在本页的 <code>capacity.js</code> 中完成，与 Python 版
 <code>tools/capacity.py</code> 同公式、同校验、同单位（GB = 10<sup>9</sup> 字节，GiB = 2<sup>30</sup> 字节）。
-一致性由 <code>tools/browser/test_consistency.js</code> 在 CI 外验证。
+一致性由 <code>tools/browser/test_consistency.js</code> 通过共享测试验证。
 公式与误差说明见《<a href="../calculators/">容量计算器文档</a>》。</p>
 
 <h2>1. 权重容量</h2>
@@ -60,7 +60,7 @@
 <pre id="k-out">—</pre>
 
 <h2>3. 组合足迹（权重 + KV + 激活 + 预留）</h2>
-<p class="note">先算出上面两项，再填激活与预留、显存预算，给出“能否装下”的组合结论。
+<p class="note">组合计算自动读取当前权重、KV Cache、激活和预留参数，给出容量预算结论。
 只看权重是否能装下 ≠ 能部署。</p>
 <div class="grid">
   <div><label for="c-act">激活（字节）</label><input id="c-act" type="number" value="0" min="0" step="1"></div>
@@ -76,7 +76,12 @@
 <script>
 (function () {
   var C = window.HarCapacity;
-  function num(id) { var v = Number(document.getElementById(id).value); return v; }
+  function num(id) {
+    var raw = document.getElementById(id).value, v = Number(raw);
+    if (raw.trim() === "" || !Number.isFinite(v)) throw new Error("请输入有效数字：" + id);
+    if (["w-meta","k-frac"].indexOf(id) < 0 && !Number.isSafeInteger(v)) throw new Error("请输入安全范围内的整数：" + id);
+    return v;
+  }
   function show(id, obj) { document.getElementById(id).textContent = JSON.stringify(obj, null, 2); }
   function fail(id, e) { document.getElementById(id).innerHTML = ""; document.getElementById(id).textContent = "错误：" + e.message; document.getElementById(id).className = "err"; }
   function ok(id) { document.getElementById(id).className = ""; }
@@ -102,9 +107,13 @@
   });
   document.getElementById("c-run").addEventListener("click", function () {
     try {
-      if (!lastW || !lastK) throw new Error("请先分别算出第 1 项权重与第 2 项 KV Cache");
-      var total = lastW.bytes + lastK.bytes + num("c-act") + num("c-res");
-      var budget = num("c-vram");
+      document.getElementById("w-run").click();
+      document.getElementById("k-run").click();
+      if (!lastW || !lastK) throw new Error("请修正权重或 KV Cache 输入");
+      var act = num("c-act"), reserve = num("c-res"), budget = num("c-vram");
+      if (act < 0 || reserve < 0 || budget <= 0) throw new Error("激活及预留不得为负，显存预算必须为正");
+      var total = lastW.bytes + lastK.bytes + act + reserve;
+      if (!Number.isSafeInteger(total)) throw new Error("组合容量超出安全整数范围");
       var out = { total: C.formatSizes(total), weights: C.formatSizes(lastW.bytes),
         kv_cache: C.formatSizes(lastK.bytes), activations: C.formatSizes(num("c-act")),
         runtime_reserved: C.formatSizes(num("c-res")),
