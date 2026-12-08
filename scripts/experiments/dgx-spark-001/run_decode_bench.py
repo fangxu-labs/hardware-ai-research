@@ -121,6 +121,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true",
                     help="print commands and config, run nothing")
     args = ap.parse_args()
+    # P1-R04: retired candidate protocol; no hardware execution until a corrected protocol is reviewed.
+    print('BLOCKED: EXP-001 protocol revision required (GGUF / GPU offload / metric semantics). See docs/research/experiment-dgx-spark-001.md.', file=sys.stderr)
+    return 2
 
     if not os.path.exists(args.model):
         print(f"model file not found: {args.model}", file=sys.stderr)

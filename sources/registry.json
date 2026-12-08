@@ -10,7 +10,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "CC-BY-NC-SA-4.0",
+      "status": "publisher-policy-identified",
+      "evidence_url": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+      "reviewed_on": "2026-12-08",
+      "scope": "站点通用条款；第三方例外需逐项检查",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0002",
@@ -23,7 +31,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0003",
@@ -36,7 +52,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0004",
@@ -49,7 +73,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0005",
@@ -62,7 +94,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "Apache-2.0",
+      "status": "publisher-policy-identified",
+      "evidence_url": "https://huggingface.co/learn/llm-course/en/chapter1/1",
+      "reviewed_on": "2026-12-08",
+      "scope": "课程许可声明；第三方例外另核验",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0006",
@@ -75,7 +115,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0007",
@@ -88,7 +136,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0008",
@@ -101,7 +157,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0009",
@@ -114,7 +178,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0010",
@@ -127,7 +199,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0011",
@@ -140,7 +220,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0012",
@@ -153,7 +241,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0013",
@@ -166,7 +262,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "入口在线核验；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "CC-BY-NC-SA-4.0",
+      "status": "publisher-policy-identified",
+      "evidence_url": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+      "reviewed_on": "2026-12-08",
+      "scope": "站点通用条款；历史版本及第三方例外需逐项检查",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0014",
@@ -179,7 +283,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0015",
@@ -192,7 +304,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "CC-BY-4.0",
+      "status": "publisher-policy-identified",
+      "evidence_url": "https://github.com/riscv/riscv-isa-manual",
+      "reviewed_on": "2026-12-08",
+      "scope": "项目当前许可；特定历史快照及例外仍须核验",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0016",
@@ -205,7 +325,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0017",
@@ -218,7 +346,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0018",
@@ -231,7 +367,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0019",
@@ -244,7 +388,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0020",
@@ -257,7 +409,15 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   },
   {
     "id": "SRC-0021",
@@ -270,6 +430,224 @@
     "checked_on": "2026-12-08",
     "status": "M2",
     "access": "ChatGPT 在线核验来源入口及主题；未逐章审核",
-    "rights": "link-only; underlying rights retained"
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0022",
+    "domain": "K09",
+    "title": "FP8 Formats for Deep Learning",
+    "url": "https://arxiv.org/abs/2209.05433v2",
+    "type": "paper",
+    "version": "v2, 2022-09-29",
+    "focus": "E4M3/E5M2 编码及低精度训练",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0023",
+    "domain": "K09",
+    "title": "Recipes for Pre-training LLMs with MXFP8",
+    "url": "https://arxiv.org/abs/2506.08027v2",
+    "type": "paper",
+    "version": "v2, 2025-08-18",
+    "focus": "块级缩放、转换策略及训练质量",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0024",
+    "domain": "K09",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "url": "https://arxiv.org/abs/2305.14314v1",
+    "type": "paper",
+    "version": "v1, 2023-05-23",
+    "focus": "NF4、双重量化及低内存微调",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0025",
+    "domain": "K08",
+    "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "url": "https://arxiv.org/abs/2305.13245v3",
+    "type": "paper",
+    "version": "v3, 2023-12-23",
+    "focus": "GQA 与 MHA 检查点继续训练",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0026",
+    "domain": "K08",
+    "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+    "url": "https://arxiv.org/abs/1911.02150v1",
+    "type": "paper",
+    "version": "v1, 2019-11-06",
+    "focus": "MQA 共享 KV 头与解码带宽",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0027",
+    "domain": "K09",
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "url": "https://arxiv.org/abs/2405.04434v5",
+    "type": "paper",
+    "version": "v5, 2024-06-19",
+    "focus": "MLA、MoE、原始模型技术报告",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0028",
+    "domain": "K06",
+    "title": "NVIDIA DGX Spark Hardware Overview",
+    "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "type": "official",
+    "version": "dynamic page observed 2026-12-08",
+    "focus": "128GB 统一内存、官方 273 GB/s 标称带宽",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0029",
+    "domain": "K09",
+    "title": "Qwen2.5-7B-Instruct config.json",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb/config.json",
+    "type": "official",
+    "version": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+    "focus": "模型配置、层数及隐藏维度；不是权重文件",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0030",
+    "domain": "K07",
+    "title": "llama.cpp model format documentation",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md",
+    "type": "source-code",
+    "version": "dynamic master observed 2026-12-08",
+    "focus": "GGUF 格式要求；引擎版本待实验冻结",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0031",
+    "domain": "K11",
+    "title": "llama-bench README",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md",
+    "type": "source-code",
+    "version": "dynamic master observed 2026-12-08",
+    "focus": "合成 prompt processing 与 token generation 性能测试；非端到端 TTFT",
+    "checked_on": "2026-12-08",
+    "status": "M2",
+    "access": "原始入口或摘要及版本信息在线核验；全文及具体论断仍需复核",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
+      "reuse": "link-only"
+    }
   }
 ]
