@@ -55,7 +55,7 @@ python3 tools/capacity.py weights --params 70000000000 --dtype fp8
 PYTHONPATH=tools python3 /tmp/muse004-selector.py   # 内含 S1 与 S3 两个用例
 ```
 
-7B BF16 权重 14 GB。在 DGX Spark（273 GB/s）上，单序列解码 TPOT 带宽下界为 14 GB ÷ 273 GB/s = 51.28 ms/token；选择器在 SLO 50 ms 时判 INFEASIBLE--bound（上界 51.28 ms 已超 SLO），SLO 60 ms 时判 UNDECIDABLE（峰值 51.28 ms 通过、0.7 可达带宽下 73.26 ms 不通过）。同一模型 FP8（7 GB）在 H100 SXM（3.35 TB/s）上为 2.09 ms/token。带宽差 12.3 倍，时延下界同比例差 12.3 倍——这就是内存选型在解码场景的全部杠杆。
+7B BF16 权重 14 GB。在 DGX Spark（273 GB/s）上，单序列解码 TPOT 带宽下界为 14 GB ÷ 273 GB/s = 51.28 ms/token；选择器在 SLO 50 ms 时判 INFEASIBLE--bound（下界 51.28 ms 已超 SLO），SLO 60 ms 时判 UNDECIDABLE（峰值 51.28 ms 通过、0.7 可达带宽下 73.26 ms 不通过）。同一模型 FP8（7 GB）在 H100 SXM（3.35 TB/s）上为 2.09 ms/token。带宽差 12.3 倍，时延下界同比例差 12.3 倍——这就是简化带宽模型中的一个重要选型杠杆。
 
 容量对照：70B 模型 BF16 权重 140 GB，单卡 80 GB 装不下；FP8 70 GB 装得下，但要留 KV 与预留（RES-0008 展开）。H200 的 141 GB 相对 H100 的 80 GB，容量为 1.76 倍（141 ÷ 80），带宽 4.8 对 3.35 TB/s 为 1.43 倍——容量与带宽不是同比例增长的，选卡要分开算。
 
@@ -71,7 +71,7 @@ PYTHONPATH=tools python3 /tmp/muse004-selector.py   # 内含 S1 与 S3 两个用
 1. HBM3E 单 stack 带宽 1.2 TB/s 是怎么算出来的？答：1024 位 × 约 9.4 Gb/s ÷ 8；Micron 标称“>1.2 TB/s”要求引脚速率高于 9.375 Gb/s。
 2. MI300X 的 5.3 TB/s 对应多少个 HBM stack、单 stack 多少？答：8 个 stack；8,192 位 × 5.2 Gbps ÷ 8 = 5,324.8 GB/s，单 stack 665.6 GB/s。
 3. 为什么 GDDR7 每器件只有 192 GB/s，却用在高端显卡上？答：GDDR 靠引脚速率（PAM3、48 Gb/s 上限）而非宽度；显卡用多个器件并联拼总带宽，且功耗与成本结构不同于 HBM。
-4. 7B BF16 在 DGX Spark 上的解码 TPOT 下界是多少？它说明什么？答：14 GB ÷ 273 GB/s = 51.28 ms/token；说明统一内存的带宽天花板直接卡住单序列时延，SLO 50 ms 在该设备上连理论上界都过不了。
+4. 7B BF16 在 DGX Spark 上的解码 TPOT 下界是多少？它说明什么？答：14 GB ÷ 273 GB/s = 51.28 ms/token；说明统一内存的带宽天花板直接卡住单序列时延，SLO 50 ms 在该设备上连在该假设下不满足目标。
 
 ## 已知边界
 

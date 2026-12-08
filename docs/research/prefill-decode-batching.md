@@ -56,7 +56,7 @@ Qwen2.5-7B 式 GQA（每 token 57,344 字节），序列 4096 时：batch=1 KV �
 
 ### 案例四：batch 增大提高总吞吐、不降低单序列 TPOT（由本仓库选择器算出，非硬件实测）
 
-70B FP8、GQA-8 KV、序列 4096、SLO 5 ms、H100 SXM（选择器 S2，`/tmp/muse004-selector.py`）：batch=16 时总吞吐上界 765.71 token/s、TPOT 上界 20.90 ms；batch=4 时总吞吐 191.43 token/s、TPOT 上界同样是 20.90 ms。batch 翻 4 倍，总吞吐翻 4 倍，单序列 TPOT 不变——因为权重每步只读一次，由 batch 分摊；TPOT 的瓶颈是权重流量除以 batch 再乘以 batch，约掉了。结论：batch 是吞吐杠杆，不是延迟杠杆；SLO 5 ms 在该配置下连上界都过不了（INFEASIBLE--bound），加 batch 救不了。
+70B FP8、GQA-8 KV、序列 4096、SLO 5 ms、H100 SXM（选择器 S2，`/tmp/muse004-selector.py`）：batch=16 时总吞吐上界 765.71 token/s、TPOT 时延下界 20.90 ms；batch=4 时总吞吐 191.43 token/s、TPOT 时延下界同样是 20.90 ms。batch 翻 4 倍，总吞吐翻 4 倍，单序列 TPOT 不变——因为权重每步只读一次，由 batch 分摊；TPOT 的瓶颈是权重流量除以 batch 再乘以 batch，约掉了。结论：在此简化模型中 batch 提高吞吐，不降低单序列时延；实际调度需实测；SLO 5 ms 在该配置下在该假设下无法达到（INFEASIBLE--bound），加 batch 救不了。
 
 ### 案例五：论文的加速比（引自摘要原文，含适用条件）
 
@@ -65,7 +65,7 @@ vLLM 相对 FasterTransformer 与 Orca，在相同延迟下吞吐提升 2–4 �
 ## 工程价值
 
 - 延迟预算分开记：TTFT 看 prefill（算力与输入长度），TPOT 看 decode（带宽与权重流量）；压 TTFT 与压 TPOT 是两套优化。
-- batch 决策看 KV 账：先算权重 + KV + 预留的容量，再算 TPOT 上界是否过 SLO；PagedAttention 类技术把分配效率还给你，但不改变 KV 总量的增长公式。
+- batch 决策看 KV 账：先算权重 + KV + 预留的容量，再算 TPOT 时延下界是否过 SLO；PagedAttention 类技术把分配效率还给你，但不改变 KV 总量的增长公式。
 - 服务选型看调度器：静态 batching 的系统在请求长度方差大时浪费严重；连续批处理 + 分页 KV 是当前服务框架的默认组合，评估时要看调度粒度与 KV 块大小，不只看峰值吞吐。
 - 论文加速比要对基线：2–4 倍与 36.9 倍的测试对象、硬件、延迟约束都不同，引用时必须带条件。
 
@@ -74,7 +74,7 @@ vLLM 相对 FasterTransformer 与 Orca，在相同延迟下吞吐提升 2–4 �
 1. Prefill 与 decode 的瓶颈分别是什么？算术强度各是多少（7B、输入 4096）？答：prefill 计算瓶颈，约 4096 FLOP/字节；decode 带宽瓶颈，约 1 FLOP/字节。
 2. Qwen2.5-7B 式 GQA、序列 4096 时，batch=1 与 batch=16 的 KV 各是多少？答：0.2349 GB 与 3.7581 GB。
 3. 静态 batching 有哪两个浪费来源？答：长度对齐 padding；不能中途换批，先完成的不能提前返回、新到的必须等整批跑完。
-4. batch 从 4 增大到 16，总吞吐与单序列 TPOT 各如何变化（案例四）？答：总吞吐 191.43 → 765.71 token/s，翻 4 倍；TPOT 上界不变，仍是 20.90 ms。
+4. batch 从 4 增大到 16，总吞吐与单序列 TPOT 各如何变化（案例四）？答：总吞吐 191.43 → 765.71 token/s，翻 4 倍；TPOT 时延下界不变，仍是 20.90 ms。
 
 ## 已知边界
 

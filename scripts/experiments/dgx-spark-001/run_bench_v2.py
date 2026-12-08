@@ -62,19 +62,19 @@ def parse_bench_output(text, expected_filename, expected_bytes):
             raise BenchError("a JSON row is not an object")
         if row.get("n_prompt") == N_PROMPT and row.get("n_gen") == 0:
             pp_row = row
-        elif row.get("n_prompt") == N_PROMPT and row.get("n_gen") == N_GEN:
+        elif row.get("n_prompt") == 0 and row.get("n_gen") == N_GEN:
             tg_row = row
     if pp_row is None:
         raise BenchError("no prompt-processing row (p=%d, n=0)" % N_PROMPT)
     if tg_row is None:
         raise BenchError("no text-generation row (p=%d, n=%d)"
-                         % (N_PROMPT, N_GEN))
+                         % (0, N_GEN))
 
     for label, row in (("pp", pp_row), ("tg", tg_row)):
         for field in REQUIRED_FIELDS:
             if field not in row:
                 raise BenchError("%s row is missing field %r" % (label, field))
-        if not isinstance(row["samples_ns"], list) or not row["samples_ns"]:
+        if not isinstance(row["samples_ns"], list) or len(row["samples_ns"]) != REPETITIONS or any(not isinstance(v, (int, float)) or v <= 0 for v in row["samples_ns"]) or row["avg_ns"] <= 0:
             raise BenchError("%s row has no samples_ns" % label)
 
     filename = os.path.basename(str(tg_row["model_filename"]))
@@ -164,6 +164,8 @@ def main(argv=None):
     try:
         with open(args.precheck) as f:
             pre = json.load(f)
+        if pre.get("verdict") != "pass":
+            raise BenchError("precheck not passed")
         model_name = os.path.basename(args.model)
         record = next((m for m in pre.get("models", [])
                        if m["filename"] == model_name), None)
@@ -225,4 +227,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    print("BLOCKED: real EXP-001 v2 execution not authorized; fixture tests import main.", file=sys.stderr)
+    raise SystemExit(2)

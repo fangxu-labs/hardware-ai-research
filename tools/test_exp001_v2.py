@@ -35,6 +35,17 @@ class TestParseBenchOutput(unittest.TestCase):
         self.assertIn("not measured DRAM bandwidth",
                       r["apparent_note"])
 
+    def test_combined_row_not_pure_generation(self):
+        rows=json.loads(FIXTURE_OK)
+        rows[1]["n_prompt"]=512
+        with self.assertRaises(BenchError):
+            parse_bench_output(json.dumps(rows), MODEL_NAME, MODEL_SIZE)
+
+    def test_real_cli_remains_blocked(self):
+        r=subprocess.run([sys.executable,str(EXP / "run_bench_v2.py")],capture_output=True,text=True)
+        self.assertEqual(r.returncode,2)
+        self.assertIn("BLOCKED",r.stderr)
+
     def test_missing_fields_rejected(self):
         with self.assertRaises(BenchError):
             parse_bench_output(FIXTURE_MISSING, MODEL_NAME, MODEL_SIZE)
@@ -89,7 +100,7 @@ class TestWrapperEndToEnd(unittest.TestCase):
         fake, pre_path, shim = self._setup_run(tmp, scenario)
         out = Path(tmp) / "out"
         r = subprocess.run(
-            [sys.executable, str(EXP / "run_bench_v2.py"),
+            [sys.executable, "-c", "import sys; sys.path.insert(0, "+repr(str(EXP))+"); from run_bench_v2 import main; raise SystemExit(main())",
              "--model", str(fake), "--precheck", str(pre_path),
              "--ngl", "-1", "--out-dir", str(out),
              "--llama-bench", str(shim)],

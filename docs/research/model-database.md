@@ -55,3 +55,7 @@
 ## 验证方法（摘要）
 
 2026-12-08，对每条记录：拉取 HF `config.json`（401 的走替代原始资料）、HF API 的 `safetensors.parameters` 计数、模型卡/论文摘要核对激活参数与论文链接。KV 数字全部由 `tools/capacity.py` 算出，未手算。完整核对记录见 `evidence-muse004/models-verification.log`。
+
+
+## 联合收口注记
+此页为 Muse 独立观察，不是统一计数入口。DeepSeek-V3 [官方模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README.md) 明确主模型671B、完整发布约685B含 MTP。684.49B 精确统计及 R1 对应快照仍待核验；OPT 的文件字节除2仅粗估。统一目录见 [模型目录](../models/index.md)。

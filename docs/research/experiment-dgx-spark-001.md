@@ -75,3 +75,7 @@ Manifest（每次运行一个 JSON 文件，含以下全部字段）：预检报
 
 - SRC-0028 NVIDIA DGX Spark 硬件概览；SRC-0029 Qwen2.5-7B-Instruct config.json；SRC-0030 llama.cpp 模型格式文档（GGUF 要求）；SRC-0031 llama-bench README（测试类型、JSON 字段、测量不含分词与采样）。
 - llama-bench CSV 示例的自洽性核对（README 原文）：pp 512、7285.68 tokens/s 时 avg_ns 为 70,285,660（= 512 / 7285.68 秒），tg 128、119.92 tokens/s 时 avg_ns 为 1,067,431,600（= 128 / 119.92 秒）——avg_ns 是单次测试总耗时（纳秒），不是每 token 时间；TPOT 须由 avg_ns / n_gen 导出。
+
+
+## 联合收口限制
+官方 llama-bench 的 `-p 512 -n 128` 分别输出 pp (512,0) 与 tg (0,128)；修复解析器及模拟夹具。`-pg 512,128` 是组合测试，组合耗时不能直接除128当纯解码 TPOT。v2 CLI 继续锁定，仅测试导入包装函数并运行模拟程序。当前仍未实现全部分片、实际 GPU 卸载证据及完整 manifest，不允许设备实跑。
