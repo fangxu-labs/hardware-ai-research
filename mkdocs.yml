@@ -15,12 +15,24 @@ nav:
   - 知识体系: knowledge/index.md
   - 学习路径: academy/index.md
   - 全球资料: sources.md
+  - 硬件统一目录: hardware/index.md
+  - 模型统一目录: models/index.md
+  - 模型容量预算: research/model-fit-baseline.md
+  - CPU 内存与 NUMA: research/cpu-numa.md
   - 研究课题: research/roofline.md
   - 模型量化: research/quantization.md
   - 注意力与 KV Cache: research/attention-kv.md
   - 统一内存推理: research/unified-memory-inference.md
   - 实验 EXP-001: research/experiment-dgx-spark-001.md
   - 创新课题：带宽感知准入: research/innovation-unified-memory-scheduling.md
+  - 创新方向：时延流量分解: research/innovation-measurement-gap.md
+  - 硬件产品数据库: research/hardware-database.md
+  - 模型版本数据库: research/model-database.md
+  - GPU 微架构: research/gpu-microarchitecture.md
+  - 内存技术与带宽: research/memory-technologies.md
+  - Dense 与 MoE: research/dense-vs-moe.md
+  - 高速互联: research/interconnects.md
+  - Prefill 与 Decode: research/prefill-decode-batching.md
   - 技术反例: research/counterexample-decode.md
   - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
@@ -30,3 +42,4 @@ nav:
   - 独立评审 MUSE-002: review/MUSE-002-review.md
   - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md
   - 独立复验 MUSE-003: review/MUSE-003-review.md
+  - 独立评审 MUSE-004: review/MUSE-004-review.md

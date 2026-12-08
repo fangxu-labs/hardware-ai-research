@@ -1,0 +1,278 @@
+================================================================
+MUSE-004 Task 2a — Hardware product database verification log
+Date: 2026-12-08 | Worktree: muse004 (branch muse-004/p2-research)
+Base commit: fbc7868e7cb5a4ad28101edc633d3a5066827924
+Deliverables: data/hardware.json, docs/research/hardware-database.md
+================================================================
+
+METHOD
+- Five vendor-group verifiers ran in parallel (NVIDIA x8, AMD x4,
+  Intel x3, ARM x2, domestic x5), each instructed: primary vendor
+  sources only (product pages, datasheets, whitepapers), browser.search
+  + browser.open, null + "unknown: <field> — not confirmed" for anything
+  unconfirmed, never guess, mark sparse values, checked_on 2026-12-08.
+- Assembler (this log's author) combined the 22 returned records
+  verbatim into data/hardware.json, then ran the validation script
+  below (json.load + counts + null census + ID/source/date checks).
+- One assembler correction: HW-0012 tdp_w source URL was a copy error
+  (an Intel newsroom URL pasted into an AMD record); fixed to the AMD
+  MI210 brochure PDF URL from the verifier's report.
+
+VALIDATION RUN (python3, 2026-12-08)
+records: 22
+ids unique: True | sequential HW-0001..HW-0022: True
+vendor counts: {'NVIDIA': 9, 'AMD': 4, 'Intel': 3, 'Apple': 1, 'Huawei': 1, 'Cambricon': 1, 'Biren': 1, 'Moore Threads': 1, 'Hygon': 1}
+category counts: {'gpu': 15, 'accelerator': 5, 'soc': 1, 'cpu': 1}
+null architecture: 3 ['HW-0018', 'HW-0020', 'HW-0022']
+null process_nm: 8 ['HW-0007', 'HW-0008', 'HW-0015', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null memory.type: 5 ['HW-0016', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null memory.size_gb: 3 ['HW-0018', 'HW-0020', 'HW-0022']
+null memory.bandwidth_gb_s: 4 ['HW-0015', 'HW-0018', 'HW-0020', 'HW-0022']
+null memory.bus_width_bits: 13 ['HW-0002', 'HW-0003', 'HW-0004', 'HW-0005', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.fp16_tflops: 8 ['HW-0007', 'HW-0013', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.bf16_tflops: 8 ['HW-0007', 'HW-0008', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.fp8_tflops: 13 ['HW-0004', 'HW-0007', 'HW-0008', 'HW-0011', 'HW-0012', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.int8_tops: 9 ['HW-0007', 'HW-0013', 'HW-0014', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+null tdp_w: 5 ['HW-0016', 'HW-0017', 'HW-0018', 'HW-0020', 'HW-0022']
+null interconnect: 3 ['HW-0018', 'HW-0020', 'HW-0022']
+null launch: 4 ['HW-0018', 'HW-0020', 'HW-0021', 'HW-0022']
+non-2026-12-08 checked_on: []
+records with zero sources: ['HW-0022']
+license blocks all NOASSERTION/pending/link-only: True
+source-group check done
+value sanity done
+
+COUNTS
+- Records: 22 (requirement: >= 20). IDs HW-0001..HW-0022, unique, sequential.
+- Vendors: NVIDIA 9 (8 GPU + 1 Grace CPU), AMD 4, Intel 3, Apple 1,
+  Huawei 1, Cambricon 1, Biren 1, Moore Threads 1, Hygon 1.
+- Categories: gpu 15, accelerator 5, soc 1, cpu 1.
+- Sources: 138 entries total (0–13 per record); every checked_on is 2026-12-08.
+- License blocks: all 22 are NOASSERTION / pending / link-only.
+
+NULL-FIELD CENSUS (from validation run)
+- architecture: 3 (HW-0018, HW-0020, HW-0022 — domestic, no vendor spec)
+- process_nm: 8 (HW-0007, HW-0008, HW-0015, HW-0017, HW-0018, HW-0020, HW-0021, HW-0022)
+- memory.type: 5 (HW-0016, HW-0018, HW-0020, HW-0021, HW-0022)
+- memory.size_gb: 3 (HW-0018, HW-0020, HW-0022)
+- memory.bandwidth_gb_s: 4 (HW-0015, HW-0018, HW-0020, HW-0022)
+- memory.bus_width_bits: 13 (most common gap; vendors rarely publish it)
+- compute.fp16_tflops: 8; compute.bf16_tflops: 8; compute.fp8_tflops: 13;
+  compute.int8_tops: 9
+- tdp_w: 5 (HW-0016, HW-0017, HW-0018, HW-0020, HW-0022)
+- interconnect: 3 (HW-0018, HW-0020, HW-0022)
+- launch: 4 (HW-0018, HW-0020, HW-0021, HW-0022)
+- Zero-null records: 5 (HW-0001, HW-0006, HW-0009, HW-0010, HW-0019).
+- All-spec-null records: 3 (HW-0018, HW-0020, HW-0022).
+
+NULLS THAT MEAN "NO SUCH CAPABILITY" (not "unknown")
+- HW-0004 A100 fp8: Ampere has no FP8 Tensor Core path.
+- HW-0011/HW-0012 MI250X/MI210 fp8: CDNA 2 does not support FP8
+  (AMD MI300X datasheet footnote).
+- HW-0015 Max 1550 fp8: XMX has no FP8 support.
+- HW-0008 T4 bf16/fp8: Turing predates FP8; no BF16 figure published.
+- HW-0007 GB10 fp16/bf16/fp8/int8: NVIDIA publishes only FP4 (1 PFLOP sparse).
+
+DERIVED VALUES (method documented in each record's notes)
+- HW-0003 B200 compute: per-GPU values derived by dividing NVIDIA's
+  8-GPU HGX B200 system totals by 8 (no single-GPU B200 spec table).
+- HW-0015 Max 1550 compute: derived from Intel oneAPI per-Xe-core rates
+  x 128 cores x 1.6 GHz; the 1.6 GHz clock comes from Intel ARK via
+  secondary reports and was NOT directly opened — re-confirm vs ARK.
+- HW-0001/HW-0002/HW-0003/HW-0005/HW-0006 dense compute: exactly half the
+  vendor's sparse figures (vendor marks sparse with footnotes).
+- HW-0013/HW-0014 Gaudi MME figures are the matrix-engine rates, not the
+  much lower TPC (vector) rates.
+
+VENDOR-DOCUMENT DISCREPANCIES FOUND (all recorded in notes)
+- Gaudi 3 BF16/FP8: 1835 TFLOPS (2024 launch material) vs 1678 (July 2025
+  Rev. 3 white paper); record uses 1678.
+- Grace CPU: 512 GB / 546 GB/s (general blog) vs 480 GB / 500 GB/s
+  (GH200-specific docs); record uses GH200-specific values.
+- T4 bandwidth: 300 GB/s (Dec 2018 datasheet) vs 320 GB/s (product brief
+  / current page); record uses 320.
+- MI250X TDP: "500W | 560W Peak"; record uses 560 (peak), notes nominal 500.
+- MI200 bandwidth: headline 3.2/1.6 TB/s vs unrounded 3276.8/1638.4 GB/s;
+  record uses headline decimal conversion.
+- GB10 bandwidth: 273 GB/s (NVIDIA product page working value) vs ~301 GB/s
+  raw (Hot Chips 2025); EXP-001 will measure effective bandwidth.
+
+UNRESOLVED ITEMS
+1. HW-0018 Ascend 910B, HW-0020 BR100, HW-0022 DCU Z100: no public vendor
+   datasheet found; all spec fields null. HW-0022 has zero sources (no
+   hygon.cn page for the product could be found or opened). Do not fill
+   from secondary compilations; replace with verifiable same-vendor
+   products or leave as placeholders pending vendor disclosure.
+2. HW-0015 Max 1550: bandwidth (expected 3,276.8 GB/s) and bus width
+   (expected 8192-bit) per secondary reports citing Intel ARK; ARK page
+   could not be opened directly — re-confirm before filling.
+3. HW-0013 Gaudi 2 launch: Intel newsroom page redirected to a generic
+   index; 2022-05 rests on dated launch coverage (May 10, 2022).
+4. HW-0021 MTT S4000: vendor page gives no compute numbers, memory type,
+   bus width, process, or launch date; secondary figures deliberately
+   not used.
+5. HW-0016 M4 Max memory.type: Apple says only "unified memory"; LPDDR5X
+   was NOT recorded (not Apple-confirmed).
+6. No product was replaced: all 22 suggested products are present as
+   records, including the three near-empty domestic ones, because the
+   nulls themselves are the honest finding (vendors do not publish).
+   Replacement candidates were not pursued because the count requirement
+   (>= 20) is met and the gaps are documented for the next round.
+
+NO COMMITS, PUSHES, OR PRS MADE (per task instructions).
+Files touched only: data/hardware.json,
+docs/research/hardware-database.md,
+evidence-muse004/hardware-verification.log.
+
+================================================================
+DEDUP APPENDIX — PR #8 overlap removal (2026-12-08)
+================================================================
+
+TRIGGER
+- Owner merged PR #7 to main. ChatGPT's P2 first batch is PR #8
+  (branch research/p2-r01-product-catalog, fixed commit 85b823a,
+  unmerged), covering 7 hardware records: NVIDIA DGX Spark (GB10),
+  H100 SXM, H200 SXM, B200 SXM, AMD MI300X, AMD RX 7900 XTX,
+  Intel Gaudi 3.
+
+DELETED (6 records, removed from data/hardware.json)
+- HW-0001 NVIDIA H100 SXM — in PR #8.
+- HW-0002 NVIDIA H200 — in PR #8.
+- HW-0003 NVIDIA B200 — in PR #8.
+- HW-0007 NVIDIA GB10 (DGX Spark) — in PR #8.
+- HW-0009 AMD MI300X — in PR #8.
+- HW-0014 Intel Gaudi 3 — in PR #8.
+- AMD RX 7900 XTX (PR #8) was never in this database; no action needed.
+
+ADDED (6 replacement records, verified 2026-12-08)
+- NVIDIA V100 SXM 32GB — historical hardware direction. Re-verified by
+  the assembler from NVIDIA primary sources (Tesla V100 datasheet
+  Mar18; Volta whitepaper WP-08608-001_v1.1): HBM2 32GB, 900 GB/s,
+  4096-bit, FP16 Tensor 125 TFLOPS, 300W, 12nm FFN, launch 2018-03
+  (32GB variant announced at GTC 2018).
+- Apple M4 (base) — Apple M-series direction. Re-verified by the
+  assembler from Apple press releases (May 7, 2024; Oct 30, 2024):
+  3nm 2nd-gen, up to 32GB unified memory, 120 GB/s, launch 2024-05.
+  Compute/TDP/memory.type null (Apple publishes none).
+- Intel Xeon 6 6980P — server CPU direction. Re-verified by the
+  assembler from the Intel product-compare page: Granite Rapids,
+  128 P-cores, DDR5, max memory 3TB, TDP 500W, PCIe 5.0 96 lanes,
+  launch 2024-09 (announced Sep 24, 2024; ARK lists Q3'24).
+  process_nm/bandwidth/compute null (Intel states "Intel 3" only;
+  no GB/s figure; AMX is a feature, not a TFLOPS figure).
+- AMD EPYC 9965 — server CPU direction. Re-verified by the assembler
+  from the AMD EPYC 9005 datasheet (PID 242937604-G, Nov 2025, opened
+  and read) and the AMD Oct 10, 2024 launch press release (opened and
+  read): Zen 5c, 192C/384T, DDR5, max memory 6TB/socket, TDP 500W,
+  launch 2024-10. CORRECTION vs the first verifier report: PCIe lanes
+  are 128 per socket (datasheet text: "128 PCIe Gen 5 I/O lanes (up
+  to 160 in 2-socket servers)"); the table's 160 is the 2-socket
+  total. Bandwidth left NULL: neither the datasheet nor the launch
+  release states a GB/s figure (12 DDR5-6400 channels only), and the
+  614 GB/s per-socket figure quoted in secondary summaries of AMD's
+  per-model product page could not be re-confirmed against a directly
+  opened AMD page in this session — NOT derived from channels x rate.
+- Ampere Altra Q80-30 — ARM CPU direction. Verifier report used
+  verbatim (amperecomputing.com press release + Ampere-hosted Gorilla
+  Guide): Neoverse N1, 7nm, DDR4, max memory 4TB, TDP 210W,
+  PCIe 4.0 128 lanes, launch 2020-03. Bandwidth/bus/compute null.
+- Loongson 3A6000 — domestic CPU direction. Verifier report used
+  verbatim (loongson.cn product page + datasheet V1.5): LA664, DDR4,
+  HyperTransport 3.0, TDP 80W (HV variant), launch 2023-11.
+  process_nm/memory size/bandwidth/bus/compute null. CAVEAT: the
+  launch news page failed to open directly (network/DNS error); the
+  2023-11 date rests on the loongson.cn search-result excerpt —
+  re-confirm by direct page read.
+
+RENUMBERING
+- All 22 records renumbered HW-0001..HW-0022 in vendor-group order:
+  NVIDIA x6 (A100, L40S, RTX 4090, T4, V100, Grace CPU), AMD x4
+  (MI325X, MI250X, MI210, EPYC 9965), Intel x3 (Gaudi 2, Max 1550,
+  Xeon 6 6980P), Apple x2 (M4 Max, M4), Ampere x1 (Altra Q80-30),
+  Huawei x1 (Ascend 910B), Cambricon x1 (MLU370-S4), Biren x1
+  (BR100), Moore Threads x1 (MTT S4000), Hygon x1 (DCU Z100),
+  Loongson x1 (3A6000).
+- Old IDs in the sections above refer to the PRE-dedup numbering and
+  no longer exist; the current file's IDs are the post-dedup ones.
+
+VALIDATION RUN (python3, 2026-12-08, after dedup assembly)
+records: 22
+ids unique: True | sequential HW-0001..HW-0022: True
+vendor counts: {'NVIDIA': 6, 'AMD': 4, 'Intel': 3, 'Apple': 2, 'Ampere': 1, 'Huawei': 1, 'Cambricon': 1, 'Biren': 1, 'Moore Threads': 1, 'Hygon': 1, 'Loongson': 1}
+category counts: {'gpu': 11, 'cpu': 5, 'accelerator': 4, 'soc': 2}
+null architecture: 3 ['HW-0017', 'HW-0019', 'HW-0021']
+null process_nm: 10 ['HW-0004', 'HW-0006', 'HW-0010', 'HW-0012', 'HW-0013', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null memory.type: 6 ['HW-0014', 'HW-0015', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021']
+null memory.size_gb: 4 ['HW-0017', 'HW-0019', 'HW-0021', 'HW-0022']
+null memory.bandwidth_gb_s: 8 ['HW-0010', 'HW-0012', 'HW-0013', 'HW-0016', 'HW-0017', 'HW-0019', 'HW-0021', 'HW-0022']
+null memory.bus_width_bits: 15 ['HW-0001', 'HW-0002', 'HW-0006', 'HW-0010', 'HW-0011', 'HW-0012', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.fp16_tflops: 12 ['HW-0006', 'HW-0010', 'HW-0011', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.bf16_tflops: 13 ['HW-0004', 'HW-0005', 'HW-0006', 'HW-0010', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.fp8_tflops: 18 ['HW-0001', 'HW-0004', 'HW-0005', 'HW-0006', 'HW-0008', 'HW-0009', 'HW-0010', 'HW-0012', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0018', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null compute.int8_tops: 13 ['HW-0005', 'HW-0006', 'HW-0010', 'HW-0011', 'HW-0013', 'HW-0014', 'HW-0015', 'HW-0016', 'HW-0017', 'HW-0019', 'HW-0020', 'HW-0021', 'HW-0022']
+null tdp_w: 6 ['HW-0006', 'HW-0014', 'HW-0015', 'HW-0017', 'HW-0019', 'HW-0021']
+null interconnect: 3 ['HW-0017', 'HW-0019', 'HW-0021']
+null launch: 4 ['HW-0017', 'HW-0019', 'HW-0020', 'HW-0021']
+total sources: 131
+non-2026-12-08 checked_on: []
+records with zero sources: ['HW-0021']
+license blocks all NOASSERTION/pending/link-only: True
+source-group check done
+value sanity done
+zero-null records: ['HW-0003', 'HW-0007']
+all-spec-null records: ['HW-0017', 'HW-0019', 'HW-0021']
+
+COUNTS (post-dedup)
+- Records: 22 (requirement: >= 20). IDs HW-0001..HW-0022, unique, sequential.
+- Vendors: NVIDIA 6, AMD 4, Intel 3, Apple 2, Ampere 1, Huawei 1,
+  Cambricon 1, Biren 1, Moore Threads 1, Hygon 1, Loongson 1.
+- Categories: gpu 11, cpu 5, accelerator 4, soc 2.
+- Sources: 131 entries total (0–13 per record); every checked_on is 2026-12-08.
+
+NULLS THAT MEAN "NO SUCH CAPABILITY" (post-dedup numbering)
+- HW-0001 A100 fp8: Ampere has no FP8 Tensor Core path.
+- HW-0005 V100 bf16/fp8: Volta has no BF16/FP8 Tensor Core rate.
+- HW-0008/HW-0009 MI250X/MI210 fp8: CDNA 2 does not support FP8
+  (AMD MI300X datasheet footnote).
+- HW-0012 Max 1550 fp8: XMX has no FP8 support.
+- HW-0004 T4 bf16/fp8: Turing predates FP8; no BF16 figure published.
+- HW-0018 MLU370-S4 fp8: FP8 not listed by vendor.
+
+UNRESOLVED ITEMS (updated — old numbering in items 1-4 refers to the
+pre-dedup file; post-dedup IDs are given in brackets)
+1. HW-0017 Ascend 910B, HW-0019 BR100, HW-0021 DCU Z100 [same IDs
+   post-dedup]: no public vendor datasheet found; all spec fields
+   null. HW-0021 has zero sources. Do not fill from secondary
+   compilations.
+2. HW-0012 Max 1550 [post-dedup; was HW-0015]: bandwidth and bus
+   width per secondary reports citing Intel ARK; ARK page could not
+   be opened directly — re-confirm before filling. Compute derivation
+   (1.6 GHz from ARK via secondary reports) also needs ARK
+   re-confirmation.
+3. HW-0011 Gaudi 2 [post-dedup; was HW-0013] launch: Intel newsroom
+   page redirected to a generic index; 2022-05 rests on dated launch
+   coverage (May 10, 2022).
+4. HW-0020 MTT S4000 [post-dedup; was HW-0021]: vendor page gives no
+   compute numbers, memory type, bus width, process, or launch date.
+5. HW-0014 M4 Max / HW-0015 M4 memory.type: Apple says only "unified
+   memory"; LPDDR5X was NOT recorded (not Apple-confirmed).
+6. HW-0010 EPYC 9965 bandwidth: left null (see above); re-confirm the
+   614 GB/s figure against AMD's per-model product page. Also note the
+   AMD-document discrepancy: partner overview lists 9TB max memory /
+   6000 MT/s vs datasheet 6TB / 6400 MT/s (record uses datasheet).
+7. HW-0022 Loongson 3A6000 launch: 2023-11 rests on a search excerpt;
+   re-confirm by direct page read.
+8. Items removed with the deleted records (no longer applicable):
+   B200 per-GPU derivation, Gaudi 3 1835-vs-1678 discrepancy, GB10
+   bandwidth 273-vs-301 — all belonged to records deleted in dedup.
+
+NO COMMITS, PUSHES, OR PRS MADE (per task instructions).
+Files touched only: data/hardware.json,
+docs/research/hardware-database.md,
+evidence-muse004/hardware-verification.log.
+
+=== 整合复核附录（Muse，2026-12-08）===
+- HW-0021 DCU Z100 已删除：0 条来源、全部规格字段 null。海光官网无 Z100 产品/数据表页（site: 查询无结果）；本轮另行搜索亦只得到第三方汇编（mirrorfrog、博客、eBay 挂牌），按规则不采用。库内剩余 21 条，仍满足 ≥20 条。
+- HW-0022 3A6000 发布日期来源已更换：原龙芯新闻页无法打开，改引北京市科委页面 kw.beijing.gov.cn/xwdt/kcyx/xwdtkjqy/202311/t20231129_3819899.html（2023-11-29），该页确认 3A6000 于 2023-11-28 发布会发布；CCTV、TrendForce 报道一致。
+- HW-0012 Max 1550 算力 839 TFLOPS 保留并保留“待 ARK 复核”标注：推导依据为 Intel oneAPI 优化指南（厂商文档）每核速率 × 128 核 × 1.6 GHz；1.6 GHz boost 值多家二手汇编一致（fpsbench/technical.city/computeprices），但本轮未能直接打开 Intel ARK 页面核对，仍按待复核处理，不视为已确认厂商值。
+- 其余抽查：A100 2039 GB/s、L40S 864、RTX 4090 1008、T4 320、V100 900、MI325X 6000、MI250X 3200、MI210 1600、Gaudi 2 2450、M4 Max 546、M4 120、MTT S4000 768 GB/s 均与厂商公开规格一致；MLU370-S4 引自寒武纪官方产品文档。
