@@ -65,7 +65,10 @@ MLA 是最容易算错的一项：DeepSeek MLA 每 token 每层存 latent 512 + 
 
 ### 适用范围
 
-- 解码期 KV Cache；预填充期同一公式按当前已生成长度计。
+- 解码期 KV Cache；预填充期同一公式按**已处理且保留**的
+  token 数计：已处理并保留在缓存中的输入 token + 已保留的
+  输出 token。只按“已生成长度”计是错的（MUSE-002，ChatGPT
+  收口意见）；被逐出或被滑动窗口丢弃的 token 不计。
 - GQA / MQA / MLA 须从 `config.json` 取 `num_key_value_heads`、`head_dim`、`kv_lora_rank` 等实测字段，不可按 q_heads 猜。
 - 不适用：未公开注意力结构的闭源模型、带跨层共享 KV（如 Cross-Layer Attention）且共享系数未知的模型、KV 被卸载到 CPU/磁盘的情形（须另算传输）。
 
@@ -103,7 +106,38 @@ $$Total = W + KV + Activations + RuntimeReserve$$
 
 ```bash
 python tools/capacity.py weights --params 70000000000 --dtype int4
-python tools/capacity.py kv --layers 80 --family gqa --kv-heads 8 \
-  --head-dim 128 --batch 16 --seq-len 4096
+python tools/capacity.py kv --layers 80 --family gqa --q-heads 64 \
+  --kv-heads 8 --head-dim 128 --batch 16 --seq-len 4096
+python tools/capacity.py maxbatch --layers 80 --family gqa --q-heads 64 \
+  --kv-heads 8 --head-dim 128 --seq-len 32768 --sliding-window 4096 \
+  --kv-budget-bytes 21474836480
 python -m unittest discover -s tools -v
 ```
+
+## 5. 浏览器版（MUSE-002，无后端）
+
+`tools/browser/capacity.html`（站内路径 `tools/browser/capacity.html`）
+是同一计算器的浏览器实现：无后端、无网络请求，全部计算在本页
+`capacity.js` 中完成。共享用例见
+`tools/browser/consistency.json`（由 Python 生成），Node 校验
+`node tools/browser/test_consistency.js` 须全过；Python 侧测试
+`tools/test_browser_consistency.py` 还会校验该用例文件是否过期、
+页面是否引用本地 JS、以及 `mkdocs build` 是否把工具原样发布到
+`site/tools/browser/`。两边打印的 GB/GiB 数字相同（均为
+round-half-up 到 4 位小数，见 `capacity.py::_round4`）。
+
+## 6. MUSE-002 修订（ChatGPT 收口，Issue #1 评论 7508291681）
+
+- `tied_embedding_params`：负值拒收；超过 `params` 拒收。
+- `sliding_window`：负值拒收（旧版会算出负 KV）；0 表示无窗口。
+- GQA：须提供 `q_heads`；要求 `1 <= kv_heads <= q_heads` 且
+  `q_heads % kv_heads == 0`（每组 KV 头服务的 query 头数相等）。
+  MHA 要求 `kv_heads == q_heads`；MQA 要求 `kv_heads == 1`。
+- `max_batch_for_kv`：与 `kv_bytes` 共用同一 per-sequence 成本
+  （滑动窗口 + 分页浪费 + 开销比例），旧版只用原始 `seq_len`
+  会高估可行 batch。新增 `maxbatch` 子命令；输入错误时 CLI
+  以 exit 2 + 一行信息退出，不打印 traceback。
+- 原始 17 个测试保留（期望值不变；4 处补上真实模型的
+  `q_heads`），新增 `tools/test_capacity_boundaries.py` 23 个
+  测试：负向输入与跨函数一致性（`kv_bytes` vs `max_batch`、
+  库函数 vs CLI）。

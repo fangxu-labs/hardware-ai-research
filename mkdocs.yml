@@ -20,4 +20,7 @@ nav:
   - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
   - 容量计算器: tools/calculators.md
+  - 算力选型器: tools/selector.md
   - 独立评审 MUSE-001: review/MUSE-001-review.md
+  - 独立评审 MUSE-002: review/MUSE-002-review.md
+  - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md

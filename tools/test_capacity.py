@@ -63,8 +63,8 @@ class TestKVCache(unittest.TestCase):
         # L=80, kv_heads=8, head_dim=128, BF16:
         # per token = 80 * 2 * 8 * 128 * 2 = 327,680 B.
         # batch 16, seq 4096: 16*4096*327,680 = 21,474,836,480 B = 20 GiB.
-        spec = KVSpec(layers=80, family="gqa", kv_heads=8, head_dim=128,
-                      dtype="bf16")
+        spec = KVSpec(layers=80, family="gqa", q_heads=64, kv_heads=8,
+                      head_dim=128, dtype="bf16")  # MUSE-002: q_heads added
         self.assertEqual(kv_bytes_per_token(spec), 327_680)
         r = kv_bytes(spec, batch=16, seq_len=4096)
         self.assertEqual(r["bytes"], 21_474_836_480)
@@ -109,8 +109,9 @@ class TestKVCache(unittest.TestCase):
                                       kv_heads=8, head_dim=128))
 
     def test_sliding_window_caps_effective_seq(self):
-        spec = KVSpec(layers=32, family="gqa", kv_heads=8, head_dim=128,
-                      dtype="bf16", sliding_window=4096)
+        spec = KVSpec(layers=32, family="gqa", q_heads=32, kv_heads=8,
+                      head_dim=128, dtype="bf16",
+                      sliding_window=4096)  # MUSE-002: q_heads added
         full = kv_bytes(spec, batch=1, seq_len=32768)
         short = kv_bytes(spec, batch=1, seq_len=4096)
         self.assertEqual(full["bytes"], short["bytes"])
@@ -118,16 +119,16 @@ class TestKVCache(unittest.TestCase):
 
     def test_paging_worst_case_waste(self):
         # Block 16: worst case each sequence wastes 15 tokens.
-        spec = KVSpec(layers=1, family="mqa", kv_heads=1, head_dim=128,
-                      dtype="bf16")
+        spec = KVSpec(layers=1, family="mqa", q_heads=32, kv_heads=1,
+                      head_dim=128, dtype="bf16")  # MUSE-002: q_heads added
         per_token = 1 * 2 * 1 * 128 * 2  # 512 B
         r = kv_bytes(spec, batch=4, seq_len=100, paging_block_tokens=16)
         self.assertEqual(r["paging_waste_tokens_max"], 4 * 15)
         self.assertEqual(r["bytes"], (4 * 100 + 4 * 15) * per_token)
 
     def test_max_batch(self):
-        spec = KVSpec(layers=80, family="gqa", kv_heads=8, head_dim=128,
-                      dtype="bf16")
+        spec = KVSpec(layers=80, family="gqa", q_heads=64, kv_heads=8,
+                      head_dim=128, dtype="bf16")  # MUSE-002: q_heads added
         # Per sequence at 4096 tokens: 1,342,177,280 B. A 20 GiB budget
         # holds exactly 16 such sequences.
         self.assertEqual(max_batch_for_kv(spec, 4096, 21_474_836_480), 16)
