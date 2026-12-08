@@ -6,6 +6,11 @@
 - Issue：[#1](https://github.com/fangxu-labs/hardware-ai-research/issues/1)
 - 结论：**基线构建与数据校验通过，但未达到 V0.1.0 门槛；本 PR 只解决
   其中可验证的一部分，其余列为阻塞项，不建议以当前状态发布。**
+- 推送说明（2026-12-08 补充）：Muse 的 GitHub App 无 `workflow`
+  权限，`.github/workflows/check.yml` 与 `pages.yml` 无法经 API
+  写入（403），因此本 PR 分支**不含**这两处改动；其 diff 见 PR
+  描述，须由所有者在合并前经网页或本地 git 应用。CI 在该
+  diff 应用前不会跑新增的一致性守卫与计算器单测。
 
 本报告只对基线 commit 负责；报告中“通过”指本次实测通过，
 不是对未来提交的保证。所有数字均可按第 1 节命令复现。
@@ -238,9 +243,11 @@ F-06/F-11 不解决，V0.1.0 也不应放行。
    （免费 API + Actions 定时任务，现金支出 0，人工审核每月 1–2 小时）。
 6. `docs/tools/calculators.md`：计算器设计文档。
 7. `docs/review/MUSE-001-review.md`：本报告。
-8. `mkdocs.yml` / `docs/tools/index.md` / `.github/workflows/check.yml`
-   / `.github/workflows/pages.yml` / `requirements.txt`：导航、版权、
-   CI 步骤与版本锁定（见 F-12/F-13/F-17）。
+8. `mkdocs.yml` / `docs/tools/index.md` / `requirements.txt`：导航、版权、
+   版本锁定（见 F-12/F-13）。`.github/workflows/check.yml` 与
+   `pages.yml` 的改动（CI 新增一致性守卫与计算器单测、统一从
+   requirements 安装）因 App 无 `workflow` 权限未能随分支推送，
+   diff 见 PR 描述，合并前须由所有者应用。
 
 未做的事（按任务禁令）：未合并 main、未发布网站、未购买任何
 服务、未操作生产服务器、未擅自添加许可证文本、未改动战略与治理结论。
