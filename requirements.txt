@@ -1,1 +1,2 @@
-mkdocs-material>=9.5,<10
+mkdocs-material==9.8.2
+jsonschema>=4,<5
