@@ -1,0 +1,108 @@
+# MUSE-004 Task 2b — Model version database verification log
+# Checked 2026-12-08. Worktree: muse004, base fbc7868e7cb5a4ad28101edc633d3a5066827924.
+# Deliverables: data/models.json (14 records), docs/research/model-database.md.
+# Method per record: HF config.json + HF API safetensors.parameters + paper/model-card
+# abstract. KV bytes/token computed with the repo's own tools/capacity.py
+# (kv_bytes_per_token, BF16 width). No value was filled from memory.
+
+## Fetch results (HTTP status)
+- config.json 200: Qwen2.5-7B, Qwen2.5-72B, Qwen3-32B, DeepSeek-V2, DeepSeek-V3,
+  DeepSeek-R1, Mistral-7B-v0.3, Mixtral-8x7B, gpt-oss-120b, OPT-6.7b,
+  Falcon-7B-Instruct, GPT-J-6B (fetched but NOT used: non-standard config keys,
+  no safetensors distribution; replaced by OPT-6.7b for MHA coverage).
+- config.json 401 (gated, no auth): Llama-3.1-8B-Instruct, Llama-3.3-70B-Instruct,
+  Gemma-2-9b-it. Architecture taken from alternative primary sources instead
+  (see below); the HF config URL is still recorded as config_url.
+- HF API 200 for all 14 models (safetensors.parameters used for params_total_b).
+
+## Alternative primary sources (gated configs)
+- Llama-3.1-8B / Llama-3.3-70B: Meta llama-models repo, models/sku_list.py
+  (raw.githubusercontent.com/meta-llama/llama-models/main/models/sku_list.py):
+  8B dim 4096 / 32 layers / 32 heads / 8 kv heads / vocab 128256;
+  70B dim 8192 / 80 layers / 64 heads / 8 kv heads / vocab 128256.
+  Context 131072 (128K) from the Llama 3 paper abstract (arXiv:2407.21783).
+- Gemma-2-9b-it: Gemma 2 paper Table 1 (arXiv:2408.00118 PDF, read directly):
+  d_model 3584, 42 layers, GQA, 16 heads, 8 KV heads, head size 256,
+  global span 8192, sliding window 4096, vocab 256128, tied embedding.
+
+## Parameter counts (HF API safetensors.parameters.total)
+- MDL-0001 Qwen2.5-7B: 7,615,616,512 BF16 -> 7.62B (index total_size agrees)
+- MDL-0002 Qwen2.5-72B: 72,706,203,648 BF16 -> 72.71B
+- MDL-0003 Qwen3-32B: 32,762,123,264 BF16 -> 32.76B
+- MDL-0004 Llama-3.1-8B: 8,030,261,248 BF16 -> 8.03B
+- MDL-0005 Llama-3.3-70B: 70,553,706,496 BF16 -> 70.55B
+- MDL-0006 DeepSeek-V2: 235,741,434,880 BF16 -> 235.74B (paper: 236B)
+- MDL-0007 DeepSeek-V3: 684,489,845,504 total = F8_E4M3 680,571,043,840 +
+  BF16 3,918,786,560 + F32 15,104 -> 684.49B (paper: 671B; discrepancy noted)
+- MDL-0008 DeepSeek-R1: same mix as V3 -> 684.49B
+- MDL-0009 Mistral-7B-v0.3: 7,248,023,552 BF16 -> 7.25B
+- MDL-0010 Mixtral-8x7B: 46,702,792,704 BF16 -> 46.70B (paper rounds to 47B)
+- MDL-0011 Gemma-2-9b-it: 9,241,705,984 BF16 -> 9.24B
+  (paper Table 2 total 9,242,164,736; diff 458,752 params, unresolved)
+- MDL-0012 gpt-oss-120b: 116,829,156,672 total = U8 114,661,785,600 +
+  BF16 2,167,371,072 -> 116.83B (model card PDF: 116.83B, agrees)
+- MDL-0013 OPT-6.7b: no safetensors; .bin files total 13,317,111,142 B / 2 (FP16)
+  -> 6.66B (paper: 6.7B)
+- MDL-0014 Falcon-7B-Instruct: 7,217,189,760 BF16 -> 7.22B
+
+## Active parameters (MoE only; paper abstracts)
+- DeepSeek-V2: 21.0B (arXiv:2405.04434 abstract)
+- DeepSeek-V3: 37.0B (arXiv:2412.19437 abstract)
+- DeepSeek-R1: 37.0B (inherited from V3; R1 paper states it builds on
+  DeepSeek-V3-Base, R1 abstract gives no param count)
+- Mixtral-8x7B: 13.0B (arXiv:2401.04088 abstract: "47B parameters, 13B active")
+- gpt-oss-120b: 5.1B (arXiv:2508.10925 model card PDF: 116.8B total, 5.1B active)
+- Dense models: active == total (by definition, not measured).
+
+## KV bytes/token (BF16 width), repo calculator tools/capacity.py
+- MDL-0001: 57,344 | MDL-0002: 327,680 | MDL-0003: 262,144
+- MDL-0004: 131,072 | MDL-0005: 327,680
+- MDL-0006 (MLA latent 576): 69,120 | MDL-0007: 70,272 | MDL-0008: 70,272
+- MDL-0009: 131,072 | MDL-0010: 131,072 | MDL-0011: 344,064 | MDL-0012: 73,728
+- MDL-0013 (MHA): 524,288 | MDL-0014 (MQA): 8,192
+- All are full-context, no-window figures. Gemma-2 (sliding 4096 / global 8192
+  alternating) and gpt-oss-120b (sliding 128 / full alternating) retain less KV
+  at long context; the calculator cannot express alternating windows, noted
+  in each record. OPT-6.7b KV computed at 2 bytes/element (FP16 width = BF16 width).
+
+## Counts
+- Records: 14 (required >= 10)
+- Architecture: Dense 9, MoE 5
+- Attention: GQA 9, MLA 3, MHA 1, MQA 1
+- Licenses: Apache-2.0: 6 (MDL-0001, 0003, 0009, 0010, 0012, 0014);
+  MIT: 1 (MDL-0008); custom/other: 7 (Qwen License, DeepSeek Model License x2,
+  llama3.1, llama3.3, gemma, OPT License). All records link-only.
+- Null fields: 1 — MDL-0014 context_tokens (config has no
+  max_position_embeddings; model-card 2048 figure not re-verified).
+
+## Notable corrections found by verification (not assumed)
+1. Qwen2.5-72B-Instruct is NOT Apache-2.0: its README declares license_name
+   'qwen' (Qwen License). The 7B model IS Apache-2.0. Recorded separately.
+2. DeepSeek-V3/R1 stored weights are mostly FP8 (F8_E4M3), not BF16, although
+   config torch_dtype says bfloat16. Recorded dtype reflects stored weights.
+3. DeepSeek-V3/R1 paper total (671B) vs HF counted total (684.49B) differ by
+   13.49B; recorded the HF count, paper figure kept in notes.
+4. Qwen3-32B and gpt-oss-120b have explicit head_dim in config (128 and 64)
+   that does NOT equal hidden_size/num_attention_heads (80 and 45). A naive
+   derived check would have failed; the builder validation was corrected.
+5. Mistral-7B-Instruct-v0.3 config has sliding_window=null (full attention);
+   the v0.1 sliding window is gone.
+6. gpt-oss-120b alternates sliding (window 128) and full attention layers.
+7. GPT-J-6B was fetched but dropped: non-standard config keys and no
+   safetensors distribution; MHA coverage comes from OPT-6.7b instead.
+
+## Unresolved items (carried into docs/research/model-database.md)
+- DeepSeek-V3/R1 671B vs 684.49B discrepancy (cause unknown).
+- Gemma-2 paper total vs HF counted total differ by 458,752 params.
+- Falcon-7B-Instruct context_tokens null (2048 not re-verified).
+- MHA and MQA coverage is thin (1 record each).
+- DeepSeek-R1 active 37B is inherited from V3, not directly stated in R1 paper.
+- Llama-3.3-70B has no separate paper (Llama 3 herd paper cited).
+
+## Validation performed
+- python3 -m json.tool data/models.json -> parses OK.
+- Schema check: all 22 required fields present in all 14 records; attention in
+  {mha,gqa,mqa,mla}; architecture in {dense,moe}; head_dim positive int.
+- No commit, push, or PR created (per task instructions).
+- Files touched only: data/models.json, docs/research/model-database.md,
+  evidence-muse004/models-verification.log. Nothing else in the worktree changed.
