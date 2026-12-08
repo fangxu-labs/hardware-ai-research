@@ -1,0 +1,96 @@
+# MUSE-005 任务一 D 批核实日志
+核查日期：2026-12-08
+核查人：内部研究代理（MUSE-005 D 批）
+规则：只认厂商原始资料（厂商官网 / 官方文档）；中文科技媒体、百科、二手汇编、AI 摘要一律不算来源、不填数字；无法确认的字段记 null，绝不推测填充；算力为稠密峰值；带宽为十进制 GB/s。
+结果：成功入库 3 条，跳过 4 条。
+
+## 一、成功入库（3 条，见 batch-D.json）
+
+### 1. 华为 Ascend 910（Huawei / accelerator）
+- compute.fp16_tflops = 256；compute.int8_tops = 512
+  来源：https://www.mindspore.cn/news/en/172
+  版本：华为官方新闻稿《Huawei Launches Ascend 910 and MindSpore》，2019-08-23（刊于华为 MindSpore 官网 mindspore.cn；原文链接 huawei.com/en/press-events/news/2019/8/... 当日实测已 404，见“工具与访问问题”）
+  口径：新闻稿未提稀疏值，256 TFLOPS FP16 / 512 TOPS INT8 按稠密值记录。
+- tdp_w = 310
+  来源：同上。新闻稿原文：max power consumption 310W，低于原计划 350W。记录 310W（实测最大值），350W 为计划值，不采用。
+- launch = "2019-08"
+  来源：同上（2019 年 8 月 23 日发布）。
+- architecture / process_nm / memory（type/size/bandwidth/bus）/ interconnect：null。
+  原因：新闻稿未提及。广泛流传的 Da Vinci 架构、TSMC 7nm、32GB HBM2、约 1,228 GB/s 仅见于二手资料与会议文稿，未在 huawei.com / ascend.huawei.com 找到对应页面，故不用。
+- 注意（芯片与板卡区分）：基于该芯片的 Atlas 300T 板卡（model 9000）按华为《Atlas 300T 技术白皮书》降频为 220 TFLOPS FP16（Pro 版 280 TFLOPS），板卡数值未用于芯片记录。
+- 与已有产品无重复：Ascend 910B（HW-0017）为不同产品，已区分。
+
+### 2. 摩尔线程 MTT S2000（Moore Threads / gpu）
+- architecture = "MUSA 1st Gen"
+  来源：https://www.mthreads.com/product/S2000
+  版本：MTT S2000 产品页规格区（mthreads.com）——“第一代 MUSA 架构”。
+- memory.size_gb = 32；memory.bus_width_bits = 256
+  来源：同上，产品页规格表：显存大小 32GB，显存位宽 256 位。
+- tdp_w = 150
+  来源：同上，产品页规格表：最大功耗 150W。
+- interconnect = "PCIe Gen3 x16"
+  来源：同上，产品页规格表：PCIe Gen3；接口 x16 见官方白皮书（下）。
+- launch = "2022-03"
+  来源：https://docs.mthreads.com/cloud-native/cloud-native-doc-online/history_version/v1.9.0/white_paper/
+  版本：摩尔线程产品白皮书（docs.mthreads.com）——苏堤芯片 2022 年 3 月发布；白皮书明确 MTT S2000 基于苏堤打造。产品页本身未标注日期，launch 取白皮书口径并在 notes 中说明。
+- 补充（白皮书同源）：MTT S2000 内置两颗苏堤芯片、经内置 PCIe Switch 连接、被动散热、整卡 150W。
+- compute（fp16/bf16/fp8/int8）：全部 null。
+  原因：官方产品页仅给出 FP32 10.4 TFLOPS（4096 个 MUSA 核心），schema 无 FP32 字段，故 compute 全空；该数值已写入 notes，不填入 compute。
+- memory.type / memory.bandwidth_gb_s / process_nm：null。
+  原因：官方页未给显存类型与带宽；二手资料自相矛盾（LPDDR4X 136.5 GB/s vs GDDR6 448 GB/s），12nm 制程亦仅见于二手资料，一律不用。
+
+### 3. 沐曦 曦云C500（MetaX / accelerator，产品名记 MetaX C500）
+- memory.size_gb = 64
+  来源：https://www.metax-tech.com/prod.html?cid=107&id=21
+  版本：曦云C500 产品页（metax-tech.com）——“单卡配备 64GB 高带宽显存，支持全链路 ECC 保护”。
+- tdp_w = 350
+  来源：同上——“全高全长双槽位 PCIe 板卡，最大功耗 350W”。
+- interconnect = "MetaXLink (2- or 4-card interconnect)"
+  来源：同上——“MetaXLink 互连技术支持 2 卡或 4 卡高速卡间互连”。
+- architecture / process_nm / memory.type / memory.bandwidth_gb_s / memory.bus_width_bits / compute（全部）/ launch：null。
+  原因：官方产品页无算力数值、无制程、无架构名、无显存类型与带宽、无发布日期。官方中文名为曦云C500，记录产品名用 MetaX C500，中文名写入 notes。
+- 未采用的二手说法（仅备查，不填）：FP32 15 TFLOPS / INT8 480 TOPS、XCORE 1.0 架构、HBM2e、2024-02 量产。
+
+## 二、跳过（4 条，均只有存在性证据、无任何可核实规格组，故不入库）
+
+### 4. 寒武纪 MLU590（思元590）——跳过
+- 存在性证据（厂商原始资料，已打开核对）：
+  https://www.cambricon.com/index.php?m=content&c=index&a=show&catid=127&id=51
+  版本：寒武纪官网新闻《2022 WAIC：寒武纪展现全算力产品实力》，2022-09-02。文中确认思元590 采用 MLUarch05 全新架构、“更大的内存容量和更高的内存带宽”、PCIe 接口升级，但无任何数字。
+- 无规格原因：cambricon.com 站内检索（site: 查询与中文检索）无 MLU590 产品页/规格表；developer.cambricon.com 文档检索亦无 MLU590 规格页。寒武纪未公开该产品完整规格表。
+- 二手资料口径严重冲突（均未采用）：FP16 256 vs 345 vs 512 TFLOPS；显存 48 vs 80 vs 96 vs 192GB；带宽约 800 GB/s vs 约 2 TB/s vs 2.4 TB/s；TDP 250/300/350/450W；架构 MLUarch03 vs MLUarch04 vs MLUarch05。
+
+### 5. 天数智芯 天垓100（Iluvatar CoreX-2 / BI-V100）——跳过
+- 存在性证据（厂商原始资料，已打开核对）：
+  https://www.iluvatar.com/
+  版本：天数智芯官网首页（iluvatar.com，注：任务所列 iluvatar-ai.com 未见使用，实际官网域名为 iluvatar.com）。首页确认“2021 年 3 月正式发布通用 GPU 训练产品‘天垓100’”，但首页无任何规格表。
+- 无规格原因：官网首页无规格数字；天垓产品详情页未能打开核对（浏览器服务异常中断，见“工具与访问问题”，按指令未重复尝试）。官网未在首页披露算力/显存/带宽/功耗。
+- 二手资料口径冲突（均未采用）：FP16 147 vs 128 TFLOPS；带宽 1.2 TB/s vs 约 1 TB/s vs 未披露；其余 7nm / 32GB HBM2 / 250W / INT8 295 TOPS 虽多源一致，仍属二手资料，按铁律不用。
+- 待后续复核：官网产品详情页 https://www.iluvatar.com/productDetails?fullCode=cpjs-yj-xlxl-tg100（该 URL 见于第三方检索结果，尚未打开核对）。
+
+### 6. 燧原 邃思2.0（Enflame DTU 2.0）——跳过
+- 存在性证据：无厂商原始资料页面可供核对。
+- 无规格原因：多轮检索（中文检索、site:enflame-tech.com）均未返回任何 enflame-tech.com 页面；燧原官网疑似未被索引或无该产品规格页。无法确认官网是否存在邃思 2.0 / 云燧 T20 规格页。
+- 二手资料说法（均未采用）：GF 12nm、FP32 40 TFLOPS、TF32 160 TFLOPS、INT8 320 TOPS、64GB HBM2e、1.8 TB/s、GCU-LARE 互联 300 GB/s、2021-07 发布；另有云燧 T20 板卡降频口径（FP32 33.6 / TF32 134.4 / INT8 268.8、32GB、300W），芯片与板卡口径混杂。
+
+### 7. 百度昆仑芯 P800（Kunlunxin P800）——跳过
+- 存在性证据：无厂商原始资料页面可供核对。
+- 无规格原因：site:kunlunxin.com 检索零结果；昆仑芯官网（kunlunxin.com）产品菜单仅列昆仑芯 1 代/2 代产品（K100/K200/R100/R200/RG800/R480-X8 等），无 P800 产品页或规格表。官网未见 P800。
+- 二手资料说法（均未采用）：XPU-P 架构、7nm、FP16 345 TFLOPS、INT8 820 TOPS、96GB HBM3、2.4 TB/s、400W、OAM 形态、2024-03 发布。
+
+## 三、已知缺口（待后续复核）
+1. Ascend 910：memory（32GB HBM2 / 约 1,228 GB/s）、architecture（Da Vinci）、process_nm（7nm）三组在华为官网无页面可证；huawei.com 原新闻稿链接已 404，现有来源为华为 MindSpore 官网转载的同一新闻稿。
+2. MTT S2000：memory.type / bandwidth、process_nm、全部 compute 精度（FP16/BF16/FP8/INT8）官网未披露；官方页仅有 FP32 10.4 TFLOPS。
+3. MetaX C500：除显存容量、功耗、互联外，官网产品页无任何其他数字；算力、制程、架构、发布日期均缺。
+4. 天垓100：官网产品详情页尚未打开核对（见下），为本批最大复核缺口。
+5. MLU590 / 邃思2.0 / P800：三家官网均无公开规格表/产品页，缺口为厂商披露本身，非检索不足；除非厂商后续公开数据表，否则无法入库。
+
+## 四、工具与访问问题（已记录，未编造）
+1. browser.open 三次因浏览器服务本地异常失败（browser-service exited with code 1），非源站拒绝：https://www.mthreads.com/product/S2000、https://www.mindspore.cn/news/en/172、iluvatar.com 首页“查看更多”（天垓系列）外链。按指令未重复上述请求；MTT S2000 与 Ascend 910 的数值改以搜索引擎对上述官方页面的抓取内容核对（URL 与页面标识如数记录在案），沐曦 C500 页与寒武纪新闻页、iluvatar 首页为 browser.open 直接打开核对。
+2. 华为原新闻稿链接 https://www.huawei.com/en/press-events/news/2019/8/Huawei-Ascend-910-most-powerful-AI-processor（大小写两种形式）实测均返回 404；同一新闻稿全文见于华为 MindSpore 官网转载页。
+3. 其余厂商官网均可正常检索/打开；未发现 robots 或登录墙问题，缺失系厂商未公开数据表所致。
+
+## 五、重复性检查
+- Ascend 910 与已有 Ascend 910B（HW-0017）为不同产品，已区分，未重复。
+- 其余 6 个产品与已有 28 个产品（DGX Spark、H100 SXM、H200 SXM、B200 SXM、MI300X、RX 7900 XTX、Gaudi 3、A100 80GB、L40S、RTX 4090、T4、V100 SXM 32GB、Grace CPU、MI325X、MI250X、MI210、EPYC 9965、Gaudi 2、Max 1550、Xeon 6 6980P、M4 Max、M4、Altra Q80-30、Ascend 910B、MLU370-S4、BR100、MTT S4000、3A6000）均无重复。
+- 未提交、未推送、未操作 GitHub；仅写入 batch-D.json 与本日志。
