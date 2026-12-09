@@ -6193,5 +6193,131 @@
       "scope": "尚未核验该具体资产再分发许可；公开可访问不等于可转载",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0296",
+    "domain": "K12",
+    "title": "SIA Understanding Dependencies in the U.S. Semiconductor Supply Chain",
+    "url": "https://www.semiconductors.org/understanding-dependencies-in-the-u-s-semiconductor-supply-chain/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-09",
+    "focus": "上游材料与设备、供应依赖风险",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0297",
+    "domain": "K12",
+    "title": "IEA Energy and AI Executive summary",
+    "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+    "type": "official",
+    "version": "2025 report",
+    "focus": "2024全球数据中心用电估算415 TWh",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0298",
+    "domain": "K12",
+    "title": "IEA Key Questions on Energy and AI Executive summary",
+    "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+    "type": "official",
+    "version": "2026 report",
+    "focus": "2025估算与2030预测区分",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0299",
+    "domain": "K06",
+    "title": "OCP Cold Plate",
+    "url": "https://www.opencompute.org/projects/cooling-environments/cold-plate/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-09",
+    "focus": "冷板至CDU标准化与技术冷却系统",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0300",
+    "domain": "K06",
+    "title": "OCP Immersion Cooling",
+    "url": "https://www.opencompute.org/projects/cooling-environments/immersion/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-09",
+    "focus": "浸没冷却技术、设备兼容与运维",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0301",
+    "domain": "K07",
+    "title": "GitHub Actions disable and enable workflows",
+    "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows",
+    "type": "official",
+    "version": "rolling; observed 2026-12-09",
+    "focus": "公开仓定时任务长期不活跃时停用限制",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者网页入口及相关摘要；未逐段审查",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
   }
 ]

@@ -12,3 +12,6 @@ P1已阶段收口；当前P2及后续能力并行候审。尚未完成 V0.1.0 �
 
 - [硬件目录](hardware/index.md) · [模型目录](models/index.md)
 - [企业AI工程解决方案](solutions/index.md)
+
+
+- [产业与商业研究](industry/index.md) · [创新与社区](community/index.md)

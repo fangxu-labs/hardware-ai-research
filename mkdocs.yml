@@ -23,6 +23,10 @@ nav:
       - 研究人员: academy/researcher.md
       - 企业管理: academy/management.md
   - 企业方案: solutions/index.md
+  - 产业与商业:
+      - 产业研究: industry/index.md
+      - 采购工作表: industry/procurement.md
+  - 创新与社区: community/index.md
   - 全球资料: sources.md
   - 硬件统一目录: hardware/index.md
   - 模型统一目录: models/index.md
