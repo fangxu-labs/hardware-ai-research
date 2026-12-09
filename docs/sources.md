@@ -1,6 +1,6 @@
 # 全球资料索引
 
-334条唯一URL，包含ChatGPT在线核验与Muse报告核验，具体见access；不代表逐页独立审核。所有来源仅链接，NOASSERTION不代表转载许可。
+343条唯一URL，包含ChatGPT在线核验与Muse报告核验，具体见access；不代表逐页独立审核。所有来源仅链接，NOASSERTION不代表转载许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -338,3 +338,12 @@
 | SRC-0332 | K07 | [vLLM vs. SGLang (2026): v0.34.0, KV Cache & Serving Guide](https://www.geek.college/i/vllm-vs-sglang-self-hosted-inference-guide) · 2026-12-02 核对 | vLLM v0.34.0（2026-11-16）默认可扩展 KV 缓存、移除 Model Runner V1、默认 --block-size 64；SGLang v0.5.23（2026-11-02）Paged Experts、HiCache；vLLM v0.33.0 标签名为 v0.33.0rc3 | NOASSERTION（待核验） |
 | SRC-0333 | K07 | [vLLM vs llama.cpp vs SGLang: Which Should You Use?](https://axiomi.si/guides/vllm-vs-llama-cpp) · 2026-12-03 核对 | vLLM v0.34.0（2026-11-16）、SGLang 1.0.0（2026-12-01）、llama.cpp v1.1.0（2026-11-26）、Ollama v0.40.19（2026-11-26） | NOASSERTION（待核验） |
 | SRC-0334 | K07 | [What is ROCm?](https://temperature2.com/p/2026-12-07-learning-what-is-rocm/) · 2026-12-07 | ROCm 10.2.0（2026-12-02）官方支持 PyTorch 2.15、JAX 0.11.2、vLLM 0.32.0、SGLang 0.5.21；MI355X 在 MLPerf Inference v6.0 的 Llama 2 70B 测试中达到 B300 吞吐的 92–104% | NOASSERTION（待核验） |
+| SRC-0335 | K03 | [IBM System/360 architecture history](https://www.ibm.com/docs/en/zos-basic-skills?topic=today-s360-turning-point-in-mainframe-history) · 1964 historical account | 统一架构与软件兼容 | NOASSERTION（待核验） |
+| SRC-0336 | K03 | [Computer History Museum 1971](https://www.computerhistory.org/timeline/1971/) · 1971 timeline | Intel 4004 与微处理器商业化 | NOASSERTION（待核验） |
+| SRC-0337 | K03 | [Computer History Museum 1981](https://www.computerhistory.org/timeline/1981/) · 1981 timeline | IBM PC 5150、8088、操作系统生态 | NOASSERTION（待核验） |
+| SRC-0338 | K08 | [ImageNet Classification with Deep Convolutional Neural Networks](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html) · NeurIPS 2012 | 大规模图像分类与深度卷积网络 | NOASSERTION（待核验） |
+| SRC-0339 | K03 | [In-Datacenter Performance Analysis of a Tensor Processing Unit](https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/) · ISCA 2017 | 专用矩阵计算与数据中心推理 | NOASSERTION（待核验） |
+| SRC-0340 | K05 | [RFC 9293 TCP](https://www.rfc-editor.org/info/rfc9293/) · RFC 9293 (2022) | 可靠字节流与传输协议 | NOASSERTION（待核验） |
+| SRC-0341 | K05 | [RFC 9000 QUIC](https://www.rfc-editor.org/info/rfc9000/) · RFC 9000 (2021) | UDP上安全复用传输 | NOASSERTION（待核验） |
+| SRC-0342 | K05 | [NVIDIA MLNX_OFED RoCE](https://networking-docs.nvidia.com/mlnxofedswum/24.10-5.1.6.1lts/rdma-over-converged-ethernet-roce) · 24.10-5.1.6.1 LTS | RoCEv1/v2、以太网与IP路由 | NOASSERTION（待核验） |
+| SRC-0343 | K05 | [Ethernet Alliance 2025 roadmap](https://ethernetalliance.org/2025-ethernet-alliance-roadmap/) · 2025 roadmap | 以太网演进路线；预测非已交付产品 | NOASSERTION（待核验） |

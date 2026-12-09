@@ -7012,5 +7012,194 @@
       "scope": "具体资产许可待审；仅链接",
       "status": "pending"
     }
+  },
+  {
+    "id": "SRC-0335",
+    "domain": "K03",
+    "title": "IBM System/360 architecture history",
+    "url": "https://www.ibm.com/docs/en/zos-basic-skills?topic=today-s360-turning-point-in-mainframe-history",
+    "type": "official",
+    "version": "1964 historical account",
+    "focus": "统一架构与软件兼容",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0336",
+    "domain": "K03",
+    "title": "Computer History Museum 1971",
+    "url": "https://www.computerhistory.org/timeline/1971/",
+    "type": "official",
+    "version": "1971 timeline",
+    "focus": "Intel 4004 与微处理器商业化",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0337",
+    "domain": "K03",
+    "title": "Computer History Museum 1981",
+    "url": "https://www.computerhistory.org/timeline/1981/",
+    "type": "official",
+    "version": "1981 timeline",
+    "focus": "IBM PC 5150、8088、操作系统生态",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0338",
+    "domain": "K08",
+    "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+    "url": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html",
+    "type": "paper",
+    "version": "NeurIPS 2012",
+    "focus": "大规模图像分类与深度卷积网络",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0339",
+    "domain": "K03",
+    "title": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+    "url": "https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/",
+    "type": "paper",
+    "version": "ISCA 2017",
+    "focus": "专用矩阵计算与数据中心推理",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0340",
+    "domain": "K05",
+    "title": "RFC 9293 TCP",
+    "url": "https://www.rfc-editor.org/info/rfc9293/",
+    "type": "official",
+    "version": "RFC 9293 (2022)",
+    "focus": "可靠字节流与传输协议",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0341",
+    "domain": "K05",
+    "title": "RFC 9000 QUIC",
+    "url": "https://www.rfc-editor.org/info/rfc9000/",
+    "type": "official",
+    "version": "RFC 9000 (2021)",
+    "focus": "UDP上安全复用传输",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0342",
+    "domain": "K05",
+    "title": "NVIDIA MLNX_OFED RoCE",
+    "url": "https://networking-docs.nvidia.com/mlnxofedswum/24.10-5.1.6.1lts/rdma-over-converged-ethernet-roce",
+    "type": "official",
+    "version": "24.10-5.1.6.1 LTS",
+    "focus": "RoCEv1/v2、以太网与IP路由",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0343",
+    "domain": "K05",
+    "title": "Ethernet Alliance 2025 roadmap",
+    "url": "https://ethernetalliance.org/2025-ethernet-alliance-roadmap/",
+    "type": "official",
+    "version": "2025 roadmap",
+    "focus": "以太网演进路线；预测非已交付产品",
+    "checked_on": "2026-12-09",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开入口及相关摘要或历史记录；未全面核验全文或具体资产许可",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
   }
 ]

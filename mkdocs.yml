@@ -77,6 +77,8 @@ nav:
   - AI 安全: research/ai-safety.md
   - RAG 检索增强生成: research/retrieval-augmented-generation.md
   - Agent 智能体: research/ai-agents.md
+  - 计算技术历史与演进: research/computing-evolution.md
+  - 网络传输与集群通信: research/network-transport.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
   - 实验标准与数据结构: research/experiment-standards.md
   - 可复现实验规范: research/reproducibility-guide.md

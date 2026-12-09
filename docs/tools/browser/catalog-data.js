@@ -3743,6 +3743,78 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "2026-12-07",
       "url": "https://temperature2.com/p/2026-12-07-learning-what-is-rocm/"
+    },
+    {
+      "id": "SRC-0335",
+      "name": "IBM System/360 architecture history",
+      "category": "K03",
+      "status": "pending",
+      "scope": "1964 historical account",
+      "url": "https://www.ibm.com/docs/en/zos-basic-skills?topic=today-s360-turning-point-in-mainframe-history"
+    },
+    {
+      "id": "SRC-0336",
+      "name": "Computer History Museum 1971",
+      "category": "K03",
+      "status": "pending",
+      "scope": "1971 timeline",
+      "url": "https://www.computerhistory.org/timeline/1971/"
+    },
+    {
+      "id": "SRC-0337",
+      "name": "Computer History Museum 1981",
+      "category": "K03",
+      "status": "pending",
+      "scope": "1981 timeline",
+      "url": "https://www.computerhistory.org/timeline/1981/"
+    },
+    {
+      "id": "SRC-0338",
+      "name": "ImageNet Classification with Deep Convolutional Neural Networks",
+      "category": "K08",
+      "status": "pending",
+      "scope": "NeurIPS 2012",
+      "url": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html"
+    },
+    {
+      "id": "SRC-0339",
+      "name": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+      "category": "K03",
+      "status": "pending",
+      "scope": "ISCA 2017",
+      "url": "https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/"
+    },
+    {
+      "id": "SRC-0340",
+      "name": "RFC 9293 TCP",
+      "category": "K05",
+      "status": "pending",
+      "scope": "RFC 9293 (2022)",
+      "url": "https://www.rfc-editor.org/info/rfc9293/"
+    },
+    {
+      "id": "SRC-0341",
+      "name": "RFC 9000 QUIC",
+      "category": "K05",
+      "status": "pending",
+      "scope": "RFC 9000 (2021)",
+      "url": "https://www.rfc-editor.org/info/rfc9000/"
+    },
+    {
+      "id": "SRC-0342",
+      "name": "NVIDIA MLNX_OFED RoCE",
+      "category": "K05",
+      "status": "pending",
+      "scope": "24.10-5.1.6.1 LTS",
+      "url": "https://networking-docs.nvidia.com/mlnxofedswum/24.10-5.1.6.1lts/rdma-over-converged-ethernet-roce"
+    },
+    {
+      "id": "SRC-0343",
+      "name": "Ethernet Alliance 2025 roadmap",
+      "category": "K05",
+      "status": "pending",
+      "scope": "2025 roadmap",
+      "url": "https://ethernetalliance.org/2025-ethernet-alliance-roadmap/"
     }
   ]
 };

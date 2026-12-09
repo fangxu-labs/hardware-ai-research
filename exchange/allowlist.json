@@ -53,6 +53,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/academy/assessment.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/academy/foundation.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -93,7 +98,32 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/industry/lifecycle.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/pricing.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/industry/procurement.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/software-ecosystem.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/supply-chain.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/vendors.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -108,12 +138,32 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/ai-agents.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/ai-safety.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/attention-kv.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
     {
       "path": "docs/research/compute-ecosystems.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/computer-architecture.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/computing-evolution.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -153,6 +203,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/experiment-standards.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/finetuning-rl.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -188,6 +243,16 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/knowledge-gap-ledger.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/math-foundations.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/memory-technologies.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -199,6 +264,16 @@
     },
     {
       "path": "docs/research/model-fit-baseline.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/network-transport.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/operating-systems.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -223,12 +298,32 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/reproducibility-guide.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/retrieval-augmented-generation.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/roofline.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
     {
       "path": "docs/research/semiconductor-process-packaging.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/servers-datacenters.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/storage-systems.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -244,6 +339,21 @@
     },
     {
       "path": "docs/solutions/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0001-internal-qa.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0002-multi-device.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0003-build-vs-buy.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
