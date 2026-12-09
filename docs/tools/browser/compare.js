@@ -44,31 +44,33 @@
 
   function fail(msg) { throw new Error(msg); }
 
+  function whatCn(w) { return w === "hardware" ? "硬件" : "模型"; }
+
   function isNum(x) { return typeof x === "number" && Number.isFinite(x); }
 
   function needData(data) {
     data = data || DATA;
     if (!data || !Array.isArray(data.hardware) || !Array.isArray(data.models))
-      fail("compare data not loaded (HarCompareData missing)");
+      fail("对比数据未加载（HarCompareData 缺失）");
     return data;
   }
 
   function findById(list, id, what) {
     for (var i = 0; i < list.length; i++)
       if (list[i].id === id) return list[i];
-    fail("unknown " + what + " id '" + id + "'");
+    fail("未知的" + whatCn(what) + " id '" + id + "'");
     return null;
   }
 
   function checkIds(ids, list, what) {
-    if (!Array.isArray(ids)) fail("ids must be an array");
-    if (ids.length < 2) fail("select at least 2 " + what);
-    if (ids.length > 4) fail("select at most 4 " + what);
+    if (!Array.isArray(ids)) fail("ids 必须为数组");
+    if (ids.length < 2) fail("至少选择 2 个" + whatCn(what));
+    if (ids.length > 4) fail("最多选择 4 个" + whatCn(what));
     var seen = {};
     for (var i = 0; i < ids.length; i++) {
       if (typeof ids[i] !== "string" || !ids[i])
-        fail(what + " id must be a non-empty string");
-      if (seen[ids[i]]) fail("duplicate " + what + " id '" + ids[i] + "'");
+        fail(whatCn(what) + " id 必须为非空字符串");
+      if (seen[ids[i]]) fail("重复的" + whatCn(what) + " id '" + ids[i] + "'");
       seen[ids[i]] = true;
       findById(list, ids[i], what);
     }
@@ -158,7 +160,7 @@
   function kvBytesPerToken(model, kvDtype) {
     // Returns { per_token_bytes, basis } or { per_token_bytes: null, basis }.
     var bpe = KV_DTYPES[kvDtype];
-    if (bpe === undefined) fail("unknown KV dtype '" + kvDtype + "'");
+    if (bpe === undefined) fail("未知的 KV 精度 '" + kvDtype + "'");
     if (isNum(model.kv_bytes_per_token_bf16)) {
       // Recorded BF16 cost already includes layers; scale by element width.
       return { per_token_bytes: model.kv_bytes_per_token_bf16 * bpe / 2,
@@ -191,21 +193,21 @@
     var reserve = opts.runtimeReservedBytes === undefined ? 2000000000 : opts.runtimeReservedBytes;
     var achievable = opts.achievableFraction === undefined ? 0.7 : opts.achievableFraction;
     if (!Number.isSafeInteger(batch) || batch <= 0)
-      fail("batch must be a positive safe integer");
+      fail("batch 必须为正的安全整数");
     if (!Number.isSafeInteger(seqLen) || seqLen <= 0)
-      fail("seq_len must be a positive safe integer");
+      fail("seq_len 必须为正的安全整数");
     if (!Number.isSafeInteger(slidingWindow) || slidingWindow < 0)
-      fail("sliding_window must be a non-negative safe integer");
+      fail("sliding_window 必须为非负的安全整数");
     if (!Number.isSafeInteger(activations) || activations < 0)
-      fail("activations_bytes must be a non-negative safe integer");
+      fail("activations_bytes 必须为非负的安全整数");
     if (!Number.isSafeInteger(reserve) || reserve < 0)
-      fail("runtime_reserved_bytes must be a non-negative safe integer");
+      fail("runtime_reserved_bytes 必须为非负的安全整数");
     if (!isNum(achievable) || !(achievable > 0 && achievable <= 1))
-      fail("achievable_fraction must be in (0, 1]");
+      fail("achievable_fraction 必须在 (0, 1] 内");
     if (!isNum(model.params_total_b) || !(model.params_total_b > 0))
-      fail("model '" + modelId + "' has no params_total_b");
+      fail("模型 '" + modelId + "' 无 params_total_b");
     if (!isNum(hw.memory_gb) || !(hw.memory_gb > 0))
-      fail("hardware '" + hardwareId + "' has no memory_gb");
+      fail("硬件 '" + hardwareId + "' 无 memory_gb");
 
     var warnings = [];
     var params = Math.round(model.params_total_b * 1e9);

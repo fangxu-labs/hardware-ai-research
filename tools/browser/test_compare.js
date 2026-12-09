@@ -64,12 +64,12 @@ ok("compare: exactly 2 and exactly 4 selections are accepted", () => {
 });
 
 ok("compare: rejects 1, 5, duplicate, unknown ids", () => {
-  assert.throws(() => compare.compareHardware(data, ["HW-0001"]), /at least 2/);
+  assert.throws(() => compare.compareHardware(data, ["HW-0001"]), /至少选择 2/);
   assert.throws(() => compare.compareHardware(data,
-    ["HW-0001", "HW-0002", "HW-0003", "HW-0004", "HW-0005"]), /at most 4/);
-  assert.throws(() => compare.compareHardware(data, ["HW-0001", "HW-0001"]), /duplicate/);
-  assert.throws(() => compare.compareHardware(data, ["HW-0001", "HW-NOPE"]), /unknown/);
-  assert.throws(() => compare.compareHardware(data, "HW-0001"), /array/);
+    ["HW-0001", "HW-0002", "HW-0003", "HW-0004", "HW-0005"]), /最多选择 4/);
+  assert.throws(() => compare.compareHardware(data, ["HW-0001", "HW-0001"]), /重复/);
+  assert.throws(() => compare.compareHardware(data, ["HW-0001", "HW-NOPE"]), /未知/);
+  assert.throws(() => compare.compareHardware(data, "HW-0001"), /数组/);
 });
 
 /* ---------- model / hardware fit ---------- */
@@ -157,15 +157,15 @@ ok("fit: rejects bad inputs", () => {
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, batch: 0 }), /batch/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, batch: 1.5 }), /batch/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, seqLen: -1 }), /seq_len/);
-  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, batch: 1e16 }), /safe integer/);
+  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, batch: 1e16 }), /安全整数/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, slidingWindow: -4 }), /sliding_window/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, activationsBytes: -1 }), /activations/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, achievableFraction: 0 }), /achievable/);
   assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, achievableFraction: 1.5 }), /achievable/);
-  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, kvDtype: "int4" }), /KV dtype/);
-  assert.throws(() => compare.fitModel(data, "MDL-NOPE", "HW-0001", base), /unknown model/);
-  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-NOPE", base), /unknown hardware/);
-  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0017", base), /no memory_gb/);
+  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0001", { ...base, kvDtype: "int4" }), /KV 精度/);
+  assert.throws(() => compare.fitModel(data, "MDL-NOPE", "HW-0001", base), /未知的模型/);
+  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-NOPE", base), /未知的硬件/);
+  assert.throws(() => compare.fitModel(data, "MDL-0001", "HW-0017", base), /无 memory_gb/);
 });
 
 /* ---------- KV cross-check vs capacity.js ---------- */
