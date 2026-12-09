@@ -8,4 +8,12 @@
 - [研究课题：算力与推理速度](research/roofline.md)
 - [工具中心](tools/index.md)
 
-P1-R01 建设中；尚未完成 V0.1.0 正式发布。资料索引不代表已经掌握。
+P1已阶段收口；当前P2及后续能力并行候审。尚未完成 V0.1.0 正式发布。资料索引不代表已经掌握。
+
+- [硬件目录](hardware/index.md) · [模型目录](models/index.md)
+- [企业AI工程解决方案](solutions/index.md)
+
+
+- [产业与商业研究](industry/index.md) · [创新与社区](community/index.md)
+
+- [整体建设与缺口](progress.md)

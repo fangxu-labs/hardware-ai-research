@@ -1,0 +1,118 @@
+# MUSE-005 任务三第二批：RES-0015 / RES-0016 / RES-0017 验证日志
+
+基线：b1e1a72（PR #10 头，已有 RES-0001 至 RES-0011）。
+工作目录：/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-tx
+验证日期：2026-12-08。阅读方式：browser.search + browser.open 实际打开 arXiv 摘要页与 GitHub 发布页/文件树/文件。
+说明：/tmp 在本轮写满（tee 报错 No space left on device），计算器输出以工具返回的 stdout 为准，已逐条抄入本日志；未用 /tmp 存任何验证产物。
+
+## 一、每篇资料清单
+
+### RES-0015 Transformer计算过程与源码分析（2 条原始资料）
+
+1. Vaswani 等，《Attention Is All You Need》—— https://arxiv.org/abs/1706.03762 —— arXiv:1706.03762v7（2017-06-12 提交，2023-08-02 最后修订）—— 2026-12-08 阅读摘要页；d_model=512、h=8、编码器/解码器各 6 层取自论文 §3（arXiv PDF 正文经检索返回核对）。
+2. ggml-org，《llama.cpp》发布版 v0.9.0 —— https://github.com/ggml-org/llama.cpp/releases/tag/v0.9.0 —— v0.9.0（ggml v0.29.0）—— 2026-12-08 阅读发布页、v0.9.0 版 src/ 文件树、src/llama-graph.cpp、src/llama-kv-cache.h。
+
+### RES-0016 大模型预训练与分布式训练（4 条原始资料）
+
+1. Hoffmann 等，《Training Compute-Optimal Large Language Models》（Chinchilla）—— https://arxiv.org/abs/2203.15556 —— arXiv:2203.15556v1（2022-03-29 提交）—— 2026-12-08 阅读摘要页。
+2. Kaplan 等，《Scaling Laws for Neural Language Models》—— https://arxiv.org/abs/2001.08361 —— arXiv:2001.08361（2020-01-23 提交）—— 2026-12-08 阅读摘要页；拟合指数 α_N≈0.076、α_D≈0.095、α_C≈0.050 取自论文 §3（arXiv PDF 正文经检索返回核对）。
+3. Shoeybi 等，《Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism》—— https://arxiv.org/abs/1909.08053 —— arXiv:1909.08053v4（2019-09-17 提交，2020-03-13 最后修订）—— 2026-12-08 阅读摘要页。
+4. Rajbhandari 等，《ZeRO: Memory Optimizations Toward Training Trillion Parameter Models》—— https://arxiv.org/abs/1910.02054 —— arXiv:1910.02054v3（2019-10-04 提交，2020-05-13 最后修订）—— 2026-12-08 阅读摘要页。
+
+### RES-0017 SFT、LoRA、QLoRA与强化学习（5 条原始资料）
+
+1. Ouyang 等，《Training language models to follow instructions with human feedback》（InstructGPT）—— https://arxiv.org/abs/2203.02155 —— arXiv:2203.02155（2022-03-04 提交）—— 2026-12-08 阅读摘要页。
+2. Hu 等，《LoRA: Low-Rank Adaptation of Large Language Models》—— https://arxiv.org/abs/2106.09685 —— arXiv:2106.09685v2（2021-06-17 提交，2021-10-16 最后修订）—— 2026-12-08 阅读摘要页；W_0+BA 形式与 r(d+k) 参数量取自论文正文（arXiv PDF/ar5iv 正文经检索返回核对）。
+3. Dettmers 等，《QLoRA: Efficient Finetuning of Quantized LLMs》—— https://arxiv.org/abs/2305.14314 —— arXiv:2305.14314（2023-05-23 提交）—— 2026-12-08 阅读摘要页；“>780GB → <48GB”、双重量化约 0.37 bit/参数（65B 约 3 GB）取自论文正文（arXiv HTML 正文经检索返回核对）。
+4. Rafailov 等，《Direct Preference Optimization: Your Language Model is Secretly a Reward Model》（DPO）—— https://arxiv.org/abs/2305.18290 —— arXiv:2305.18290v3（2023-05-29 提交，2024-07-29 最后修订）—— 2026-12-08 阅读摘要页。
+5. Shao 等，《DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models》（GRPO）—— https://arxiv.org/abs/2402.03300 —— arXiv:2402.03300v3（2024-02-05 提交，2024-04-27 最后修订）—— 2026-12-08 阅读摘要页；GRPO 的 GSM8K 82.9% → 88.2%、MATH 46.8% → 51.7% 取自论文正文（经检索返回核对）。
+
+## 二、计算案例核对记录
+
+### RES-0015
+
+C15-1 权重 7B BF16：
+命令：python3 tools/capacity.py weights --params 7000000000 --dtype bf16
+输出：{"bytes": 14000000000, "GB": 14.0, "GiB": 13.0385, "params": 7000000000, "dtype": "bf16", "bytes_per_param": 2.0, ...}
+手算复核：7e9 × 2 = 14e9 字节 = 14.0 GB。一致。
+
+C15-2 权重 70B BF16：
+命令：python3 tools/capacity.py weights --params 70000000000 --dtype bf16
+输出：{"bytes": 140000000000, "GB": 140.0, "GiB": 130.3852, ...}
+手算复核：70e9 × 2 = 140e9 字节 = 140.0 GB。一致。
+
+C15-3 KV（Qwen2.5-7B 式 GQA，batch=1，seq=4096）：
+命令：python3 tools/capacity.py kv --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --batch 1 --seq-len 4096
+输出：{"bytes": 234881024, "GB": 0.2349, "per_token_bytes": 57344, ...}
+手算复核：每 token 每层 2×4×128=1024 元素 ×28 层 ×2 字节 = 57,344 字节；×4096 = 234,881,024 字节 = 0.2349 GB。一致。与前置 RES-0010 案例二同配置 batch=1 的 0.2349 GB 一致。
+
+C15-4 选择器（A100 80GB，HW-0001：BF16 312 TFLOPS、带宽 2039 GB/s、80 GB；price_per_hour_usd=0.0，故不引用成本输出）：
+命令（python3 -c，导入 tools/selector.py 的 GPUCandidate/Workload/evaluate 与 tools/capacity.py 的 WeightSpec/KVSpec）：
+Workload：7B BF16、GQA 28 层/4 KV 头、batch=1、seq=4096、SLO 10.0 ms。
+输出：verdict SURVIVOR；tpot_bound_ms_peak 6.87；tpot_bound_ms_achievable 9.81；arithmetic_intensity 1.0；total_footprint_bytes 14234881024；max_batch_at_this_vram 280；bottleneck bandwidth。
+手算复核：14e9 ÷ 2.039e12 × 1000 = 6.87 ms，与峰值下界一致；总足迹 = 权重 14,000,000,000 + KV 234,881,024 = 14,234,881,024 字节。一致。
+同工作负载 batch=16：verdict SURVIVOR；TPOT 下界不变（6.87/9.81 ms）；kv_bytes 3758096384（3.7581 GB）；total_footprint_bytes 17758096384；intensity 16.0。手算复核：14e9 + 3,758,096,384 = 17,758,096,384 字节。一致。
+
+### RES-0016
+
+C16-1 Chinchilla 总算力：
+命令：python3 -c "print(6*70e9*1.4e12)" → 5.88e+23
+手算复核：6 × 70e9 × 1.4e12 = 5.88e23 FLOPs；D/N = 1.4e12/70e9 = 20 token/参数。一致。
+7B 对照：python3 -c 复核 6×7e9×1.4e11 = 5.88e21 FLOPs，为 Chinchilla 的 1%。一致。
+Gopher 数据量反推（摘要“4 倍数据”）：1.4T ÷ 4 = 0.35T token；0.35e12/280e9 ≈ 1.25 token/参数。推导已在正文标注为反推值。
+
+C16-2 混合精度 Adam 显存账：
+命令：weights --params 7000000000 --dtype bf16 → 14.0 GB；--dtype fp32 → 28.0 GB；weights --params 70000000000 --dtype bf16 → 140.0 GB；--dtype fp32 → 280.0 GB。
+手算复核：7B：14+14+28+28+28 = 112 GB；70B：140+140+280+280+280 = 1120 GB。一致。
+检查点：7B 14+28+28+28 = 98 GB（权重 + FP32 主权重 + Adam 两阶矩，不含梯度）。一致。
+
+C16-3 ZeRO-1（7B，N_d=8）：
+手算复核（python3 -c）：14+14+(28+28+28)/8 = 38.5 GB；公式 (4+12/8)×7 = 38.5 GB；112 ÷ 38.5 ≈ 2.9 倍。一致。
+纠错记录：首轮手算误写为 (28+28)/8（漏算 FP32 主权重），得 35.0 GB；已发现并更正为 38.5 GB，正文采用更正值。
+附带复核（同一账本推导，未写入正文主表）：ZeRO-2 (2+14/8)×7 = 26.25 GB；ZeRO-3 16×7/8 = 14.0 GB。
+
+### RES-0017
+
+C17-1 LoRA 参数账：
+命令：python3 -c "print(8*(3584+3584)); print(2*28*8*(3584+3584))" → 57344；3211264
+手算复核：单矩阵 8×7168 = 57,344；两矩阵 ×28 层 = 3,211,264。一致。r=16 时翻倍为约 6.4M（线性关系）。
+
+C17-2 LoRA 可训练参数显存：
+命令：weights --params 3211264 --dtype bf16 → {"bytes": 6422528, "GB": 0.0064, ...}；--dtype fp32 → {"bytes": 12845056, "GB": 0.0128, ...}
+手算复核：14 + 0.0064 + 0.0128 + 2×0.0128 = 14.0449 GB（正文写约 14.04 GB）。一致。
+全参数对照 112 GB 取自 RES-0016 案例二（C16-2），非本轮重算。
+
+C17-3 QLoRA 65B 权重：
+命令：weights --params 65000000000 --dtype nf4 → {"bytes": 32500000000, "GB": 32.5, "GiB": 30.268, ...}；--dtype bf16 → {"bytes": 130000000000, "GB": 130.0, ...}
+手算复核：65e9 × 0.5 = 32.5e9 字节 = 32.5 GB；65e9 × 2 = 130 GB。一致。
+论文对照：48 − 32.5 = 15.5 GB 余量装适配器/优化器状态/激活（论文的 <48 GB 为整机实测账，正文已注明）。
+7B NF4 权重（附带）：weights --params 7000000000 --dtype nf4 → 3.5 GB。手算 7e9 × 0.5 = 3.5 GB。一致。
+
+## 三、源码引用核对记录
+
+仓库：ggml-org/llama.cpp；版本：发布版 v0.9.0（ggml v0.29.0）；2026-12-08 实际打开：
+- 发布页 https://github.com/ggml-org/llama.cpp/releases/tag/v0.9.0：确认 v0.9.0 引入 OCP FP8 E4M3 量化类型、`flash_attn_ext_rows` 算子、ggml v0.29.0。
+- 文件树 https://github.com/ggml-org/llama.cpp/tree/v0.9.0/src：确认 src/ 下存在 models/ 目录及 llama-model.cpp、llama-context.cpp、llama-sampler.cpp、llama-quant.cpp、llama-vocab.cpp、llama-graph.cpp、llama-kv-cache.h 等文件。
+- 文件 https://github.com/ggml-org/llama.cpp/blob/v0.9.0/src/llama-graph.cpp（1,423 行）：确认 `build_attn_inp_kq_mask()`、`build_attn_inp_attn_mask()`、`llm_graph_input_embd::set_input()` 存在；确认文件 include llama-kv-cache.h、llama-graph.h、llama-model.h 等。
+- 文件 https://github.com/ggml-org/llama.cpp/blob/v0.9.0/src/llama-kv-cache.h（555 行）：确认 `llama_kv_cache` 类、`slot_info` 结构、`find_slot()`、`prepare()`、`get_k()`、`get_v()`、`cpy_k()`、`cpy_v()`、`state_write()`、`state_read()`、`get_n_kv_slices()` 存在；确认 kv_layer 结构含每层 k/v 张量。
+- 未打开：src/models/ 下各架构模型文件的正文、src/llama-sampler.cpp 正文、src/llama-context.cpp 正文——正文与已知边界已如实说明未读，不得引用其中函数名。
+
+## 四、未验证项清单
+
+1. RES-0015：原论文基础模型 d_model=512、h=8、6 层取自论文 §3（arXiv PDF 正文经检索返回核对），未逐行重读全 PDF；RoPE、SwiGLU、RMSNorm 等现代变体不在 2017 年原文中，未展开。
+2. RES-0015：llama.cpp 逐层建图的具体函数（src/models/ 下各架构的注意力/FFN 组装）未打开；llama-sampler.cpp 正文未读，只确认文件存在。
+3. RES-0015：A100 的 312 TFLOPS / 2039 GB/s 取自本仓库硬件库 HW-0001，未在本轮重核厂商页面。
+4. RES-0016：Kaplan 拟合指数（0.076/0.095/0.050）取自论文 §3（arXiv PDF 正文经检索返回核对）；Chinchilla 三方法拟合指数的逐表核对未做，正文只写“等比缩放”结论。
+5. RES-0016：Megatron 每层集合通信的具体次数、流水线气泡定量公式未重读论文正文，正文未引用；细讲留给 RES-0018。
+6. RES-0016：激活显存、学习率调度、数据配比（清洗、去重、配比）未展开；无未经核对的激活公式。
+7. RES-0017：DPO 与 GRPO 目标函数的逐字形式以论文正文为准；本轮只核对了摘要页，正文公式逐字对照未做，引用以 arXiv:2305.18290v3 与 arXiv:2402.03300v3 正文为准。
+8. RES-0017：InstructGPT 的 PPO 超参数、奖励模型结构、KL 系数 β 取值未重读正文，正文未引用具体数值；LoRA 缩放因子 α（ΔW 乘 α/r）未核对正文，公式中未写。
+9. 三篇均不包含任何硬件实测：全部时延为带宽下界或选择器上界；论文报告的加速比/准确率均为论文在其硬件与配置下的结果，不是本仓库复现。
+
+## 五、行数统计
+
+- docs/research/transformer-computation-source.md：94 行
+- docs/research/pretraining-distributed.md：97 行
+- docs/research/finetuning-rl.md：100 行
+- 均在 80–120 行要求内。标题、编号核对：RES-0015 / RES-0016 / RES-0017 均正确；grep 检查三篇正文无 RES-0011 至 RES-0014 残留；RES-0018 的提及为任务指定的前瞻引用（3D 并行细讲留给 RES-0018）。
+- 本轮只写了上述 3 篇文档与本日志 1 个文件，未碰其他任何文件，未做 git 操作，未联网操作 GitHub（GitHub 内容仅经 browser.open 阅读）。

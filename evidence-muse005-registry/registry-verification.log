@@ -1,0 +1,146 @@
+# MUSE-005 来源证据与许可证台账补齐 — 登记核对记录
+
+任务：registry 登记（MUSE-005 任务四的一部分）。基线 b1e1a72。工作区
+/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005。
+只改动 sources/registry.json、data/catalog-index.json，并新建本日志。
+未提交、未推送、未合并、未操作真实硬件、无费用。
+
+## 1. 收集方法
+
+脚本收集（/tmp/muse005-collect.py，仓库外 scratch，不入库）：
+- data/hardware.json HW-0023..HW-0047 全部 sources[].url；
+- data/models.json MDL-0015..MDL-0030 全部 sources[].url；
+- 冻结 11 条（MDL-0003/0004/0005/0007/0008/0009/0010/0011/0012/0013/0014）
+  与基线 b1e1a72 同文件逐条比对，只取新增 URL；
+- 9 篇新教材（RES-0012–0020）正文“原始资料”一节的全部 http(s) 链接。
+去重口径：去掉末尾斜杠差异、去掉 tracking 参数（utm_*/fbclid/gclid/mc_cid/
+mc_eid/ref/spm）后精确比较；再与现有 registry 的 126 个 URL 同口径比对。
+
+收集结果：
+- 候选去重后 URL 共 165 个；
+- 其中 4 个已在 registry 登记，跳过不重复登记；
+- 新登记 161 个，编号 SRC-0127..SRC-0287；
+- 按来源分：硬件 49、模型 79、冻结模型新增 33、教材 0（见第 4 节）。
+
+## 2. 已登记、跳过（4 个）
+
+- SRC-0103 https://arxiv.org/abs/2412.19437（DeepSeek-V3 Technical Report；MDL-0023 paper_url）
+- SRC-0093 https://arxiv.org/abs/2505.09388（Qwen3 Technical Report；MDL-0015 paper_url）
+- SRC-0043 https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf（NVIDIA Ada GPU Architecture whitepaper v2.02；HW-0024 process_nm、HW-0026 复用）
+- SRC-0094 https://raw.githubusercontent.com/meta-llama/llama-models/main/models/sku_list.py（MDL-0018 layers/heads/vocab）
+
+## 3. 新登记 161 条（SRC-0127..SRC-0287）
+
+字段规范：title 用来源页面真实标题（产品名/论文名/文档名；HF API 与
+config/index 文件沿用仓库已有“索引标签”体例，如 SRC-0085/0086）；
+version 用引用记录的 version 字符串（commit SHA、数据表版本）或
+“rolling; observed 2026-12-08”；focus 为“记录 ID 产品/模型名 记录字段：字段名”；
+checked_on 2026-12-08；status M2；access 如实写核验归属（硬件/模型代理在线
+核验 + 本轮登记未逐页独立复核，见下）；rights 固定
+"link-only; underlying rights retained"。
+
+分布：domain K09 112（模型）、K03 35（芯片产品/数据表/架构文档）、K12 11
+（厂商新闻稿/发布）、K06 2（Jetson AGX Orin 技术简报、Graviton4 EC2 实例）、
+K02 1（Apple M3 家族 3nm 工艺 PDF）；type official 149、paper 7、source-code 5。
+
+许可证：156 条为默认 {identifier: NOASSERTION, status: pending,
+evidence_url: null, reviewed_on: null, scope: "具体资产许可未独立核验；仅链接",
+reuse: "link-only"}。5 条因来源页面自身明确声明许可证而按页面登记
+（status publisher-policy-identified，evidence_url 指向声明页本身，
+reviewed_on 2026-12-08）：
+- SRC-0211 DeepSeek-V3.1 LICENSE：MIT
+- SRC-0218 DeepSeek-V3.2 LICENSE：MIT
+- SRC-0224 Kimi-K2-Instruct LICENSE：Modified-MIT（LICENSE 文件原文 "Modified MIT License"）
+- SRC-0252 Phi-4 LICENSE：MIT
+- SRC-0237 Mistral AI Research License (MRL-0.1)：MRL-0.1
+
+标题核对（本轮实读 arXiv 摘要页修正 4 处，引用记录的 version 字符串原为
+描述性备注、不是论文标题）：
+- SRC-0215 arXiv:2512.02556 → "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"（2025-12-02 提交）
+- SRC-0221 arXiv:2507.20534 → "Kimi K2: Open Agentic Intelligence"
+- SRC-0227 arXiv:2508.06471 → "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+- SRC-0244 arXiv:2503.19786 → "Gemma 3 Technical Report"
+其余 3 篇 arXiv 标题与引用记录一致（Qwen2.5-Coder Technical Report、
+Qwen2.5-VL Technical Report、Phi-4 Technical Report），未改动。
+另修正 1 处：SRC-0233（docs.mistral.ai 模型文档页）标题原为自动生成的
+"Hugging Face 模型仓库"，改为 "Mistral Large 2 (24.07) — Mistral AI
+documentation model page"。
+
+access 字段诚实说明：本轮登记人未逐页独立打开核验这 161 个 URL；核验工作
+由硬件/模型代理在线完成（其验证日志见 evidence-muse005-hw/ 与
+evidence-muse005-md/），access 字段据此写明归属，未谎称本人核验。
+
+## 4. 教材来源（0 个 URL）
+
+9 篇新教材正文经脚本全文扫描，共 0 个 http(s) 链接。其“原始资料”一节只
+列出文献名称、出版方、编号与日期（如 Intel ISA 参考编号 319433-023、
+Arm SVE 文档、TSMC 3DFabric 页面、UCIe 4.0 规范），未给出任何 URL，因此
+本轮无教材来源可登记。教材引用的文献名称与 registry 条目未做 URL 级
+对应——这是教材侧的缺口（缺 URL 引用），不在本任务改动范围内（禁改教材正文）。
+
+## 5. catalog-index 回填（25 条）
+
+data/catalog-index.json 仅改 HW-0023..HW-0047 的 source_ids，其他条目未动；
+每条填入其 hardware.json 记录实际引用的来源对应的 SRC ID（同一 URL 被多
+条记录引用时复用同一 SRC ID，如 SRC-0043、SRC-0135）：
+- HW-0023 = SRC-0129, SRC-0127, SRC-0130, SRC-0128
+- HW-0024 = SRC-0133, SRC-0131, SRC-0043, SRC-0132
+- HW-0025 = SRC-0138, SRC-0137, SRC-0136, SRC-0135, SRC-0134
+- HW-0026 = SRC-0140, SRC-0043, SRC-0139
+- HW-0027 = SRC-0143, SRC-0141, SRC-0142
+- HW-0028 = SRC-0145, SRC-0135, SRC-0144
+- HW-0029 = SRC-0146, SRC-0147, SRC-0148
+- HW-0030 = SRC-0149
+- HW-0031 = SRC-0150
+- HW-0032 = SRC-0152, SRC-0151
+- HW-0033 = SRC-0155, SRC-0154, SRC-0153
+- HW-0034 = SRC-0156, SRC-0157
+- HW-0035 = SRC-0159, SRC-0158
+- HW-0036 = SRC-0160, SRC-0161
+- HW-0037 = SRC-0162
+- HW-0038 = SRC-0163
+- HW-0039 = SRC-0165, SRC-0164
+- HW-0040 = SRC-0166
+- HW-0041 = SRC-0167
+- HW-0042 = SRC-0168
+- HW-0043 = SRC-0169
+- HW-0044 = SRC-0171, SRC-0170
+- HW-0045 = SRC-0172
+- HW-0046 = SRC-0173
+- HW-0047 = SRC-0174, SRC-0175
+
+## 6. 校验结果（2026-12-08）
+
+- python3 scripts/check_registry.py：PASS（287 source records, 12 domains）
+- python3 scripts/check_catalogs.py：PASS（hardware 46 + catalog 7，有效规格身份 50；models 30 + catalog 3；3 条模型与 PR #8 同版本警告为已知项）
+- python3 scripts/check_unified_catalog.py：FAIL（见第 7 节；本任务针对的 source_ids 断言已通过）
+- 独立核对脚本（/tmp/muse005-verify.py）：ALL PASS，12 项：
+  registry 287 条；无重复 ID；旧 ID SRC-0001..0126 完整；新 ID 连续
+  SRC-0127..0287；旧 126 条与基线 b1e1a72 逐条一致；每个新 URL 在 registry
+  中恰好出现一次；161 个新 URL 互不重复；新 URL 与旧 registry 无碰撞；
+  25 条回填 source_ids 全部非空、属于 registry、与 hardware.json 引用逐条
+  一致；既有硬件索引 source_ids 未被改动；许可证 156 默认 + 5 声明。
+
+## 7. 未闭合缺口（本任务范围外，需其他 lane 或收口处理）
+
+1. check_unified_catalog.py 仍失败：最后一条断言（observations 完备性）
+   要求 data/models.json 的全部 30 条记录都在 catalog-index 的 models
+   observations 中出现，但新增的 MDL-0015..MDL-0030 共 16 条在索引的
+   models 列表中尚无身份（索引 models 仍为 14 条）。本任务针对的
+   source_ids 非空断言已通过；失败点与 source_ids 无关。本任务明确限定
+   catalog-index 只填 HW-0023..HW-0047 的 source_ids、其他条目不动，故
+   未补这 16 个模型身份——需模型 lane 或集成方补齐 models 索引。
+   该缺口在本任务开始前即已存在（开始时索引 models 已为 14 条、
+   models.json 已为 30 条），非本轮改动引入。
+2. 教材 RES-0012–0020 的“原始资料”无 URL（见第 4 节）：教材引用的
+   文献未与 registry 做 URL 级对应。
+3. 161 个新登记 URL 中，除 4 篇 arXiv 论文标题经本轮实读修正外，其余
+   标题取自引用记录的 version 字符串或产品/模型名，未逐页独立打开
+   核验——access 字段已如实注明。
+
+## 8. 改动清单
+
+- sources/registry.json：126 → 287 条，仅追加 SRC-0127..SRC-0287，旧 126 条逐条与基线一致。
+- data/catalog-index.json：仅 HW-0023..HW-0047 的 source_ids 由 [] 填为上表。
+- evidence-muse005-registry/registry-verification.log：本文件（新建）。
+其余文件未动。

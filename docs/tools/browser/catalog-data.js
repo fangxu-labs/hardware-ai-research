@@ -1,0 +1,3471 @@
+window.HarCatalog = {
+  "hardware": [
+    {
+      "id": "HW-NVIDIA-DGX-SPARK",
+      "name": "NVIDIA DGX Spark (GB10)",
+      "category": "system",
+      "status": "candidate",
+      "scope": "shared-system",
+      "source_ids": [
+        "SRC-0028"
+      ]
+    },
+    {
+      "id": "HW-NVIDIA-H100-SXM",
+      "name": "NVIDIA H100 SXM",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ]
+    },
+    {
+      "id": "HW-NVIDIA-H200-SXM",
+      "name": "NVIDIA H200 SXM",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ]
+    },
+    {
+      "id": "HW-NVIDIA-B200-SXM",
+      "name": "NVIDIA B200 SXM",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0032"
+      ]
+    },
+    {
+      "id": "HW-AMD-MI300X",
+      "name": "AMD Instinct MI300X",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0033"
+      ]
+    },
+    {
+      "id": "HW-AMD-RX7900XTX",
+      "name": "AMD Radeon RX 7900 XTX",
+      "category": "graphics-card",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0034"
+      ]
+    },
+    {
+      "id": "HW-INTEL-GAUDI3",
+      "name": "Intel Gaudi 3 accelerator",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "dedicated-per-accelerator",
+      "source_ids": [
+        "SRC-0035"
+      ]
+    },
+    {
+      "id": "HW-0001",
+      "name": "A100 80GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0040",
+        "SRC-0041"
+      ]
+    },
+    {
+      "id": "HW-0002",
+      "name": "L40S",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0042",
+        "SRC-0043",
+        "SRC-0044"
+      ]
+    },
+    {
+      "id": "HW-0003",
+      "name": "RTX 4090",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0043",
+        "SRC-0045",
+        "SRC-0046"
+      ]
+    },
+    {
+      "id": "HW-0004",
+      "name": "T4",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0047",
+        "SRC-0048"
+      ]
+    },
+    {
+      "id": "HW-0005",
+      "name": "V100 SXM 32GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0049",
+        "SRC-0050"
+      ]
+    },
+    {
+      "id": "HW-0006",
+      "name": "Grace CPU (GH200)",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0051",
+        "SRC-0052",
+        "SRC-0053"
+      ]
+    },
+    {
+      "id": "HW-0007",
+      "name": "MI325X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0054",
+        "SRC-0055",
+        "SRC-0056"
+      ]
+    },
+    {
+      "id": "HW-0008",
+      "name": "MI250X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0057",
+        "SRC-0058"
+      ]
+    },
+    {
+      "id": "HW-0009",
+      "name": "MI210",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0059",
+        "SRC-0060",
+        "SRC-0058"
+      ]
+    },
+    {
+      "id": "HW-0010",
+      "name": "EPYC 9965",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0061",
+        "SRC-0062"
+      ]
+    },
+    {
+      "id": "HW-0011",
+      "name": "Gaudi 2",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0063",
+        "SRC-0064",
+        "SRC-0065",
+        "SRC-0066",
+        "SRC-0067"
+      ]
+    },
+    {
+      "id": "HW-0012",
+      "name": "Max 1550",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0068",
+        "SRC-0069",
+        "SRC-0070"
+      ]
+    },
+    {
+      "id": "HW-0013",
+      "name": "Xeon 6 6980P",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0071"
+      ]
+    },
+    {
+      "id": "HW-0014",
+      "name": "M4 Max",
+      "category": "soc",
+      "status": "candidate",
+      "scope": "shared-system; verify configuration",
+      "source_ids": [
+        "SRC-0072"
+      ]
+    },
+    {
+      "id": "HW-0015",
+      "name": "M4",
+      "category": "soc",
+      "status": "candidate",
+      "scope": "shared-system; verify configuration",
+      "source_ids": [
+        "SRC-0073",
+        "SRC-0072"
+      ]
+    },
+    {
+      "id": "HW-0016",
+      "name": "Altra Q80-30",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0074",
+        "SRC-0075"
+      ]
+    },
+    {
+      "id": "HW-0017",
+      "name": "Ascend 910B",
+      "category": "accelerator",
+      "status": "existence-only",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0076"
+      ]
+    },
+    {
+      "id": "HW-0018",
+      "name": "MLU370-S4",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0077",
+        "SRC-0078",
+        "SRC-0079"
+      ]
+    },
+    {
+      "id": "HW-0019",
+      "name": "BR100",
+      "category": "accelerator",
+      "status": "existence-only",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0080"
+      ]
+    },
+    {
+      "id": "HW-0020",
+      "name": "MTT S4000",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0081"
+      ]
+    },
+    {
+      "id": "HW-0022",
+      "name": "3A6000",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0082",
+        "SRC-0083",
+        "SRC-0084"
+      ]
+    },
+    {
+      "id": "HW-0023",
+      "name": "H100 PCIe 80GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0129",
+        "SRC-0127",
+        "SRC-0130",
+        "SRC-0128"
+      ]
+    },
+    {
+      "id": "HW-0024",
+      "name": "L4",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0133",
+        "SRC-0131",
+        "SRC-0043",
+        "SRC-0132"
+      ]
+    },
+    {
+      "id": "HW-0025",
+      "name": "A10",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0138",
+        "SRC-0137",
+        "SRC-0136",
+        "SRC-0135",
+        "SRC-0134"
+      ]
+    },
+    {
+      "id": "HW-0026",
+      "name": "RTX 6000 Ada",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0140",
+        "SRC-0043",
+        "SRC-0139"
+      ]
+    },
+    {
+      "id": "HW-0027",
+      "name": "Jetson AGX Orin 64GB",
+      "category": "soc",
+      "status": "candidate",
+      "scope": "shared-system; verify configuration",
+      "source_ids": [
+        "SRC-0143",
+        "SRC-0141",
+        "SRC-0142"
+      ]
+    },
+    {
+      "id": "HW-0028",
+      "name": "RTX A6000",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0145",
+        "SRC-0135",
+        "SRC-0144"
+      ]
+    },
+    {
+      "id": "HW-0029",
+      "name": "Apple M3 Max",
+      "category": "soc",
+      "status": "candidate",
+      "scope": "shared-system; verify configuration",
+      "source_ids": [
+        "SRC-0146",
+        "SRC-0147",
+        "SRC-0148"
+      ]
+    },
+    {
+      "id": "HW-0030",
+      "name": "MI300A",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0149"
+      ]
+    },
+    {
+      "id": "HW-0031",
+      "name": "MI100",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0150"
+      ]
+    },
+    {
+      "id": "HW-0032",
+      "name": "EPYC 9654",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0152",
+        "SRC-0151"
+      ]
+    },
+    {
+      "id": "HW-0033",
+      "name": "Xeon Max 9480",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0155",
+        "SRC-0154",
+        "SRC-0153"
+      ]
+    },
+    {
+      "id": "HW-0034",
+      "name": "Arc A770 16GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0156",
+        "SRC-0157"
+      ]
+    },
+    {
+      "id": "HW-0035",
+      "name": "A64FX",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0159",
+        "SRC-0158"
+      ]
+    },
+    {
+      "id": "HW-0036",
+      "name": "AmpereOne A192-32X",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0160",
+        "SRC-0161"
+      ]
+    },
+    {
+      "id": "HW-0037",
+      "name": "TPU v5p",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0162"
+      ]
+    },
+    {
+      "id": "HW-0038",
+      "name": "TPU v4",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0163"
+      ]
+    },
+    {
+      "id": "HW-0039",
+      "name": "AWS Trainium2",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0165",
+        "SRC-0164"
+      ]
+    },
+    {
+      "id": "HW-0040",
+      "name": "AWS Inferentia2",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0166"
+      ]
+    },
+    {
+      "id": "HW-0041",
+      "name": "Meta MTIA v2",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0167"
+      ]
+    },
+    {
+      "id": "HW-0042",
+      "name": "AWS Graviton4",
+      "category": "cpu",
+      "status": "existence-only",
+      "scope": "host-memory-or-maximum-supported",
+      "source_ids": [
+        "SRC-0168"
+      ]
+    },
+    {
+      "id": "HW-0043",
+      "name": "Ascend 910",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0169"
+      ]
+    },
+    {
+      "id": "HW-0044",
+      "name": "MTT S2000",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0171",
+        "SRC-0170"
+      ]
+    },
+    {
+      "id": "HW-0045",
+      "name": "MetaX C500",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0172"
+      ]
+    },
+    {
+      "id": "HW-0046",
+      "name": "Google TPU v6e",
+      "category": "accelerator",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0173"
+      ]
+    },
+    {
+      "id": "HW-0047",
+      "name": "NVIDIA A30",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0174",
+        "SRC-0175"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "MDL-QWEN2.5-7B-INSTRUCT-D1E200F",
+      "name": "Qwen2.5-7B-Instruct",
+      "category": "dense",
+      "status": "frozen-config-recorded",
+      "scope": "gqa",
+      "revision": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+      "source_ids": [
+        "SRC-0029",
+        "SRC-0038",
+        "SRC-0085",
+        "SRC-0086",
+        "SRC-0087"
+      ]
+    },
+    {
+      "id": "MDL-QWEN2.5-72B-INSTRUCT-F073433",
+      "name": "Qwen2.5-72B-Instruct",
+      "category": "dense",
+      "status": "frozen-config-recorded",
+      "scope": "gqa",
+      "revision": "f073433cb484002b27d7a84e8bce1c7435e14a1c",
+      "source_ids": [
+        "SRC-0036",
+        "SRC-0039",
+        "SRC-0088",
+        "SRC-0089",
+        "SRC-0087",
+        "SRC-0090"
+      ]
+    },
+    {
+      "id": "MDL-0003",
+      "name": "Qwen3-32B",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "source_ids": [
+        "SRC-0091",
+        "SRC-0092",
+        "SRC-0093",
+        "SRC-0256",
+        "SRC-0255",
+        "SRC-0257"
+      ]
+    },
+    {
+      "id": "MDL-0004",
+      "name": "Llama-3.1-8B-Instruct",
+      "category": "dense",
+      "status": "restricted-config",
+      "scope": "gqa",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0095",
+        "SRC-0096",
+        "SRC-0258",
+        "SRC-0260",
+        "SRC-0259"
+      ]
+    },
+    {
+      "id": "MDL-0005",
+      "name": "Llama-3.3-70B-Instruct",
+      "category": "dense",
+      "status": "restricted-config",
+      "scope": "gqa",
+      "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0097",
+        "SRC-0096",
+        "SRC-0261",
+        "SRC-0263",
+        "SRC-0262"
+      ]
+    },
+    {
+      "id": "MDL-DEEPSEEK-V2-D734100",
+      "name": "DeepSeek-V2",
+      "category": "moe",
+      "status": "frozen-config-recorded",
+      "scope": "mla",
+      "revision": "d7341000df4bf20ca2b0935b29c929305e7ece6e",
+      "source_ids": [
+        "SRC-0037",
+        "SRC-0027",
+        "SRC-0098",
+        "SRC-0099",
+        "SRC-0100"
+      ]
+    },
+    {
+      "id": "MDL-0007",
+      "name": "DeepSeek-V3",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "mla",
+      "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+      "source_ids": [
+        "SRC-0101",
+        "SRC-0102",
+        "SRC-0103",
+        "SRC-0104",
+        "SRC-0126",
+        "SRC-0264",
+        "SRC-0266",
+        "SRC-0265"
+      ]
+    },
+    {
+      "id": "MDL-0008",
+      "name": "DeepSeek-R1",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "mla",
+      "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+      "source_ids": [
+        "SRC-0105",
+        "SRC-0106",
+        "SRC-0103",
+        "SRC-0267",
+        "SRC-0269",
+        "SRC-0268"
+      ]
+    },
+    {
+      "id": "MDL-0009",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "source_ids": [
+        "SRC-0107",
+        "SRC-0108",
+        "SRC-0109",
+        "SRC-0270",
+        "SRC-0272",
+        "SRC-0271"
+      ]
+    },
+    {
+      "id": "MDL-0010",
+      "name": "Mixtral-8x7B-Instruct-v0.1",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+      "source_ids": [
+        "SRC-0110",
+        "SRC-0111",
+        "SRC-0112",
+        "SRC-0273",
+        "SRC-0275",
+        "SRC-0274"
+      ]
+    },
+    {
+      "id": "MDL-0011",
+      "name": "Gemma-2-9b-it",
+      "category": "dense",
+      "status": "restricted-config",
+      "scope": "gqa",
+      "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "source_ids": [
+        "SRC-0113",
+        "SRC-0114",
+        "SRC-0276",
+        "SRC-0278",
+        "SRC-0277"
+      ]
+    },
+    {
+      "id": "MDL-0012",
+      "name": "gpt-oss-120b",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "source_ids": [
+        "SRC-0115",
+        "SRC-0116",
+        "SRC-0117",
+        "SRC-0279",
+        "SRC-0281",
+        "SRC-0280"
+      ]
+    },
+    {
+      "id": "MDL-0013",
+      "name": "OPT-6.7b",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "mha",
+      "revision": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
+      "source_ids": [
+        "SRC-0118",
+        "SRC-0119",
+        "SRC-0120",
+        "SRC-0121",
+        "SRC-0282",
+        "SRC-0284",
+        "SRC-0283"
+      ]
+    },
+    {
+      "id": "MDL-0014",
+      "name": "Falcon-7B-Instruct",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "mqa",
+      "revision": "8782b5c5d8c9290412416618f36a133653e85285",
+      "source_ids": [
+        "SRC-0122",
+        "SRC-0123",
+        "SRC-0124",
+        "SRC-0285",
+        "SRC-0287",
+        "SRC-0286"
+      ]
+    },
+    {
+      "id": "MDL-0015",
+      "name": "Qwen3-8B",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "source_ids": [
+        "SRC-0179",
+        "SRC-0176",
+        "SRC-0178",
+        "SRC-0177",
+        "SRC-0093"
+      ]
+    },
+    {
+      "id": "MDL-0016",
+      "name": "Qwen2.5-Coder-32B-Instruct",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "381fc969f78efac66bc87ff7ddeadb7e73c218a7",
+      "source_ids": [
+        "SRC-0184",
+        "SRC-0181",
+        "SRC-0183",
+        "SRC-0182",
+        "SRC-0180"
+      ]
+    },
+    {
+      "id": "MDL-0017",
+      "name": "Qwen2.5-VL-72B-Instruct",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "89c86200743eec961a297729e7990e8f2ddbc4c5",
+      "source_ids": [
+        "SRC-0189",
+        "SRC-0186",
+        "SRC-0188",
+        "SRC-0187",
+        "SRC-0185"
+      ]
+    },
+    {
+      "id": "MDL-0018",
+      "name": "Llama-3.2-1B-Instruct",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0192",
+        "SRC-0190",
+        "SRC-0193",
+        "SRC-0191"
+      ]
+    },
+    {
+      "id": "MDL-0019",
+      "name": "Llama-3.2-3B-Instruct",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0196",
+        "SRC-0194",
+        "SRC-0193",
+        "SRC-0195"
+      ]
+    },
+    {
+      "id": "MDL-0020",
+      "name": "Llama-3.2-11B-Vision-Instruct",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0094",
+        "SRC-0199",
+        "SRC-0197",
+        "SRC-0200",
+        "SRC-0198"
+      ]
+    },
+    {
+      "id": "MDL-0021",
+      "name": "Llama-4-Scout-17B-16E-Instruct",
+      "category": "moe",
+      "status": "revision-pending",
+      "scope": null,
+      "revision": null,
+      "source_ids": [
+        "SRC-0203",
+        "SRC-0204",
+        "SRC-0201",
+        "SRC-0205",
+        "SRC-0202"
+      ]
+    },
+    {
+      "id": "MDL-0022",
+      "name": "Llama-4-Maverick-17B-128E-Instruct",
+      "category": "moe",
+      "status": "revision-pending",
+      "scope": null,
+      "revision": null,
+      "source_ids": [
+        "SRC-0208",
+        "SRC-0204",
+        "SRC-0206",
+        "SRC-0205",
+        "SRC-0207"
+      ]
+    },
+    {
+      "id": "MDL-0023",
+      "name": "DeepSeek-V3.1",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "mla",
+      "revision": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
+      "source_ids": [
+        "SRC-0213",
+        "SRC-0210",
+        "SRC-0209",
+        "SRC-0212",
+        "SRC-0214",
+        "SRC-0211",
+        "SRC-0103"
+      ]
+    },
+    {
+      "id": "MDL-0024",
+      "name": "DeepSeek-V3.2",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "mla",
+      "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+      "source_ids": [
+        "SRC-0219",
+        "SRC-0217",
+        "SRC-0216",
+        "SRC-0215",
+        "SRC-0220",
+        "SRC-0218"
+      ]
+    },
+    {
+      "id": "MDL-0025",
+      "name": "Kimi-K2-Instruct",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "mla",
+      "revision": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+      "source_ids": [
+        "SRC-0225",
+        "SRC-0223",
+        "SRC-0222",
+        "SRC-0221",
+        "SRC-0226",
+        "SRC-0224"
+      ]
+    },
+    {
+      "id": "MDL-0026",
+      "name": "GLM-4.5",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+      "source_ids": [
+        "SRC-0231",
+        "SRC-0229",
+        "SRC-0228",
+        "SRC-0230",
+        "SRC-0232",
+        "SRC-0227"
+      ]
+    },
+    {
+      "id": "MDL-0027",
+      "name": "Mistral-Large-Instruct-2407",
+      "category": "dense",
+      "status": "restricted-config",
+      "scope": null,
+      "revision": "a286006d554cb37a61d13c7ae61bc90cc1d372fc",
+      "source_ids": [
+        "SRC-0235",
+        "SRC-0234",
+        "SRC-0238",
+        "SRC-0233",
+        "SRC-0236",
+        "SRC-0237"
+      ]
+    },
+    {
+      "id": "MDL-0028",
+      "name": "Mixtral-8x22B-Instruct-v0.1",
+      "category": "moe",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d",
+      "source_ids": [
+        "SRC-0240",
+        "SRC-0241",
+        "SRC-0239",
+        "SRC-0243",
+        "SRC-0242"
+      ]
+    },
+    {
+      "id": "MDL-0029",
+      "name": "Gemma-3-27b-it",
+      "category": "dense",
+      "status": "restricted-config",
+      "scope": "gqa",
+      "revision": "005ad3404e59d6023443cb575daa05336842228a",
+      "source_ids": [
+        "SRC-0246",
+        "SRC-0244",
+        "SRC-0248",
+        "SRC-0245",
+        "SRC-0247"
+      ]
+    },
+    {
+      "id": "MDL-0030",
+      "name": "Phi-4",
+      "category": "dense",
+      "status": "reported-config-observation",
+      "scope": "gqa",
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "source_ids": [
+        "SRC-0251",
+        "SRC-0253",
+        "SRC-0250",
+        "SRC-0254",
+        "SRC-0249",
+        "SRC-0252"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-0001",
+      "name": "MIT 6.004 Computation Structures",
+      "category": "K01",
+      "status": "publisher-policy-identified",
+      "scope": "2017",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    },
+    {
+      "id": "SRC-0002",
+      "name": "UC Berkeley CS61C",
+      "category": "K01",
+      "status": "pending",
+      "scope": "2026",
+      "url": "https://notes.cs61c.org/"
+    },
+    {
+      "id": "SRC-0003",
+      "name": "Operating Systems: Three Easy Pieces",
+      "category": "K07",
+      "status": "pending",
+      "scope": "1.10",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "SRC-0004",
+      "name": "Stanford CS336",
+      "category": "K09",
+      "status": "pending",
+      "scope": "2026",
+      "url": "https://cs336.stanford.edu/"
+    },
+    {
+      "id": "SRC-0005",
+      "name": "Hugging Face LLM Course",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "rolling",
+      "url": "https://huggingface.co/learn/llm-course/"
+    },
+    {
+      "id": "SRC-0006",
+      "name": "CUDA Programming Guide",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/"
+    },
+    {
+      "id": "SRC-0007",
+      "name": "AMD ROCm compatibility matrix",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling",
+      "url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html"
+    },
+    {
+      "id": "SRC-0008",
+      "name": "MLPerf Inference Datacenter",
+      "category": "K11",
+      "status": "pending",
+      "scope": "6.1",
+      "url": "https://mlcommons.org/benchmarks/inference-datacenter/"
+    },
+    {
+      "id": "SRC-0009",
+      "name": "NVM Express Specifications",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling",
+      "url": "https://nvmexpress.org/specifications/"
+    },
+    {
+      "id": "SRC-0010",
+      "name": "CXL Specification",
+      "category": "K04",
+      "status": "pending",
+      "scope": "4.0 entry",
+      "url": "https://computeexpresslink.org/cxl-specification/"
+    },
+    {
+      "id": "SRC-0011",
+      "name": "Attention Is All You Need",
+      "category": "K08",
+      "status": "pending",
+      "scope": "arXiv v7",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "SRC-0012",
+      "name": "FlashAttention",
+      "category": "K11",
+      "status": "pending",
+      "scope": "arXiv v2",
+      "url": "https://arxiv.org/abs/2205.14135"
+    },
+    {
+      "id": "SRC-0013",
+      "name": "MIT 6.004 Computation Structures historical course",
+      "category": "K01",
+      "status": "publisher-policy-identified",
+      "scope": "2009",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/"
+    },
+    {
+      "id": "SRC-0014",
+      "name": "IEEE IRDS 2024 Edition",
+      "category": "K02",
+      "status": "pending",
+      "scope": "2024",
+      "url": "https://irds.ieee.org/editions/irds2024/"
+    },
+    {
+      "id": "SRC-0015",
+      "name": "RISC-V Instruction Set Manual: Unprivileged Architecture",
+      "category": "K03",
+      "status": "publisher-policy-identified",
+      "scope": "20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "id": "SRC-0016",
+      "name": "NVIDIA NCCL Networking Troubleshooting",
+      "category": "K05",
+      "status": "pending",
+      "scope": "archive nccl_2326; page heading 2.32.3",
+      "url": "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/troubleshooting/networking_troubleshooting.html"
+    },
+    {
+      "id": "SRC-0017",
+      "name": "Open Compute Project Cooling Environments",
+      "category": "K06",
+      "status": "pending",
+      "scope": "dynamic index observed 2026-12-08",
+      "url": "https://www.opencompute.org/projects/cooling-environments/"
+    },
+    {
+      "id": "SRC-0018",
+      "name": "Model Context Protocol Specification",
+      "category": "K10",
+      "status": "pending",
+      "scope": "2025-11-25",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+    },
+    {
+      "id": "SRC-0019",
+      "name": "SIA 2026 State of the U.S. Semiconductor Industry",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026",
+      "url": "https://www.semiconductors.org/2026-state-of-the-u-s-semiconductor-industry/"
+    },
+    {
+      "id": "SRC-0020",
+      "name": "SIA 2025 State of the U.S. Semiconductor Industry",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2025",
+      "url": "https://www.semiconductors.org/2025-state-of-the-u-s-semiconductor-industry/"
+    },
+    {
+      "id": "SRC-0021",
+      "name": "Roofline: An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures",
+      "category": "K11",
+      "status": "pending",
+      "scope": "EECS-2008-134",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html"
+    },
+    {
+      "id": "SRC-0022",
+      "name": "FP8 Formats for Deep Learning",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v2, 2022-09-29",
+      "url": "https://arxiv.org/abs/2209.05433v2"
+    },
+    {
+      "id": "SRC-0023",
+      "name": "Recipes for Pre-training LLMs with MXFP8",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v2, 2025-08-18",
+      "url": "https://arxiv.org/abs/2506.08027v2"
+    },
+    {
+      "id": "SRC-0024",
+      "name": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v1, 2023-05-23",
+      "url": "https://arxiv.org/abs/2305.14314v1"
+    },
+    {
+      "id": "SRC-0025",
+      "name": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "category": "K08",
+      "status": "pending",
+      "scope": "v3, 2023-12-23",
+      "url": "https://arxiv.org/abs/2305.13245v3"
+    },
+    {
+      "id": "SRC-0026",
+      "name": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "category": "K08",
+      "status": "pending",
+      "scope": "v1, 2019-11-06",
+      "url": "https://arxiv.org/abs/1911.02150v1"
+    },
+    {
+      "id": "SRC-0027",
+      "name": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v5, 2024-06-19",
+      "url": "https://arxiv.org/abs/2405.04434v5"
+    },
+    {
+      "id": "SRC-0028",
+      "name": "NVIDIA DGX Spark Hardware Overview",
+      "category": "K06",
+      "status": "pending",
+      "scope": "dynamic page observed 2026-12-08",
+      "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html"
+    },
+    {
+      "id": "SRC-0029",
+      "name": "Qwen2.5-7B-Instruct config.json",
+      "category": "K09",
+      "status": "pending",
+      "scope": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb/config.json"
+    },
+    {
+      "id": "SRC-0030",
+      "name": "llama.cpp model format documentation",
+      "category": "K07",
+      "status": "pending",
+      "scope": "dynamic master observed 2026-12-08",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md"
+    },
+    {
+      "id": "SRC-0031",
+      "name": "llama-bench README",
+      "category": "K11",
+      "status": "pending",
+      "scope": "dynamic master observed 2026-12-08",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md"
+    },
+    {
+      "id": "SRC-0032",
+      "name": "NVIDIA HGX H100/H200/B200 reference architecture: GPU specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "dynamic; Table 1 observed 2026-12-08",
+      "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components"
+    },
+    {
+      "id": "SRC-0033",
+      "name": "AMD Instinct MI300X specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "MI300X product page observed 2026-12-08",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+    },
+    {
+      "id": "SRC-0034",
+      "name": "AMD Radeon RX 7900 XTX specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "RX 7900 XTX product page observed 2026-12-08",
+      "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+    },
+    {
+      "id": "SRC-0035",
+      "name": "Intel Gaudi 3 announcement",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2024 announcement",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html"
+    },
+    {
+      "id": "SRC-0036",
+      "name": "Qwen2.5-72B-Instruct config.json",
+      "category": "K09",
+      "status": "pending",
+      "scope": "f073433cb484002b27d7a84e8bce1c7435e14a1c",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/f073433cb484002b27d7a84e8bce1c7435e14a1c/config.json"
+    },
+    {
+      "id": "SRC-0037",
+      "name": "DeepSeek-V2 config.json",
+      "category": "K09",
+      "status": "pending",
+      "scope": "d7341000df4bf20ca2b0935b29c929305e7ece6e",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/d7341000df4bf20ca2b0935b29c929305e7ece6e/config.json"
+    },
+    {
+      "id": "SRC-0038",
+      "name": "Qwen2.5-7B-Instruct model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dynamic card observed 2026-12-08",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "id": "SRC-0039",
+      "name": "Qwen2.5-72B-Instruct model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dynamic card observed 2026-12-08",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct"
+    },
+    {
+      "id": "SRC-0040",
+      "name": "A100 80GB：A100 product page, specifications table（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "A100 product page, specifications table",
+      "url": "https://www.nvidia.com/en-us/data-center/a100/"
+    },
+    {
+      "id": "SRC-0041",
+      "name": "A100 80GB：NVIDIA Ampere Architecture In-Depth blog（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Ampere Architecture In-Depth blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"
+    },
+    {
+      "id": "SRC-0042",
+      "name": "L40S：L40S product page, Specifications（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "L40S product page, Specifications",
+      "url": "https://www.nvidia.com/en-us/data-center/l40s/"
+    },
+    {
+      "id": "SRC-0043",
+      "name": "L40S：NVIDIA Ada GPU Architecture whitepaper v2.02（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Ada GPU Architecture whitepaper v2.02",
+      "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+    },
+    {
+      "id": "SRC-0044",
+      "name": "L40S：NVIDIA press release, Aug 08 2023（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA press release, Aug 08 2023",
+      "url": "https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Global-Data-Center-System-Manufacturers-to-Supercharge-Generative-AI-and-Industrial-Digitalization/default.aspx"
+    },
+    {
+      "id": "SRC-0045",
+      "name": "RTX 4090：RTX 4090 product page (Total Graphics Power 450W)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "RTX 4090 product page (Total Graphics Power 450W)",
+      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
+    },
+    {
+      "id": "SRC-0046",
+      "name": "RTX 4090：GeForce RTX 40 Series announcement (1.32 Tensor-petaFLOPS FP8)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "GeForce RTX 40 Series announcement (1.32 Tensor-petaFLOPS FP8)",
+      "url": "https://www.nvidia.com/en-us/geforce/news/gfecnt/20229/rtx-40-series-graphics-cards-announcements/"
+    },
+    {
+      "id": "SRC-0047",
+      "name": "T4：NVIDIA T4 Tensor Core GPU Datasheet (Dec18/Mar19)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA T4 Tensor Core GPU Datasheet (Dec18/Mar19)",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0048",
+      "name": "T4：NVIDIA T4 Product Brief PB-09256-001_v03, Table 2（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA T4 Product Brief PB-09256-001_v03, Table 2",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/T4%20Product%20Brief.pdf"
+    },
+    {
+      "id": "SRC-0049",
+      "name": "V100 SXM 32GB：NVIDIA Tesla V100 datasheet, Mar18（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Tesla V100 datasheet, Mar18",
+      "url": "https://images.nvidia.cn/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+    },
+    {
+      "id": "SRC-0050",
+      "name": "V100 SXM 32GB：NVIDIA Tesla V100 GPU Architecture whitepaper WP-08608-001_v1.1, Aug 2017（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Tesla V100 GPU Architecture whitepaper WP-08608-001_v1.1, Aug 2017",
+      "url": "https://www.nvidia.com/object/volta-architecture-whitepaper.html"
+    },
+    {
+      "id": "SRC-0051",
+      "name": "Grace CPU (GH200)：Parabricks v4.4.0, last updated 2025-01-13（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Parabricks v4.4.0, last updated 2025-01-13",
+      "url": "https://docs.nvidia.com/clara/parabricks/4.4.0/gracehopper.html"
+    },
+    {
+      "id": "SRC-0052",
+      "name": "Grace CPU (GH200)：Grace Performance Tuning Guide（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Grace Performance Tuning Guide",
+      "url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html"
+    },
+    {
+      "id": "SRC-0053",
+      "name": "Grace CPU (GH200)：Press release 28 May 2023 (COMPUTEX)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Press release 28 May 2023 (COMPUTEX)",
+      "url": "https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Grace-Hopper-Superchips-Designed-for-Accelerated-Generative-AI-Enter-Full-Production/default.aspx"
+    },
+    {
+      "id": "SRC-0054",
+      "name": "MI325X：AMD Instinct MI325X Accelerator Data Sheet (GD-83, ©2025)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI325X Accelerator Data Sheet (GD-83, ©2025)",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0055",
+      "name": "MI325X：AMD Instinct MI325X Platform product page (Launch Date 10/10/2024)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI325X Platform product page (Launch Date 10/10/2024)",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x/platform.html"
+    },
+    {
+      "id": "SRC-0056",
+      "name": "MI325X：AMD Instinct MI325X Accelerators product page（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI325X Accelerators product page",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html"
+    },
+    {
+      "id": "SRC-0057",
+      "name": "MI250X：AMD Instinct MI250X Accelerators product page（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI250X Accelerators product page",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi200/mi250x.html"
+    },
+    {
+      "id": "SRC-0058",
+      "name": "MI250X：AMD Instinct MI300X Data Sheet footnote: 'The MI200 Series does not support TF32, FP8, or sparsity'（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI300X Data Sheet footnote: 'The MI200 Series does not support TF32, FP8, or sparsity'",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf"
+    },
+    {
+      "id": "SRC-0059",
+      "name": "MI210：AMD Instinct MI210 Accelerators product page（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI210 Accelerators product page",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi200/mi210.html"
+    },
+    {
+      "id": "SRC-0060",
+      "name": "MI210：AMD Instinct MI210 brochure (footnote 3: CDNA 2, 6nm FinFET)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD Instinct MI210 brochure (footnote 3: CDNA 2, 6nm FinFET)",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-business-docs/product-briefs/instinct-mi210-brochure.pdf"
+    },
+    {
+      "id": "SRC-0061",
+      "name": "EPYC 9965：AMD EPYC 9005 Series Processor Datasheet (PID 242937604-G, Nov 2025)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD EPYC 9005 Series Processor Datasheet (PID 242937604-G, Nov 2025)",
+      "url": "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/datasheets/amd-epyc-9005-series-processor-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0062",
+      "name": "EPYC 9965：AMD press release, Oct 10, 2024（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD press release, Oct 10, 2024",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2024-10-10-amd-launches-5th-gen-amd-epyc-cpus-maintaining-le.html"
+    },
+    {
+      "id": "SRC-0063",
+      "name": "Gaudi 2：Gaudi Documentation 1.4.1（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Gaudi Documentation 1.4.1",
+      "url": "https://docs.habana.ai/en/v1.4.1/Gaudi_Overview/Gaudi_Architecture.html"
+    },
+    {
+      "id": "SRC-0064",
+      "name": "Gaudi 2：Gaudi 3 Technical Paper, July 2025 V1 Rev. 3, Table 1（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Gaudi 3 Technical Paper, July 2025 V1 Rev. 3, Table 1",
+      "url": "https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf"
+    },
+    {
+      "id": "SRC-0065",
+      "name": "Gaudi 2：Intel Hot Chips 2024 Gaudi 3 deck (Roman Kaplan, Intel), Gaudi generations table（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel Hot Chips 2024 Gaudi 3 deck (Roman Kaplan, Intel), Gaudi generations table",
+      "url": "https://www.hc2024.hotchips.org/assets/program/conference/day1/60_HC2024.Intel.RomanKaplan.Gaudi3-0826.pdf"
+    },
+    {
+      "id": "SRC-0066",
+      "name": "Gaudi 2：Gaudi 2 White Paper, Ver 2.0, October 2023（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Gaudi 2 White Paper, Ver 2.0, October 2023",
+      "url": "https://cdrdv2-public.intel.com/839363/Intel-Gaudi2-AI-Accelerators-whitepaper.pdf"
+    },
+    {
+      "id": "SRC-0067",
+      "name": "Gaudi 2：Intel Newsroom, Vision 2022 Gaudi2/Greco launch（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel Newsroom, Vision 2022 Gaudi2/Greco launch",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/vision-2022-habana-gaudi2-greco.html"
+    },
+    {
+      "id": "SRC-0068",
+      "name": "Max 1550：Intel Data Center GPU Max Series Product Brief (MaxSeriesGPU-PB-final.pdf)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel Data Center GPU Max Series Product Brief (MaxSeriesGPU-PB-final.pdf)",
+      "url": "https://d2pgu9s4sfmw1s.cloudfront.net/UAM/Prod/Done/a062E00001fDiXNQA0/eebdea0d-6cc9-49bf-8611-947dfb454bee?response-content-disposition=inline%3Bfilename*%3DUTF-8%27%27MaxSeriesGPU-PB-final.pdf&Expires=2002948282&Key-Pair-Id=APKAJKRNIMMSNYXST6UA&Signature=XFgeHEY4JtMaX48O05CMkUGdQiUfs8fw1Pq3pcWskYNI49OIHtuRWk86G3H1ePxN76wz83RGzUFEtw0KBnnbLQwT0DKr2qCTUvRgfqlgOomPhKMwpOzkN5opaEkD1vmhJEoV2x0YssWZU0JMbwrfvditwmyOwS7e7lvwzjLn1bsy~hPpgSL791vkSMahtXXyOiSxIhoN4kBHYe8ZBhsZKSZuL31qV-CjYSGEPyyKBVgoWfdrt39pErFx2h8Tk1DPRPu0djCsA9ULGNrONPhGvH3rIZnUsKRYusAQ1enFfMeZi6bPtKiCTVjFfb-gR28dXQd83T-HQgopAq~wqyaXuw__"
+    },
+    {
+      "id": "SRC-0069",
+      "name": "Max 1550：Intel oneAPI GPU Optimization Guide 2023.0 (Xe-HPC Xe-core: 4096 FP16/BF16 ops/cycle; 2-stack Ponte Vecchio = 128 Xe-cores)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel oneAPI GPU Optimization Guide 2023.0 (Xe-HPC Xe-core: 4096 FP16/BF16 ops/cycle; 2-stack Ponte Vecchio = 128 Xe-cores)",
+      "url": "https://cdrdv2-public.intel.com/771773/oneapi_optimization-guide-gpu_2023.0-771772-771773.pdf"
+    },
+    {
+      "id": "SRC-0070",
+      "name": "Max 1550：Intel Newsroom, November 9, 2022 Max Series launch (1550: 600W OAM, 128 Xe cores, 128GB HBM)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel Newsroom, November 9, 2022 Max Series launch (1550: 600W OAM, 128 Xe cores, 128GB HBM)",
+      "url": "https://download.intel.com/newsroom/archive/2025/en-us-2022-11-09-intel-max-series-brings-breakthrough-memory-bandwidth-and-performance-to-hpc-and-ai.pdf"
+    },
+    {
+      "id": "SRC-0071",
+      "name": "Xeon 6 6980P：Intel product compare, Xeon 6 6980P specifications（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel product compare, Xeon 6 6980P specifications",
+      "url": "https://www.intel.com/content/www/us/en/products/compare.html?productIds=240777%2C240781%2C240785%2C241643%2C240775"
+    },
+    {
+      "id": "SRC-0072",
+      "name": "M4 Max：Press release 30 October 2024（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Press release 30 October 2024",
+      "url": "https://www.apple.com/sn/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/"
+    },
+    {
+      "id": "SRC-0073",
+      "name": "M4：Press release 07 May 2024（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Press release 07 May 2024",
+      "url": "https://www.apple.com/lv/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/"
+    },
+    {
+      "id": "SRC-0074",
+      "name": "Altra Q80-30：2020-03-03 press release（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2020-03-03 press release",
+      "url": "https://amperecomputing.com/press/ampere-altra-industrys-first-80-core-server-processor-unveiled"
+    },
+    {
+      "id": "SRC-0075",
+      "name": "Altra Q80-30：2024 Gorilla Guide (Ampere-hosted)（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2024 Gorilla Guide (Ampere-hosted)",
+      "url": "https://amperecomputing.com/assets/Gorilla_Guide_How_HPE_ProLiant_RL300_Gen11_Delivers_Density_Efficiency_and_a_Reduced_Footprint_a0713450e7.pdf"
+    },
+    {
+      "id": "SRC-0076",
+      "name": "Ascend 910B：2025-09-18（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2025-09-18",
+      "url": "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"
+    },
+    {
+      "id": "SRC-0077",
+      "name": "MLU370-S4：current（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "current",
+      "url": "https://www.cambricon.com/index.php?m=content&c=index&a=lists&catid=367"
+    },
+    {
+      "id": "SRC-0078",
+      "name": "MLU370-S4：1.0.0（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "1.0.0",
+      "url": "https://www.cambricon.com/docs/product_docs/mlu370_s4/1.0.0/content/content.html"
+    },
+    {
+      "id": "SRC-0079",
+      "name": "MLU370-S4：2021-11-03（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2021-11-03",
+      "url": "https://forum.cambricon.com/index.php?m=content&c=index&a=show&catid=159&id=1077"
+    },
+    {
+      "id": "SRC-0080",
+      "name": "BR100：current（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "current",
+      "url": "https://www.birentech.com/csr-article/gblwq16edn07xrb9pjky963s/"
+    },
+    {
+      "id": "SRC-0081",
+      "name": "MTT S4000：current（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "current",
+      "url": "https://www.mthreads.com/product/S4000"
+    },
+    {
+      "id": "SRC-0082",
+      "name": "3A6000：product page（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "product page",
+      "url": "https://www.loongson.cn/product/show?id=26"
+    },
+    {
+      "id": "SRC-0083",
+      "name": "3A6000：V1.5, 2025-09 datasheet（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "V1.5, 2025-09 datasheet",
+      "url": "https://www.loongson.cn/uploads/images/2025093014105554649.Loongson3A6000%20data%20book_V1.5.pdf"
+    },
+    {
+      "id": "SRC-0084",
+      "name": "3A6000：2023-11-29（索引标签）",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2023-11-29",
+      "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtkjqy/202311/t20231129_3819899.html"
+    },
+    {
+      "id": "SRC-0085",
+      "name": "Qwen2.5-7B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0086",
+      "name": "Qwen2.5-7B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "id": "SRC-0087",
+      "name": "Qwen2.5-7B-Instruct：Qwen2.5 Technical Report（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Qwen2.5 Technical Report",
+      "url": "https://arxiv.org/abs/2412.15115"
+    },
+    {
+      "id": "SRC-0088",
+      "name": "Qwen2.5-72B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0089",
+      "name": "Qwen2.5-72B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-72B-Instruct"
+    },
+    {
+      "id": "SRC-0090",
+      "name": "Qwen2.5-72B-Instruct：README license_name: qwen（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "README license_name: qwen",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/README.md"
+    },
+    {
+      "id": "SRC-0091",
+      "name": "Qwen3-32B：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0092",
+      "name": "Qwen3-32B：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-32B"
+    },
+    {
+      "id": "SRC-0093",
+      "name": "Qwen3-32B：Qwen3 Technical Report（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Qwen3 Technical Report",
+      "url": "https://arxiv.org/abs/2505.09388"
+    },
+    {
+      "id": "SRC-0094",
+      "name": "Llama-3.1-8B-Instruct：llama3_1_instruct_models()（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "llama3_1_instruct_models()",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/sku_list.py"
+    },
+    {
+      "id": "SRC-0095",
+      "name": "Llama-3.1-8B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct"
+    },
+    {
+      "id": "SRC-0096",
+      "name": "Llama-3.1-8B-Instruct：Llama 3 paper: 128K context（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Llama 3 paper: 128K context",
+      "url": "https://arxiv.org/abs/2407.21783"
+    },
+    {
+      "id": "SRC-0097",
+      "name": "Llama-3.3-70B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct"
+    },
+    {
+      "id": "SRC-0098",
+      "name": "DeepSeek-V2：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0099",
+      "name": "DeepSeek-V2：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V2"
+    },
+    {
+      "id": "SRC-0100",
+      "name": "DeepSeek-V2：DeepSeek-V2 paper abstract: 21B activated（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "DeepSeek-V2 paper abstract: 21B activated",
+      "url": "https://arxiv.org/abs/2405.04434"
+    },
+    {
+      "id": "SRC-0101",
+      "name": "DeepSeek-V3：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0102",
+      "name": "DeepSeek-V3：HF API safetensors.parameters (F8_E4M3 680.57B + BF16 3.92B)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters (F8_E4M3 680.57B + BF16 3.92B)",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3"
+    },
+    {
+      "id": "SRC-0103",
+      "name": "DeepSeek-V3：DeepSeek-V3 paper abstract: 37B activated（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "DeepSeek-V3 paper abstract: 37B activated",
+      "url": "https://arxiv.org/abs/2412.19437"
+    },
+    {
+      "id": "SRC-0104",
+      "name": "DeepSeek-V3：repo contains LICENSE-MODEL (DeepSeek Model License)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "repo contains LICENSE-MODEL (DeepSeek Model License)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/README.md"
+    },
+    {
+      "id": "SRC-0105",
+      "name": "DeepSeek-R1：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0106",
+      "name": "DeepSeek-R1：HF API safetensors.parameters (same mix as V3)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters (same mix as V3)",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1"
+    },
+    {
+      "id": "SRC-0107",
+      "name": "Mistral-7B-Instruct-v0.3：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0108",
+      "name": "Mistral-7B-Instruct-v0.3：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.3"
+    },
+    {
+      "id": "SRC-0109",
+      "name": "Mistral-7B-Instruct-v0.3：Mistral 7B paper（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Mistral 7B paper",
+      "url": "https://arxiv.org/abs/2310.06825"
+    },
+    {
+      "id": "SRC-0110",
+      "name": "Mixtral-8x7B-Instruct-v0.1：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0111",
+      "name": "Mixtral-8x7B-Instruct-v0.1：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/mistralai/Mixtral-8x7B-Instruct-v0.1"
+    },
+    {
+      "id": "SRC-0112",
+      "name": "Mixtral-8x7B-Instruct-v0.1：Mixtral paper abstract: 13B active（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Mixtral paper abstract: 13B active",
+      "url": "https://arxiv.org/abs/2401.04088"
+    },
+    {
+      "id": "SRC-0113",
+      "name": "Gemma-2-9b-it：Gemma 2 paper Table 1 (PDF)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Gemma 2 paper Table 1 (PDF)",
+      "url": "https://arxiv.org/abs/2408.00118"
+    },
+    {
+      "id": "SRC-0114",
+      "name": "Gemma-2-9b-it：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/google/gemma-2-9b-it"
+    },
+    {
+      "id": "SRC-0115",
+      "name": "gpt-oss-120b：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0116",
+      "name": "gpt-oss-120b：HF API safetensors.parameters (U8 114.66B + BF16 2.17B)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters (U8 114.66B + BF16 2.17B)",
+      "url": "https://huggingface.co/api/models/openai/gpt-oss-120b"
+    },
+    {
+      "id": "SRC-0117",
+      "name": "gpt-oss-120b：gpt-oss model card PDF: 5.1B active（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "gpt-oss model card PDF: 5.1B active",
+      "url": "https://arxiv.org/abs/2508.10925"
+    },
+    {
+      "id": "SRC-0118",
+      "name": "OPT-6.7b：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/facebook/opt-6.7b/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0119",
+      "name": "OPT-6.7b：sum of pytorch_model-*.bin sizes / 2 bytes (FP16)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "sum of pytorch_model-*.bin sizes / 2 bytes (FP16)",
+      "url": "https://huggingface.co/api/models/facebook/opt-6.7b/tree/main"
+    },
+    {
+      "id": "SRC-0120",
+      "name": "OPT-6.7b：OPT paper（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "OPT paper",
+      "url": "https://arxiv.org/abs/2205.01068"
+    },
+    {
+      "id": "SRC-0121",
+      "name": "OPT-6.7b：HF API tags license:other（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API tags license:other",
+      "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+    },
+    {
+      "id": "SRC-0122",
+      "name": "Falcon-7B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/tiiuae/falcon-7b-instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0123",
+      "name": "Falcon-7B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters",
+      "url": "https://huggingface.co/api/models/tiiuae/falcon-7b-instruct"
+    },
+    {
+      "id": "SRC-0124",
+      "name": "Falcon-7B-Instruct：RefinedWeb paper (introduces Falcon models)（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "RefinedWeb paper (introduces Falcon models)",
+      "url": "https://arxiv.org/abs/2306.01116"
+    },
+    {
+      "id": "SRC-0125",
+      "name": "Linux kernel NUMA Memory Policy",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-08",
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/numa_memory_policy.html"
+    },
+    {
+      "id": "SRC-0126",
+      "name": "DeepSeek-V3 official model card: main and MTP weights",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-08",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README.md"
+    },
+    {
+      "id": "SRC-0127",
+      "name": "NVIDIA Hopper Architecture In-Depth (developer blog)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Hopper Architecture In-Depth (developer blog): H100 PCIe, 80GB HBM2e, 5 HBM2e stacks, 10 512-bit memory controllers",
+      "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+    },
+    {
+      "id": "SRC-0128",
+      "name": "NVIDIA H100 Tensor Core GPU announcement (press release, GTC 2022)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA press release, March 22, 2022 (GTC 2022): H100 built on TSMC 4N process",
+      "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6239f3cbb3aed33ec5670d40/"
+    },
+    {
+      "id": "SRC-0129",
+      "name": "NVIDIA H100 Tensor Core GPU Datasheet (Feb 2023)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA H100 Tensor Core GPU Datasheet, Feb23 (2569583), specifications table (H100 PCIe column)",
+      "url": "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf"
+    },
+    {
+      "id": "SRC-0130",
+      "name": "NVIDIA H100 Tensor Core GPU — product page (Hopper)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "H100 product page (Hopper architecture)",
+      "url": "https://www.nvidia.com/en-us/data-center/h100.html"
+    },
+    {
+      "id": "SRC-0131",
+      "name": "NVIDIA RTX Virtual Workstation Sizing Guide — L4 GPU",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA RTX vWS Sizing Guide, Table 1: L4 24GB GDDR6 with ECC",
+      "url": "https://docs.nvidia.com/vgpu/sizing/virtual-workstation/latest/gpus-vws.html"
+    },
+    {
+      "id": "SRC-0132",
+      "name": "NVIDIA and Google Cloud Deliver Generative AI Platform Built on L4 GPU and Vertex AI (press release, 2023-03-21)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA press release, March 21, 2023 (GTC 2023): newly launched L4 GPU",
+      "url": "https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-and-Google-Cloud-Deliver-Powerful-New-Generative-AI-Platform-Built-on-the-New-L4-GPU-and-Vertex-AI/default.aspx"
+    },
+    {
+      "id": "SRC-0133",
+      "name": "NVIDIA L4 Tensor Core GPU — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "L4 product page, Product Specifications",
+      "url": "https://www.nvidia.com/en-au/data-center/l4/"
+    },
+    {
+      "id": "SRC-0134",
+      "name": "NVIDIA and Global Computer Makers Launch Enterprise Server Platforms for AI (press release, 2021-04-12)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA press release, April 12, 2021 (GTC 2021): A10 announced today",
+      "url": "https://rss.globenewswire.com/fr/news-release/2021/04/12/2208492/0/en/NVIDIA-and-Global-Computer-Makers-Launch-Industry-Standard-Enterprise-Server-Platforms-for-AI.html"
+    },
+    {
+      "id": "SRC-0135",
+      "name": "NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0 (Samsung 8nm 8N NVIDIA Custom Process); A10 GPU SKU is GA102-890 per A10 Product Brief ",
+      "url": "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf"
+    },
+    {
+      "id": "SRC-0136",
+      "name": "NVIDIA A10 Product Brief PB-10415-001_v04 (March 2022)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA A10 Product Brief PB-10415-001_v04, March 2022, Table 2 (Memory bus width 384 bits)",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf"
+    },
+    {
+      "id": "SRC-0137",
+      "name": "NVIDIA A10 Datasheet",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA A10 Datasheet (specifications table)",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/datasheet-new/nvidia-a10-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0138",
+      "name": "NVIDIA A10 Tensor Core GPU — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "A10 product page, Technical Specifications and Features",
+      "url": "https://www.nvidia.com/en-eu/data-center/products/a10-gpu/"
+    },
+    {
+      "id": "SRC-0139",
+      "name": "NVIDIA RTX 6000 Ada Generation announcement (press release, GTC 2022)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA press release, Sep 20, 2022 (GTC 2022): RTX 6000 announced; shipping from Q4 / available December",
+      "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6329dafaed6ae51f13c89be9/"
+    },
+    {
+      "id": "SRC-0140",
+      "name": "NVIDIA RTX 6000 Ada Generation Datasheet (Feb 2023)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA RTX 6000 Ada Generation Datasheet, Feb23 (2647623), Technical Specifications",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf"
+    },
+    {
+      "id": "SRC-0141",
+      "name": "NVIDIA Jetson AGX Orin — server-class performance at the edge (developer blog)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA developer blog: Jetson AGX Orin 64GB, 275 SPARSE | 138 DENSE INT8 TOPS",
+      "url": "https://developer.nvidia.com/blog/delivering-server-class-performance-at-the-edge-with-nvidia-jetson-orin/"
+    },
+    {
+      "id": "SRC-0142",
+      "name": "NVIDIA Jetson AGX Orin announcement (developer blog, 2021-11-09)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA developer blog, published 2021-11-09 (GTC Nov 2021): Jetson AGX Orin announced today",
+      "url": "https://developer.nvidia.com/blog/nvidia-jetson-agx-orin-charts-new-path-for-edge-ai-and-robotics"
+    },
+    {
+      "id": "SRC-0143",
+      "name": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2 (July 2022)",
+      "category": "K06",
+      "status": "pending",
+      "scope": "NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022, Table 1",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf"
+    },
+    {
+      "id": "SRC-0144",
+      "name": "NVIDIA Ampere Pro Graphics: RTX A6000 announcement (NVIDIA blog, 2020-10-05)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "NVIDIA blog, Oct 5, 2020: RTX A6000 and A40 announced; A6000 available mid-December 2020",
+      "url": "https://blogs.nvidia.com/blog/2020/10/05/nvidia-ampere-pro-graphics/"
+    },
+    {
+      "id": "SRC-0145",
+      "name": "NVIDIA RTX A6000 Datasheet (May 2022)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA RTX A6000 Datasheet, MAY22, Specifications",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0146",
+      "name": "Apple Unveils M3, M3 Pro, and M3 Max (newsroom, 2023-10-30)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "Press release 30 October 2023 (M3 Max supports up to 128GB of unified memory)",
+      "url": "https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+    },
+    {
+      "id": "SRC-0147",
+      "name": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) — Tech Specs",
+      "category": "K03",
+      "status": "pending",
+      "scope": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs (M3 Max with 16-core CPU and 40-core GPU: 400GB/s memory bandwidth)",
+      "url": "https://support.apple.com/en-us/117736"
+    },
+    {
+      "id": "SRC-0148",
+      "name": "What's New for Business (Apple, October 2023) — M3 family 3-nanometer process",
+      "category": "K02",
+      "status": "pending",
+      "scope": "What's New for Business, October 2023 (M3 family: industry-leading 3-nanometer process technology)",
+      "url": "https://www.apple.com/business/docs/site/Whats_New_for_Business.pdf"
+    },
+    {
+      "id": "SRC-0149",
+      "name": "AMD Instinct MI300A — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "product page (crawled 2026-11-26)",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html"
+    },
+    {
+      "id": "SRC-0150",
+      "name": "AMD Instinct MI100 — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "product page (crawled 2026-11-26)",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi100.html"
+    },
+    {
+      "id": "SRC-0151",
+      "name": "AMD EPYC 9654 — Cloudera performance brief (Sep 2023)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AMD EPYC Cloudera performance brief, Sep 2023",
+      "url": "https://docs.amd.com/api/khub/documents/gAcnCLJStNQa51UHS_mwyg/content"
+    },
+    {
+      "id": "SRC-0152",
+      "name": "AMD EPYC 9654 — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "product page (crawled 2026-11-28)",
+      "url": "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html"
+    },
+    {
+      "id": "SRC-0153",
+      "name": "Intel Launches 4th Gen Xeon Scalable Processors and Max Series CPUs (newsroom, 2023-01-10)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "Intel newsroom press release, Jan 10, 2023 (Xeon CPU Max Series, code-named Sapphire Rapids HBM; 64 GB HBM2e on package)",
+      "url": "https://download.intel.com/newsroom/archive/2025/en-us-2023-01-10-intel-launches-4th-gen-xeon-scalable-processors-max-series-cpus.pdf"
+    },
+    {
+      "id": "SRC-0154",
+      "name": "Intel Xeon Scalable Processor Max Series — technical overview",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel Xeon Scalable processor Max Series technical overview (HBM: up to 64 GB HBM2e per socket, up to 1 TB/s BW; DDR5 up to 8 channels, 4800",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html"
+    },
+    {
+      "id": "SRC-0155",
+      "name": "Intel ARK — Xeon CPU Max Series compare (9480)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel ARK Compare Products, Xeon CPU Max Series (9480: Max Memory Size 4 TB; DDR5 4800 MT/s 1DPC / 4400 2DPC; 8 channels; Max HBM 64 GB; Lit",
+      "url": "https://www.intel.com/content/www/us/en/products/compare.html?productIds=232597,232592,232594,232595,232596"
+    },
+    {
+      "id": "SRC-0156",
+      "name": "Intel Arc A770 Graphics (16GB) — ARK product specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Intel ARK, Intel Arc A770 Graphics (16GB) product specifications page (title confirms 16GB; spec table did not render in text fetch)",
+      "url": "https://ark.intel.com/content/www/us/en/ark/products/229151/intel-arc-a770-graphics.html"
+    },
+    {
+      "id": "SRC-0157",
+      "name": "Intel Arc A750 and A770 GPUs launch (Intel Gaming, 2022-10-12)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "Intel Gaming Access, Oct 12, 2022 (Arc A750 and A770 GPUs officially launch today, October 12th)",
+      "url": "https://game.intel.com/stories/intel-arc-graphics-release/"
+    },
+    {
+      "id": "SRC-0158",
+      "name": "FUJITSU PRIMEHPC FX1000 Catalog — A64FX / Tofu Interconnect D",
+      "category": "K03",
+      "status": "pending",
+      "scope": "FUJITSU PRIMEHPC FX1000 catalog (Copyright 2020): Interconnect Tofu Interconnect D; A64FX datasheet section: TofuD 28 Gbps x 2 lanes x 10 po",
+      "url": "https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/technology/research/events/isc21/primehpc-fx1000-fx700-a64fx-fugaku-en.pdf?sc_lang=en-001"
+    },
+    {
+      "id": "SRC-0159",
+      "name": "FUJITSU Supercomputer PRIMEHPC FX700 Product Catalog",
+      "category": "K03",
+      "status": "pending",
+      "scope": "FUJITSU Supercomputer PRIMEHPC FX700 Product Catalog (Copyright 2021): 32 GiB HBM2, 4 stacks; 1,024 GB/s; 48 cores; 1.8/2.0 GHz; DP peak 2.7",
+      "url": "https://info.archives.global.fujitsu/fr/imagesgig5/primehpc-fx700-datasheet-en.pdf"
+    },
+    {
+      "id": "SRC-0160",
+      "name": "AmpereOne Family Product Brief",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AmpereOne Product Brief (8 channel DDR5 up to 5200; up to 4 TB addressable capacity; SKU table: A192-32X, 192 cores, 3.2 GHz)",
+      "url": "https://amperecomputing.com/briefs/ampereone-family-product-brief"
+    },
+    {
+      "id": "SRC-0161",
+      "name": "Ampere Unveils AmpereOne Processor (press release, 2023-05-18)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "Ampere press release, May 18, 2023 (AmpereOne family announced; up to 192 cores; 8 channels DDR5; 128 lanes PCIe Gen5; 5nm process)",
+      "url": "https://amperecomputing.com/press/ampere-unveils-processor-ampereone-192-cores"
+    },
+    {
+      "id": "SRC-0162",
+      "name": "TPU v5p — Google Cloud Documentation",
+      "category": "K03",
+      "status": "pending",
+      "scope": "TPU v5p | Google Cloud Documentation",
+      "url": "https://cloud.google.com/tpu/docs/v5p"
+    },
+    {
+      "id": "SRC-0163",
+      "name": "TPU v4 — Google Cloud Documentation",
+      "category": "K03",
+      "status": "pending",
+      "scope": "TPU v4 | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/tpu/docs/v4"
+    },
+    {
+      "id": "SRC-0164",
+      "name": "AWS Trainium — Trainium2 (product page)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AWS Trainium product page - Trainium2 section",
+      "url": "https://aws.amazon.com/ai/machine-learning/trainium/"
+    },
+    {
+      "id": "SRC-0165",
+      "name": "AWS Neuron Documentation — Trainium2 Architecture",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AWS Neuron Documentation v2.32.0 - Trainium2 Architecture",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/about-neuron/arch/neuron-hardware/trainium2.html"
+    },
+    {
+      "id": "SRC-0166",
+      "name": "AWS Inferentia2 (AWS Machine Learning Blog)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "AWS Machine Learning Blog - AWS Inferentia2 builds on AWS Inferentia1",
+      "url": "https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/"
+    },
+    {
+      "id": "SRC-0167",
+      "name": "Meta Training and Inference Accelerator (MTIA) v2 — Next-generation MTIA (Meta blog, 2024-04-10)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Our next generation Meta Training and Inference Accelerator - April 10, 2024",
+      "url": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/"
+    },
+    {
+      "id": "SRC-0168",
+      "name": "AWS Graviton4-powered EC2 R8g instances preview (AWS News Blog)",
+      "category": "K06",
+      "status": "pending",
+      "scope": "AWS News Blog - Join the preview for new memory-optimized, AWS Graviton4-powered Amazon EC2 instances (R8g)",
+      "url": "https://aws.amazon.com/blogs/aws/join-the-preview-for-new-memory-optimized-aws-graviton4-powered-amazon-ec2-instances-r8g/"
+    },
+    {
+      "id": "SRC-0169",
+      "name": "Huawei Launches Ascend 910 and MindSpore (press release, 2019-08-23)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "Huawei press release 'Huawei Launches Ascend 910 and MindSpore', 2019-08-23 (republished on Huawei's MindSpore site; original huawei.com URL",
+      "url": "https://www.mindspore.cn/news/en/172"
+    },
+    {
+      "id": "SRC-0170",
+      "name": "Moore Threads MTT S2000 — product white paper (Sudi chip, 2022-03)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Moore Threads product white paper (docs.mthreads.com): Sudi chip released 2022-03; MTT S2000 built on Sudi",
+      "url": "https://docs.mthreads.com/cloud-native/cloud-native-doc-online/history_version/v1.9.0/white_paper/"
+    },
+    {
+      "id": "SRC-0171",
+      "name": "Moore Threads MTT S2000 — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "MTT S2000 product page, specifications section (mthreads.com)",
+      "url": "https://www.mthreads.com/product/S2000"
+    },
+    {
+      "id": "SRC-0172",
+      "name": "MetaX 曦云C500 — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "曦云C500 product page (metax-tech.com): 64GB high-bandwidth memory",
+      "url": "https://www.metax-tech.com/prod.html?cid=107&id=21"
+    },
+    {
+      "id": "SRC-0173",
+      "name": "TPU v6e — Google Cloud Documentation",
+      "category": "K03",
+      "status": "pending",
+      "scope": "TPU v6e | Google Cloud Documentation",
+      "url": "https://cloud.google.com/tpu/docs/v6e"
+    },
+    {
+      "id": "SRC-0174",
+      "name": "NVIDIA A30 Datasheet (April 2021)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "NVIDIA A30 Datasheet, APR21",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/products/a30-gpu/pdf/a30-datasheet.pdf"
+    },
+    {
+      "id": "SRC-0175",
+      "name": "NVIDIA A30 Tensor Core GPU — product page",
+      "category": "K03",
+      "status": "pending",
+      "scope": "A30 Tensor Core GPU product page, specifications",
+      "url": "https://www.nvidia.com/en-eu/data-center/products/a30-gpu/"
+    },
+    {
+      "id": "SRC-0176",
+      "name": "Qwen3-8B：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0177",
+      "name": "Qwen3-8B：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=16381470720; tree sibling sum=16381516776 (5 files); NOT equal, diff=46056",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0178",
+      "name": "Qwen3-8B：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters total=8190735360",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-8B"
+    },
+    {
+      "id": "SRC-0179",
+      "name": "Qwen3-8B：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "b968826d9c46dd6066d109eabc6255188de91218",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main"
+    },
+    {
+      "id": "SRC-0180",
+      "name": "Qwen2.5-Coder Technical Report",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2409.12186",
+      "url": "https://arxiv.org/abs/2409.12186"
+    },
+    {
+      "id": "SRC-0181",
+      "name": "Qwen2.5-Coder-32B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0182",
+      "name": "Qwen2.5-Coder-32B-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=65527752704; tree sibling sum=65527841688 (14 files); NOT equal, diff=88984",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0183",
+      "name": "Qwen2.5-Coder-32B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters total=32763876352",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-32B-Instruct"
+    },
+    {
+      "id": "SRC-0184",
+      "name": "Qwen2.5-Coder-32B-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "381fc969f78efac66bc87ff7ddeadb7e73c218a7",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-32B-Instruct/revision/main"
+    },
+    {
+      "id": "SRC-0185",
+      "name": "Qwen2.5-VL Technical Report",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2502.13923",
+      "url": "https://arxiv.org/abs/2502.13923"
+    },
+    {
+      "id": "SRC-0186",
+      "name": "Qwen2.5-VL-72B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0187",
+      "name": "Qwen2.5-VL-72B-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=146821554688; tree sibling sum=146821709104 (38 files); NOT equal, diff=154416",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0188",
+      "name": "Qwen2.5-VL-72B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters total=73410777344",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-VL-72B-Instruct"
+    },
+    {
+      "id": "SRC-0189",
+      "name": "Qwen2.5-VL-72B-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "89c86200743eec961a297729e7990e8f2ddbc4c5",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-VL-72B-Instruct/revision/main"
+    },
+    {
+      "id": "SRC-0190",
+      "name": "Llama-3.2-1B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=1235814400 (BF16); repo revision sha 9213176726f574b556790deb65791e0c5aa438b6",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct"
+    },
+    {
+      "id": "SRC-0191",
+      "name": "Llama-3.2-1B-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF tree API: 1 *.safetensors file (model.safetensors), size 2471645608 bytes; no model.safetensors.index.json exists (single shard); index m",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0192",
+      "name": "Llama-3.2-1B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HTTP 401 without auth; HF tree API blob oid 3e3aaf51a035cb5092d9f6827a0dc074657ba88c, 877 bytes; repo revision 9213176726f574b556790deb65791",
+      "url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0193",
+      "name": "meta-llama/llama-models/main/models/llama3_2/MODEL_CARD.md（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "4a9ff6aede5cb4e036542132bb4f8b77a3134908",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/MODEL_CARD.md"
+    },
+    {
+      "id": "SRC-0194",
+      "name": "Llama-3.2-3B-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=3212749824 (BF16); repo revision sha 0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct"
+    },
+    {
+      "id": "SRC-0195",
+      "name": "Llama-3.2-3B-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF tree API: 2 *.safetensors files, sum 6425529048 bytes; model.safetensors.index.json exists (blob oid d3a1f0f5f401eeadca0c7a6786bd9e877fd4",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0196",
+      "name": "Llama-3.2-3B-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HTTP 401 without auth; HF tree API blob oid a5a40fa6da567ab026a5a2bf37125a90182be07d, 878 bytes; repo revision 0cb88a4f764b7a12671c53f0838cd",
+      "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0197",
+      "name": "Llama-3.2-11B-Vision-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=10670220835 (BF16); repo revision sha 9eb2daaa8597bf192a8b0e73f848f3a102794df5",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-11B-Vision-Instruct"
+    },
+    {
+      "id": "SRC-0198",
+      "name": "Llama-3.2-11B-Vision-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF tree API: 5 *.safetensors files, sum 21340560870 bytes; model.safetensors.index.json exists (blob oid adfa5e5fd1c314111f803994e18cc204543",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-11B-Vision-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0199",
+      "name": "Llama-3.2-11B-Vision-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HTTP 401 without auth; HF tree API blob oid ba1581e56601fa7702632f4792c310c7cec9cf6f, 5068 bytes; repo revision 9eb2daaa8597bf192a8b0e73f848",
+      "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0200",
+      "name": "meta-llama/llama-models/main/models/llama3_2/MODEL_CARD_VISION.md（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "e2e67cd8b0feca839666b7082dcc1c4fc0ae11e2",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/MODEL_CARD_VISION.md"
+    },
+    {
+      "id": "SRC-0201",
+      "name": "Llama-4-Scout-17B-16E-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=108641793536 (BF16); repo revision sha 92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    },
+    {
+      "id": "SRC-0202",
+      "name": "Llama-4-Scout-17B-16E-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF tree API: 50 *.safetensors files, sum 217283738720 bytes; model.safetensors.index.json exists (blob oid a301ade1b23808f6314590333804ecf1b",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Scout-17B-16E-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0203",
+      "name": "Llama-4-Scout-17B-16E-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HTTP 401 without auth; HF tree API blob oid 804f06c293e0fa272879d9031e2b02fdd0c32178, 2182 bytes; repo revision 92f3b1597a195b523d8d9e5700e5",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0204",
+      "name": "meta-llama/llama-models/main/models/llama4/MODEL_CARD.md（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "038acb9fe1e1ddc5cf1b3989fb07b311a0ffcae4",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md"
+    },
+    {
+      "id": "SRC-0205",
+      "name": "meta-llama/llama-models/main/models/llama4/tokenizer.py（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "01dc8ce46fecf06b639598f715efbb4ab981fb4c",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/tokenizer.py"
+    },
+    {
+      "id": "SRC-0206",
+      "name": "Llama-4-Maverick-17B-128E-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=401583781376 (BF16); repo revision sha 73d14711bcc77c16df3470856949c3764056b617",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    },
+    {
+      "id": "SRC-0207",
+      "name": "Llama-4-Maverick-17B-128E-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF tree API: 55 *.safetensors files, sum 803167703320 bytes; model.safetensors.index.json exists (blob oid 9eabeaaf81ec78aa94df9ae6086580ebc",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0208",
+      "name": "Llama-4-Maverick-17B-128E-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HTTP 401 without auth; HF tree API blob oid 6daa79ab83afd21af1d227a804de059efd074737, 1995 bytes; repo revision 73d14711bcc77c16df3470856949",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0209",
+      "name": "DeepSeek-V3.1：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=684489845504 (F8_E4M3 680571043840 + BF16 3918786560 + F32 15104)",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.1"
+    },
+    {
+      "id": "SRC-0210",
+      "name": "DeepSeek-V3.1：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.1/revision/main"
+    },
+    {
+      "id": "SRC-0211",
+      "name": "DeepSeek-V3.1：LICENSE（索引标签）",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "MIT License (Copyright (c) 2023 DeepSeek); HF API tag license:mit",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/resolve/main/LICENSE"
+    },
+    {
+      "id": "SRC-0212",
+      "name": "DeepSeek-V3.1：README.md（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "README model table: 671B total, 37B activated",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/resolve/main/README.md"
+    },
+    {
+      "id": "SRC-0213",
+      "name": "DeepSeek-V3.1：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0214",
+      "name": "DeepSeek-V3.1：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=1369062772000; siblings_sum=688586727753; equal=false",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0215",
+      "name": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2512.02556",
+      "url": "https://arxiv.org/abs/2512.02556"
+    },
+    {
+      "id": "SRC-0216",
+      "name": "DeepSeek-V3.2：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=685355329792 (F8_E4M3 681408069632 + BF16 3946184704 + F32 1075456)",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2"
+    },
+    {
+      "id": "SRC-0217",
+      "name": "DeepSeek-V3.2：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2/revision/main"
+    },
+    {
+      "id": "SRC-0218",
+      "name": "DeepSeek-V3.2：LICENSE（索引标签）",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "MIT License (Copyright (c) 2023 DeepSeek), byte-identical to V3.1 LICENSE; HF API tag license:mit",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/LICENSE"
+    },
+    {
+      "id": "SRC-0219",
+      "name": "DeepSeek-V3.2：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0220",
+      "name": "DeepSeek-V3.2：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=1370793842752; siblings_sum=689483049129; equal=false",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0221",
+      "name": "Kimi K2: Open Agentic Intelligence",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2507.20534",
+      "url": "https://arxiv.org/abs/2507.20534"
+    },
+    {
+      "id": "SRC-0222",
+      "name": "Kimi-K2-Instruct：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=1026408235864 (F8_E4M3 1023893241856 + BF16 2514970968 + F32 23040)",
+      "url": "https://huggingface.co/api/models/moonshotai/Kimi-K2-Instruct"
+    },
+    {
+      "id": "SRC-0223",
+      "name": "Kimi-K2-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+      "url": "https://huggingface.co/api/models/moonshotai/Kimi-K2-Instruct/revision/main"
+    },
+    {
+      "id": "SRC-0224",
+      "name": "Kimi-K2-Instruct：LICENSE（索引标签）",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "Modified MIT License (Copyright (c) 2025 Moonshot AI); HF API tag license:other, cardData license_name modified-mit",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/resolve/main/LICENSE"
+    },
+    {
+      "id": "SRC-0225",
+      "name": "Kimi-K2-Instruct：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0226",
+      "name": "Kimi-K2-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=1029173256720; siblings_sum=1029190981272; equal=false",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0227",
+      "name": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2508.06471",
+      "url": "https://arxiv.org/abs/2508.06471"
+    },
+    {
+      "id": "SRC-0228",
+      "name": "GLM-4.5：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=358337791296 (BF16 358337776896 + F32 14400)",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-4.5"
+    },
+    {
+      "id": "SRC-0229",
+      "name": "GLM-4.5：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-4.5/revision/main"
+    },
+    {
+      "id": "SRC-0230",
+      "name": "GLM-4.5：README.md（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "README: 355 billion total parameters with 32 billion active parameters",
+      "url": "https://huggingface.co/zai-org/GLM-4.5/resolve/main/README.md"
+    },
+    {
+      "id": "SRC-0231",
+      "name": "GLM-4.5：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json",
+      "url": "https://huggingface.co/zai-org/GLM-4.5/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0232",
+      "name": "GLM-4.5：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=358337791296; siblings_sum=716681196672; equal=false",
+      "url": "https://huggingface.co/zai-org/GLM-4.5/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0233",
+      "name": "Mistral Large 2 (24.07) — Mistral AI documentation model page",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Mistral Large 2 docs table: MRL, 123B total / 123B active, 128K context",
+      "url": "https://docs.mistral.ai/models/mistral-large-2-0-24-07"
+    },
+    {
+      "id": "SRC-0234",
+      "name": "Mistral-Large-Instruct-2407：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=122610069504",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-Instruct-2407"
+    },
+    {
+      "id": "SRC-0235",
+      "name": "Mistral-Large-Instruct-2407：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "a286006d554cb37a61d13c7ae61bc90cc1d372fc",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-Instruct-2407/revision/main"
+    },
+    {
+      "id": "SRC-0236",
+      "name": "Mistral-Large-Instruct-2407：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "tree .safetensors sum=490440459448 (102 files: 51 consolidated-* =245220225672 + 51 model-* =245220233776); model.safetensors.index.json met",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-Instruct-2407/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0237",
+      "name": "Mistral AI Research License (MRL-0.1)",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "MRL-0.1",
+      "url": "https://mistral.ai/licenses/MRL-0.1.md"
+    },
+    {
+      "id": "SRC-0238",
+      "name": "Mistral Large 2 release",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Mistral Large 2 release: 123B parameters, 128k context window",
+      "url": "https://mistral.ai/news/mistral-large-2407/"
+    },
+    {
+      "id": "SRC-0239",
+      "name": "Mixtral-8x22B-Instruct-v0.1：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=140630071296",
+      "url": "https://huggingface.co/api/models/mistralai/Mixtral-8x22B-Instruct-v0.1"
+    },
+    {
+      "id": "SRC-0240",
+      "name": "Mixtral-8x22B-Instruct-v0.1：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d",
+      "url": "https://huggingface.co/api/models/mistralai/Mixtral-8x22B-Instruct-v0.1/revision/main"
+    },
+    {
+      "id": "SRC-0241",
+      "name": "Mixtral-8x22B-Instruct-v0.1：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json @ cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d",
+      "url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0242",
+      "name": "Mixtral-8x22B-Instruct-v0.1：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=281260142592; tree .safetensors sum=281260367720 (59 files); NOT equal, diff=225128",
+      "url": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0243",
+      "name": "Mixtral 8x22B release",
+      "category": "K09",
+      "status": "pending",
+      "scope": "Mixtral 8x22B release: uses only 39B active parameters out of 141B; 64K context window",
+      "url": "https://mistral.ai/news/mixtral-8x22b/"
+    },
+    {
+      "id": "SRC-0244",
+      "name": "Gemma 3 Technical Report",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2503.19786",
+      "url": "https://arxiv.org/abs/2503.19786"
+    },
+    {
+      "id": "SRC-0245",
+      "name": "Gemma-3-27b-it：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=27432406640",
+      "url": "https://huggingface.co/api/models/google/gemma-3-27b-it"
+    },
+    {
+      "id": "SRC-0246",
+      "name": "Gemma-3-27b-it：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "005ad3404e59d6023443cb575daa05336842228a",
+      "url": "https://huggingface.co/api/models/google/gemma-3-27b-it/revision/main"
+    },
+    {
+      "id": "SRC-0247",
+      "name": "Gemma-3-27b-it：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "tree .safetensors sum=54864980440 (12 files); model.safetensors.index.json metadata.total_size unverifiable (HTTP 401)",
+      "url": "https://huggingface.co/api/models/google/gemma-3-27b-it/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0248",
+      "name": "google-deepmind/gemma/main/gemma/gm/nn/_gemma.py（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-08",
+      "url": "https://raw.githubusercontent.com/google-deepmind/gemma/main/gemma/gm/nn/_gemma.py"
+    },
+    {
+      "id": "SRC-0249",
+      "name": "Phi-4 Technical Report",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2412.08905",
+      "url": "https://arxiv.org/abs/2412.08905"
+    },
+    {
+      "id": "SRC-0250",
+      "name": "Phi-4：HF API safetensors.parameters（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "HF API safetensors.parameters.total=14659507200",
+      "url": "https://huggingface.co/api/models/microsoft/phi-4"
+    },
+    {
+      "id": "SRC-0251",
+      "name": "Phi-4：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "url": "https://huggingface.co/api/models/microsoft/phi-4/revision/main"
+    },
+    {
+      "id": "SRC-0252",
+      "name": "Phi-4：LICENSE（索引标签）",
+      "category": "K09",
+      "status": "publisher-policy-identified",
+      "scope": "MIT License, Copyright (c) Microsoft Corporation; HF API tags license:mit, cardData license mit",
+      "url": "https://huggingface.co/microsoft/phi-4/resolve/main/LICENSE"
+    },
+    {
+      "id": "SRC-0253",
+      "name": "Phi-4：config.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json @ 2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "url": "https://huggingface.co/microsoft/phi-4/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0254",
+      "name": "Phi-4：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=29319014400; tree .safetensors sum=29319042992 (6 files); NOT equal, diff=28592",
+      "url": "https://huggingface.co/microsoft/phi-4/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0255",
+      "name": "Qwen3-32B：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=65524246528",
+      "url": "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0256",
+      "name": "Qwen3-32B：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "9216db5781bf21249d130ec9da846c4624c16137",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-32B/revision/main"
+    },
+    {
+      "id": "SRC-0257",
+      "name": "Qwen3-32B：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "9216db5781bf21249d130ec9da846c4624c16137",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-32B/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0258",
+      "name": "Llama-3.1-8B-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct/revision/main"
+    },
+    {
+      "id": "SRC-0259",
+      "name": "Llama-3.1-8B-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0260",
+      "name": "Llama-3.1-8B-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "未核实（401 门控）",
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0261",
+      "name": "Llama-3.3-70B-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct/revision/main"
+    },
+    {
+      "id": "SRC-0262",
+      "name": "Llama-3.3-70B-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0263",
+      "name": "Llama-3.3-70B-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "未核实（401 门控）",
+      "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0264",
+      "name": "DeepSeek-V3：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "e815299b0bcbac849fa540c768ef21845365c9eb",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3/revision/main"
+    },
+    {
+      "id": "SRC-0265",
+      "name": "DeepSeek-V3：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "e815299b0bcbac849fa540c768ef21845365c9eb",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0266",
+      "name": "DeepSeek-V3：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=1369062772000",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0267",
+      "name": "DeepSeek-R1：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1/revision/main"
+    },
+    {
+      "id": "SRC-0268",
+      "name": "DeepSeek-R1：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0269",
+      "name": "DeepSeek-R1：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=1369062772000",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0270",
+      "name": "Mistral-7B-Instruct-v0.3：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.3/revision/main"
+    },
+    {
+      "id": "SRC-0271",
+      "name": "Mistral-7B-Instruct-v0.3：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.3/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0272",
+      "name": "Mistral-7B-Instruct-v0.3：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=14496047104",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0273",
+      "name": "Mixtral-8x7B-Instruct-v0.1：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+      "url": "https://huggingface.co/api/models/mistralai/Mixtral-8x7B-Instruct-v0.1/revision/main"
+    },
+    {
+      "id": "SRC-0274",
+      "name": "Mixtral-8x7B-Instruct-v0.1：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+      "url": "https://huggingface.co/api/models/mistralai/Mixtral-8x7B-Instruct-v0.1/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0275",
+      "name": "Mixtral-8x7B-Instruct-v0.1：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=93405585408",
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0276",
+      "name": "Gemma-2-9b-it：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "url": "https://huggingface.co/api/models/google/gemma-2-9b-it/revision/main"
+    },
+    {
+      "id": "SRC-0277",
+      "name": "Gemma-2-9b-it：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "url": "https://huggingface.co/api/models/google/gemma-2-9b-it/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0278",
+      "name": "Gemma-2-9b-it：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "未核实（401 门控）",
+      "url": "https://huggingface.co/google/gemma-2-9b-it/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0279",
+      "name": "gpt-oss-120b：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "url": "https://huggingface.co/api/models/openai/gpt-oss-120b/revision/main"
+    },
+    {
+      "id": "SRC-0280",
+      "name": "gpt-oss-120b：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "url": "https://huggingface.co/api/models/openai/gpt-oss-120b/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0281",
+      "name": "gpt-oss-120b：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=65248815744",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0282",
+      "name": "OPT-6.7b：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
+      "url": "https://huggingface.co/api/models/facebook/opt-6.7b/revision/main"
+    },
+    {
+      "id": "SRC-0283",
+      "name": "OPT-6.7b：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
+      "url": "https://huggingface.co/api/models/facebook/opt-6.7b/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0284",
+      "name": "OPT-6.7b：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "无 index（HTTP 404）；无 model.safetensors；权重文件 pytorch_model-00001-of-00002.bin 9960750957 B + pytorch_model-00002-of-00002.bin 3356360185 B = 1",
+      "url": "https://huggingface.co/facebook/opt-6.7b/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0285",
+      "name": "Falcon-7B-Instruct：HF API revision main（config commit 索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "8782b5c5d8c9290412416618f36a133653e85285",
+      "url": "https://huggingface.co/api/models/tiiuae/falcon-7b-instruct/revision/main"
+    },
+    {
+      "id": "SRC-0286",
+      "name": "Falcon-7B-Instruct：HF API tree main（safetensors 文件清单索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "8782b5c5d8c9290412416618f36a133653e85285",
+      "url": "https://huggingface.co/api/models/tiiuae/falcon-7b-instruct/tree/main?recursive=true"
+    },
+    {
+      "id": "SRC-0287",
+      "name": "Falcon-7B-Instruct：model.safetensors.index.json（索引标签）",
+      "category": "K09",
+      "status": "pending",
+      "scope": "metadata.total_size=14434379520",
+      "url": "https://huggingface.co/tiiuae/falcon-7b-instruct/resolve/main/model.safetensors.index.json"
+    },
+    {
+      "id": "SRC-0288",
+      "name": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v5, 2019-07-25",
+      "url": "https://arxiv.org/abs/1811.06965v5"
+    },
+    {
+      "id": "SRC-0289",
+      "name": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v4, 2020-03-13",
+      "url": "https://arxiv.org/abs/1909.08053v4"
+    },
+    {
+      "id": "SRC-0290",
+      "name": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v3, 2020-05-13",
+      "url": "https://arxiv.org/abs/1910.02054v3"
+    },
+    {
+      "id": "SRC-0291",
+      "name": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v2, 2021-10-16",
+      "url": "https://arxiv.org/abs/2106.09685v2"
+    },
+    {
+      "id": "SRC-0292",
+      "name": "Training Compute-Optimal Large Language Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v1, 2022-03-29",
+      "url": "https://arxiv.org/abs/2203.15556v1"
+    },
+    {
+      "id": "SRC-0293",
+      "name": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v3, 2024-07-29",
+      "url": "https://arxiv.org/abs/2305.18290v3"
+    },
+    {
+      "id": "SRC-0294",
+      "name": "Efficiently Programming Large Language Models using SGLang",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v1, 2023-12-12",
+      "url": "https://arxiv.org/abs/2312.07104v1"
+    },
+    {
+      "id": "SRC-0295",
+      "name": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "category": "K09",
+      "status": "pending",
+      "scope": "v3, 2024-04-27",
+      "url": "https://arxiv.org/abs/2402.03300v3"
+    },
+    {
+      "id": "SRC-0296",
+      "name": "SIA Understanding Dependencies in the U.S. Semiconductor Supply Chain",
+      "category": "K12",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-09",
+      "url": "https://www.semiconductors.org/understanding-dependencies-in-the-u-s-semiconductor-supply-chain/"
+    },
+    {
+      "id": "SRC-0297",
+      "name": "IEA Energy and AI Executive summary",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2025 report",
+      "url": "https://www.iea.org/reports/energy-and-ai/executive-summary"
+    },
+    {
+      "id": "SRC-0298",
+      "name": "IEA Key Questions on Energy and AI Executive summary",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026 report",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+    },
+    {
+      "id": "SRC-0299",
+      "name": "OCP Cold Plate",
+      "category": "K06",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-09",
+      "url": "https://www.opencompute.org/projects/cooling-environments/cold-plate/"
+    },
+    {
+      "id": "SRC-0300",
+      "name": "OCP Immersion Cooling",
+      "category": "K06",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-09",
+      "url": "https://www.opencompute.org/projects/cooling-environments/immersion/"
+    },
+    {
+      "id": "SRC-0301",
+      "name": "GitHub Actions disable and enable workflows",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-09",
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+    }
+  ]
+};

@@ -1,0 +1,182 @@
+FANGXU-HAR MUSE-005 任务三第一批：RES-0012 / RES-0013 / RES-0014 验证日志
+基线：b1e1a72（PR #10 头，已有 RES-0001 至 RES-0011）
+执行日期：2026-12-08
+执行者：MUSE-005 研究代理（任务三第一批）
+口径：权重 W = P × b × (1+m)；GB = 10^9 字节，GiB = 2^30 字节，永不混用；TPOT、带宽下界定义沿用 RES-0002/0003/0004；MoE 容量看总参数、batch=1 流量看激活参数；选择器只支持 Dense。
+
+================================================================
+一、资料清单（每条均于 2026-12-08 用 browser.search + browser.open 实际打开并阅读）
+================================================================
+
+--- RES-0012 CPU指令集与微架构（5 条）---
+1. Intel《Intel Architecture Instruction Set Extensions Programming Reference》编号 319433-023，2015-08
+   URL：https://www.cs.utexas.edu/%7Ehunt/class/2016-spring/cs350c/documents/Intel-x86-Docs/64-ia-32-architectures-instruction-set-extensions-reference-manual.pdf
+   说明：Intel 官方文档（德州大学奥斯汀分校课程镜像）；已读第 1 章目录与概述：AVX-512 为 512 位宽 SIMD 寄存器、32 个 SIMD 寄存器、8 个 opmask 寄存器、EVEX 编码。
+2. Intel，Daniel Towner 等《Intel AVX-512 – FP16 Instruction Set for Intel Xeon Processor-Based Products Technology Guide》修订版 004，2024-03
+   URL：https://cdrdv2-public.intel.com/669773/IntelAVX-512-FP16_InstructionSet_for_IntelXeonProcessor_TechnologyGuide_669773v4.pdf
+   说明：已读前言与目录：AVX-512 FP16 加入第 4 代 Intel Xeon 可扩展处理器，支持 16 位半精度 IEEE-754 浮点；每元素位数越少，吞吐越高。
+3. Arm《From Arm Neon to SVE》，learn.arm.com
+   URL：https://learn.arm.com/learning-paths/servers-and-cloud-computing/sve/sve_basics/
+   说明：已读全文 129 行：Neon 为 32 个 128 位寄存器 V0–V31；SVE 向量长度无关，128 至 2048 位；SVE 不是 Neon 的扩展，而是 Arm v8-A 的独立可选扩展；Z0–Z31、P0–P15（1 位/字节）、FFR、whilelo。
+4. Arm《Introduction to SVE》，developer.arm.com，发布 2025-02-06，更新 2025-02-11
+   URL：https://developer.arm.com/documentation/102476/latest/SVE-architecture-fundamentals/SVE-architecture-features
+   说明：已读全文 130 行：逐通道谓词 P0–P15（/M 合并、/Z 置零）、gather/scatter、谓词驱动循环控制、首错访存 LDFF1D 与 FFR、水平归约 FADDA（严格顺序）与 FADDV（成对树形）。
+5. RISC-V International《"V" Standard Extension for Vector Operations, Version 1.0》，RISC-V 已批准规范库 v20250508 版
+   URL：https://docs.riscv.org/reference/isa/v20250508/unpriv/v-st-ext.html
+   说明：已读第 29.1–29.3.4.2 节：32 个向量寄存器 v0–v31、7 个 CSR、ELEN ≥ 8（2 的幂）、VLEN ≥ ELEN（2 的幂，不大于 2^16）、LMUL 必须支持 1/2/4/8、vsetvli/vsetivli/vsetvl、同一份二进制可在 VLEN 不同的 hart 上移植执行。
+
+--- RES-0013 半导体制程与先进封装（6 条）---
+1. TSMC《Smartphones Platform – Advanced Technologies》，tsmc.com，页面更新 2026-07-14
+   URL：https://www.tsmc.com/english/dedicatedFoundry/technology/platform_smartphone_tech_advancedTech
+   说明：已读全文：N2 纳米片；N3 FINFLEX；N3E 相对 N5 速度约 +20%、功耗逾 -30%、逻辑密度约 1.6 倍；N3 于 2022 年量产；N2P 相对 N3E 性能约 +18%、功耗约 -36%、密度约 +20%；N4P 相对 N5 性能 +11%。
+2. Samsung Electronics《Samsung Begins Chip Production Using 3nm Process Technology With GAA Architecture》，Samsung Global Newsroom，2022-06-30
+   URL：https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture&
+   说明：已读全文 85 行：三星开始量产 GAA 3nm；MBCFET 为首次实装的 GAA 技术（纳米片）；一代相对 5nm 功耗至多 -45%、性能 +23%、面积 -16%，二代 -50%/+30%/-35%。
+3. Intel《PowerVia Test Shows Industry-Leading Performance》，Intel Newsroom，2023-06-05
+   URL：https://download.intel.com/newsroom/archive/2025/en-us-2023-06-05-powervia-test-shows-industryleading-performance.pdf
+   说明：已读：PowerVia 背面供电属 Intel 20A，产品化测试芯片单元利用率逾 90%；先在独立测试节点调试，再与 RibbonFET 集成进 Intel 20A。
+4. Intel《Intel Innovation 2023: Day 1 Keynote Live Blog》，Intel Newsroom，2023-09-19
+   URL：https://download.intel.com/newsroom/archive/2025/en-us-2023-09-19-intel-innovation-2023-day-1-keynote-live-blog.pdf
+   说明：已读全文并用站内检索核对第 761 行：“Intel 20A will be the first process node to include PowerVia … and the new gate-all-around transistor design called RibbonFET.”；18A 沿用 PowerVia 与 RibbonFET。
+5. TSMC《HPC Platform – TSMC 3DFabric》，tsmc.com，页面更新 2026-07-14
+   URL：https://www.tsmc.com/english/dedicatedFoundry/technology/platform_HPC_tech_WLSI
+   说明：已读全文 50 行：3DFabric 前端 SoIC（相似与不同 die 堆叠）与后端 CoWoS（chip-last on interposer；家族 CoWoS-S/L/R）；2025 年完成 5.5 倍 mask/reticle 尺寸 interposer 的 CoWoS 方案认证，2026 年量产。
+6. UCIe Consortium《UCIe Consortium Advances from Chiplet Connectivity to System-Level Integration with UCIe 4.0 Specification》，uciexpress.org，2026-11-12
+   URL：https://www.uciexpress.org/_files/ugd/0c1418_970201e6ba294a0fa690ae864082fc46.pdf
+   说明：已读全文 117 行：UCIe 4.0 发布；UCIe.mem 数据效率最高 93.75%、die-edge 带宽密度约 2.5 TB/s/mm；功耗优化链路在 64 GT/s 下能效提升 30–80%；联盟成员逾 150 家；向后兼容全部此前版本。
+
+--- RES-0014 CUDA、ROCm、CANN计算生态（7 条）---
+1. NVIDIA《CUDA C++ Programming Guide》，PG-02829-001_v11.0，2020-08
+   URL：https://docs.nvidia.com/cuda/archive/11.0/pdf/CUDA_C_Programming_Guide.pdf
+   说明：已读前言、目录与第 1–2 章结构：三层抽象（线程组层次、共享内存、屏障同步）；kernel 用 __global__ 定义、<<<...>>> 启动；grid → block → thread，一个 block 最多 1024 线程，block 须独立执行；nvcc 编译驱动，设备代码编为 PTX 与 SASS。
+2. NVIDIA《NVIDIA HPC SDK Version 25.5 Documentation》，docs.nvidia.com
+   URL：https://docs.nvidia.com/hpc-sdk/archive/25.5/
+   说明：已读全文 206 行：cuBLAS 为 GPU 加速 BLAS 实现（含批量操作、多 GPU 与混合/低精度扩展）；NCCL 为多 GPU 与多节点集合通信原语库；Blackwell 与 Hopper 调优指南说明新架构保留并扩展了同一 CUDA 编程模型。
+3. NVIDIA《cuDNN Developer Guide》，PG-06702-001_v8.8.0，2024-04
+   URL：https://docs.nvidia.com/deeplearning/cudnn/archives/cudnn-880/pdf/cuDNN-Developer-Guide.pdf
+   说明：已读前言、目录与第 1–3 章结构：cuDNN 为深度神经网络 GPU 加速原语库；cuDNN 8 起增加 Graph API（算子图、引擎、融合）；FP16 输入的张量运算可在 FP32 中累加；C API 与开源 C++ 前端两层接口。
+4. AMD《HIP Programming Manual》，ROCm 5.7.1，rocm.docs.amd.com
+   URL：https://rocm.docs.amd.com/projects/HIP/en/docs-5.7.1/user_guide/programming_manual.html
+   说明：已读全文 325 行：hipHostMalloc 固定主机内存；相干与非相干主机内存；hipMallocManaged 统一内存（Linux HMM）；流内存操作、hipRTC 运行时编译、HIP graph、Direct Dispatch（ROCm 4.4 起 Linux 默认启用）、每线程默认流。
+5. AMD《What is ROCm?》，ROCm 6.4.2，rocm.docs.amd.com，2025-07-08
+   URL：https://rocm.docs.amd.com/en/docs-6.4.2/what-is-rocm.html
+   说明：已读全文 200 行：ROCm 为主要由开源软件组成的软件栈；HIP 为异构计算可移植接口，另支持 OpenCL 与 OpenMP；MIOpen（开源深度学习库）、MIGraphX（图推理引擎）、RCCL（多 GPU 与多节点集合通信原语独立库）、hipBLAS/rocBLAS、HIPIFY（CUDA 源码译为可移植 HIP C++）。
+6. Huawei《Programming Model》，CANN Community Edition 9.1.X，hiascend.com
+   URL：https://www.hiascend.com/document/detail/en/CANNCommunityEdition/910/others/acldevg/runtime_doc_dev_0001.html
+   说明：已读全文 253 行：Host（x86/Arm CPU）与 Device（NPU）经 PCIe 或 HCCS 连接，各有独立内存空间；异步并行执行，任务进流执行，同流按序、异流并行；调用序列 aclrtSetDevice / aclrtCreateStream / aclrtMallocHost / aclrtMalloc / aclrtMemcpy / kernel 启动 / aclrtSynchronizeStream / aclrtFree；context 与 device 为 N:1，stream 与 context 为 N:1。
+7. Huawei《Kernel Function》，CANN Commercial Edition 8.0.0，hiascend.com
+   URL：https://www.hiascend.com/en-sg/document/detail/en/canncommercial/800/opdevg/Ascendcopdevg/atlas_ascendc_10_0014.html
+   说明：已读全文 261 行：Ascend C kernel 函数用 __global__ 与 __aicore__ 限定，指针参数用 __gm__ 限定，以 <<<blockDim, l2ctrl, stream>>> 启动；blockDim 取值 1–65535；算子逻辑为全局内存 → 本地内存 → 计算 → 全局内存；AI 处理器含 AI Core、AI CPU、DVPP、随机数发生器等加速器。
+
+================================================================
+二、计算案例核对记录（命令 + 输出 + 手算复核）
+================================================================
+
+工作目录：/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-tx
+
+--- C1：权重体积（RES-0012 案例二、RES-0013 案例二、RES-0014 案例一共用）---
+命令：
+  python3 tools/capacity.py weights --params 7000000000 --dtype bf16
+  python3 tools/capacity.py weights --params 7000000000 --dtype fp8
+  python3 tools/capacity.py weights --params 7000000000 --dtype int4
+  python3 tools/capacity.py weights --params 70000000000 --dtype bf16
+输出（逐条核对）：
+  7B bf16：{"bytes": 14000000000, "GB": 14.0, "GiB": 13.0385, ...}
+  7B fp8：{"bytes": 7000000000, "GB": 7.0, "GiB": 6.5193, ...}
+  7B int4：{"bytes": 3500000000, "GB": 3.5, "GiB": 3.2596, ...}
+  70B bf16：{"bytes": 140000000000, "GB": 140.0, "GiB": 130.3852, ...}
+手算复核：W = P × b。7e9 × 2 = 14e9 = 14.0 GB ✓；7e9 × 1 = 7.0 GB ✓；7e9 × 0.5 = 3.5 GB ✓；70e9 × 2 = 140.0 GB ✓。
+（RES-0013 案例二的 70B fp8/int4 两档于日志定稿前补跑核对，见下方补跑记录；结果与文档所贴输出一致。）
+补跑命令与输出：
+  python3 tools/capacity.py weights --params 70000000000 --dtype fp8
+  → {"bytes": 70000000000, "GB": 70.0, "GiB": 65.1926, ...} ✓
+  python3 tools/capacity.py weights --params 70000000000 --dtype int4
+  → {"bytes": 35000000000, "GB": 35.0, "GiB": 32.5963, ...} ✓
+
+--- C2：KV 体积（RES-0012 案例三、RES-0014 案例一共用）---
+命令：
+  python3 tools/capacity.py kv --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --batch 16 --seq-len 4096
+输出：
+  {"bytes": 3758096384, "GB": 3.7581, "GiB": 3.5, "per_token_bytes": 57344, "per_token_per_layer_bytes": 2048, ...}
+手算复核：每 token 每层 = 2 × 4 头 × 128 维 × 2 字节 = 2048 字节 ✓；每 token = 2048 × 28 层 = 57344 字节 ✓；总量 = 57344 × 16 × 4096 = 3758096384 字节 = 3.7581 GB ✓。
+
+--- C3：最大 batch（RES-0014 案例一）---
+命令：
+  python3 tools/capacity.py maxbatch --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --seq-len 4096 --kv-budget-bytes 66000000000
+输出：
+  {"max_batch": 280, "kv_budget_bytes": 66000000000, "seq_len": 4096, "seq_effective": 4096}
+手算复核：每序列 KV = 234881024 字节（28 × 2 × 4 × 128 × 2 × 4096）；66000000000 ÷ 234881024 = 281.0，向下取整 280 ✓。KV 预算 66.0 GB = 80.0 GB 显存 − 14.0 GB 权重（C1 的 7B BF16）。
+
+--- C4：DDR 带宽与 CPU 解码时延下界（RES-0012 案例二，手算，公式引自前置 RES-0011）---
+手算命令（python3 -c）与输出：
+  DDR5-4800 单通道：4800 × 8 / 1000 = 38.4 GB/s ✓
+  8 通道聚合：4800 × 8 × 8 / 1000 = 307.2 GB/s ✓
+  7B BF16 在 307.2 GB/s 下：14e9 / 307.2e9 × 1000 = 45.5729… ms → 45.57 ms/token ✓
+  7B BF16 在 153.6 GB/s（4 通道）下：14e9 / 153.6e9 × 1000 = 91.1458… ms → 91.15 ms/token ✓
+  7B BF16 在 H100 3.35 TB/s 下：14e9 / 3.35e12 × 1000 = 4.1791… ms → 4.18 ms/token ✓
+  70B BF16 在 307.2 GB/s 下：140e9 / 307.2e9 × 1000 = 455.7291… ms → 455.73 ms/token ✓
+  70B BF16 在 153.6 GB/s 下：911.46 ms/token（同式翻倍）✓
+  7B FP8（7.0 GB）在 307.2 GB/s 下：22.79 ms/token；7B INT4（3.5 GB）：11.39 ms/token（同式减半）✓
+  6 通道 DDR5-5600 复核：5600 × 8 × 6 / 1000 = 268.8 GB/s（与 RES-0011 考核题答案一致）✓
+  H100 带宽 3.35 TB/s 引自前置 RES-0008（本仓库已有教材），本轮未重新打开 NVIDIA 产品页核对。
+
+--- C5：向量寄存器元素数与 RVV VLMAX（RES-0012 案例一，手算）---
+  AVX-512（512 位）：FP16 512/16 = 32；FP32 512/32 = 16；FP64 512/64 = 8 ✓
+  SVE 512 位实现：同上；SVE 2048 位实现：FP16 2048/16 = 128；FP32 2048/32 = 64；FP64 2048/64 = 32 ✓
+  RVV VLMAX = LMUL × VLEN ÷ SEW：VLEN=256、SEW=32、LMUL=1 → 8；LMUL=4 → 32 ✓
+
+--- C6：选择器实测（RES-0012 案例三）---
+命令（在 tools/ 目录运行，python3 -c 导入 tools/selector.py 的 GPUCandidate/Workload/select 与 tools/capacity.py 的 WeightSpec/KVSpec）：
+  w = Workload(weight=WeightSpec(params=7000000000, dtype='bf16'), kv=KVSpec(layers=28, family='gqa', kv_heads=4, q_heads=28, head_dim=128, dtype='bf16'), batch=1, seq_len=4096, slo_tpot_ms=50.0)
+  c = GPUCandidate(name='H100-SXM', peak_tflops=989.0, bandwidth_tbps=3.35, vram_bytes=80000000000, price_per_hour_usd=0.0)
+  select([c], w)
+输出（关键字段）：
+  verdict SURVIVOR；bottleneck bandwidth；arithmetic_intensity_flop_per_byte 1.0；weights_bytes 14000000000；kv_bytes 234881024；total_footprint_bytes 14234881024；fits_vram True；max_batch_at_this_vram 280；roofline_bound_tok_per_s_peak 239.29；roofline_bound_tok_per_s_achievable 167.5；tpot_bound_ms_peak 4.18；tpot_bound_ms_achievable 5.97；achievable_fraction_assumed 0.7；cost_per_million_tokens_usd_scenario 0.0
+手算复核：
+  batch=1、序列 4096 时 KV = 28 × 2 × 4 × 128 × 2 × 4096 = 234881024 字节，与选择器 kv_bytes 一致 ✓
+  权重 14.0 GB ÷ 3.35 TB/s = 4.18 ms，与 tpot_bound_ms_peak 一致 ✓
+  max_batch 280 与 C3 的计算器结果一致 ✓（同一 KV 预算口径：80.0 GB − 14.0 GB）
+  peak_tflops=989 的来源与局限：取 NVIDIA 官方标称 BF16 含 2:4 稀疏值 1,979 TFLOPS 的一半；本轮未直接打开 NVIDIA 产品页核对该标称值；结论对该输入不敏感（瓶颈在带宽，算力界 989 TFLOPS 远高于带宽界 3.35 TFLOP/s）；price_per_hour_usd 置 0，本轮不评估成本，成本字段作废。以上均已写入 RES-0012 已知边界。
+  选择器只支持 Dense 同步解码；CPU 推理不在选择器建模范围内，RES-0012 案例二的 CPU 时延下界为手工 Roofline 计算。
+
+--- C7：UCIe 4.0 数值（RES-0013 案例三）---
+  93.75% 数据效率、约 2.5 TB/s/mm、64 GT/s 下能效提升 30–80%、逾 150 家成员：全部直接引自 UCIe 联盟 2026-11-12 新闻稿原文，未做二次换算。
+  本轮未对 UCIe 做带宽换算：64 GT/s × 16 lane 的原始换算涉及编码与 flit 开销，文中未写该换算结果。
+
+================================================================
+三、未验证项清单
+================================================================
+
+RES-0012：
+- H100 SXM 峰值算力输入 989 TFLOPS：取 NVIDIA 官方标称含稀疏值 1,979 TFLOPS 的一半，本轮未直接打开 NVIDIA 产品页核对该标称值；结论对该输入不敏感（见 C6）。
+- H100 3.35 TB/s 带宽：引自前置 RES-0008，本轮未重新打开 NVIDIA 产品页核对。
+- x86-64 与 Arm 的标量指令编码细节（变长 vs 定长）、各世代 AVX-512 子集清单、SVE2 新增指令、RVV 矩阵扩展标准化进展：未在本轮核对原始规范，文中未引用。
+- CPU 实测可达带宽、AVX-512 降频行为、具体型号的 DDR 通道数与 NUMA 拓扑：须按目标机器实测。
+
+RES-0013：
+- 任何良率、缺陷密度、晶圆价格数值：本轮未引用；Y = e^(−A × D0) 仅为定性模型，未用其计算具体良率。
+- 三星第二代 3nm 的“至多 50%/30%/35%”为厂商发布时的目标口径，非量产实测。
+- HBM 代际（HBM3/HBM3E）、具体容量与带宽、CoWoS 各变体的 interposer 尺寸上限、UCIe 1.x–3.x 各版本速率细节：未在本轮逐项核对原始规范，文中未引用。
+- EUV 光刻、背面供电以外的制程步骤、具体产品的封装选型：须按目标产品数据表与厂商发布重新核对。
+
+RES-0014：
+- 三方性能对比数字：一律未写；无可验证的同口径来源。
+- CANN 的 BLAS 对应库与集合通信库、Ascend NPU 算子库全貌、HIP 的 kernel 启动 API 全貌、cuBLASLt 与 cuDNN 前端 API 细节：未在本轮核对原始文档，文中未引用。
+- CUDA 编程指南引文 v11.0（2020-08）较旧，API 细节须按目标 CUDA 版本核对；CANN 引文横跨社区版 9.1.X 与商业版 8.0.0，版本差异须按目标版本核对。
+- 框架（PyTorch、vLLM 等）在三方栈上的实际支持矩阵：未在本轮核对，不在结论范围内。
+
+================================================================
+四、行数统计
+================================================================
+  docs/research/cpu-instruction-sets.md：99 行
+  docs/research/semiconductor-process-packaging.md：91 行
+  docs/research/compute-ecosystems.md：83 行
+  三篇均在 80–120 行范围内。
+  每篇标题行、状态行（“状态：M3 候审教材，未独立审核、未实测。”）均已核对；编号 RES-0012/0013/0014 与文件名一一对应；正文中的 RES-XXXX 引用均为“前置：RES-000X”形式，无旧编号残留。
+
+================================================================
+五、本轮未做的事
+================================================================
+- 未做任何 git 操作；未联网操作 GitHub；未修改除上述 3 篇文档与本日志外的任何文件。
+- 未做任何硬件实测：全部时延为带宽下界，不是实测 TPOT。
+- 未验证三方生态性能对比、未验证任何良率/成本数值、未验证 H100 产品页标称值（见未验证项清单）。

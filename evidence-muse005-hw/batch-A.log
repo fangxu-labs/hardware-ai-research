@@ -1,0 +1,188 @@
+MUSE-005 任务一 A 批 硬件核实日志（batch-A.log）
+核实日期：2026-12-08　核实人：MUSE-005 研究代理（batch-A）
+规则：只认厂商原始资料（NVIDIA 官网产品页/数据表/白皮书/开发者博客/新闻稿、Apple 官网新闻稿/技术规格页/官方文档）；博客、百科、二手汇编、AI 摘要不算来源、不填数字。算力为稠密峰值（厂商常标稀疏值，取稠密值）；带宽为十进制 GB/s（厂商 TB/s × 1000）。无法确认的字段记 null，绝不推测填充。每个已填规格组至少一条来源。
+id 留空由组装方编号；license 固定 NOASSERTION / pending / link-only。
+已核对不重复：7 款产品均不在已有 28 款清单内（H100 PCIe 80GB ≠ H100 SXM；L4、A10、RTX 6000 Ada、Jetson AGX Orin 64GB、RTX A6000、Apple M3 Max 均无重名；RTX 6000 Ada ≠ RTX A6000）。
+
+================================================================
+1. H100 PCIe 80GB（NVIDIA / gpu / Hopper / 4nm）—— 成功入库
+----------------------------------------------------------------
+- memory.type=HBM2e
+  https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/?ref=blog.dialoglabor.solutions
+  （NVIDIA Hopper Architecture In-Depth：H100 PCIe 为 80GB HBM2e，5 堆叠，10 个 512-bit 控制器）
+- memory.size_gb=80
+  https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf
+  （NVIDIA H100 Tensor Core GPU Datasheet, Feb23, 2569583，规格表 H100 PCIe 列；见下方“来源说明”）
+- memory.bandwidth_gb_s=2000（数据表 2TB/s）
+  同上数据表。
+- memory.bus_width_bits=5120（10 × 512-bit 控制器；白皮书表亦为 5120-bit HBM2e）
+  https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/?ref=blog.dialoglabor.solutions
+- compute.fp16_tflops=756.5 / bf16_tflops=756.5（数据表稀疏值 1513 ÷ 2）
+  compute.fp8_tflops=1513 / int8_tops=1513（数据表稀疏值 3026 ÷ 2）
+  同上数据表；脚注“Shown with sparsity. Specifications 1/2 lower without sparsity.”
+- tdp_w=350（数据表“300-350W (configurable)”取上限）
+  同上数据表。
+- interconnect=NVLink bridge (600 GB/s), PCIe Gen5 x16 (128 GB/s)
+  同上数据表（注意：不是 SXM 版的 NVLink 900GB/s）。
+- architecture=Hopper
+  https://www.nvidia.com/en-us/data-center/h100.html（H100 产品页，直接打开核对）
+- process_nm=4（TSMC 4N）
+  https://nvidianews.nvidia.com/_gallery/download_pdf/6239f3cbb3aed33ec5670d40/
+  （NVIDIA 新闻稿 2022-03-22：“Built with 80 billion transistors using a cutting-edge TSMC 4N process”）
+- launch=2022-03（同上新闻稿：H100 于 GTC 2022 发布，SXM 与 PCIe 两种形态）
+已知缺口/说明：
+  * 数据表带宽：Feb23 数据表写 2TB/s，本记录取 2000；H100 白皮书 v1.04 表给 PCIe 版 2039 GB/s（1593 MHz DDR × 5120-bit），已在 JSON notes 中标注为待组装方注意的差异。
+  * 当前 NVIDIA H100 产品页已不再列出 PCIe 80GB 版（仅 SXM 与 NVL），故 PCIe 专属数字取自 Feb23 数据表，而非实时页面。
+  * 来源说明：该数据表为 NVIDIA 原始文档；检索未返回 NVIDIA 自家托管的该数据表副本，本次直接打开核对的是 Cisco 托管的逐字副本（URL 如上），另有 PNY 等多家托管的同一文档交叉核对，PCIe 列数字一致。
+
+================================================================
+2. L4（NVIDIA / gpu / Ada Lovelace / 4nm）—— 成功入库
+----------------------------------------------------------------
+- memory.size_gb=24 / memory.bandwidth_gb_s=300
+  https://www.nvidia.com/en-au/data-center/l4/（L4 产品页 Product Specifications，直接打开核对）
+- memory.type=GDDR6
+  https://docs.nvidia.com/vgpu/sizing/virtual-workstation/latest/gpus-vws.html
+  （NVIDIA RTX vWS Sizing Guide 表 1：L4 为 24GB GDDR6 with ECC；产品页规格表未写显存类型）
+- compute.fp16_tflops=121 / bf16_tflops=121（稀疏值 242 ÷ 2）
+  compute.fp8_tflops=242.5 / int8_tops=242.5（稀疏值 485 ÷ 2）
+  同上 L4 产品页；脚注“Shown with sparsity. Specifications are one-half lower without sparsity.”
+- tdp_w=72 / interconnect=PCIe Gen4 x16 (64 GB/s)
+  同上 L4 产品页。
+- architecture=Ada Lovelace：同上 L4 产品页。
+- process_nm=4（TSMC 4N）
+  https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf
+  （NVIDIA Ada GPU Architecture 白皮书 v2.02）
+- launch=2023-03
+  https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-and-Google-Cloud-Deliver-Powerful-New-Generative-AI-Platform-Built-on-the-New-L4-GPU-and-Vertex-AI/default.aspx
+  （NVIDIA 新闻稿 2023-03-21：新发布的 L4 GPU）
+已知缺口：
+  * memory.bus_width_bits=null：192-bit 仅见于开发者论坛 deviceQuery 贴与 PNY 托管的 L4 白皮书副本，NVIDIA 产品页/数据表未写，按铁律不填。
+
+================================================================
+3. A10（NVIDIA / gpu / Ampere / 8nm）—— 成功入库
+----------------------------------------------------------------
+- memory.type=GDDR6 / size_gb=24 / bandwidth_gb_s=600
+  https://www.nvidia.com/en-eu/data-center/products/a10-gpu/（A10 产品页 Technical Specifications）
+  https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/datasheet-new/nvidia-a10-datasheet.pdf（NVIDIA A10 数据表，规格表一致）
+- memory.bus_width_bits=384
+  https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a10/pdf/A10-Product-Brief.pdf
+  （NVIDIA A10 Product Brief PB-10415-001_v04, March 2022，表 2：Memory bus width 384 bits）
+- compute.fp16_tflops=125 / bf16_tflops=125 / int8_tops=250（dense | sparse 对的首值：125 | 250、250 | 500）
+  同上 A10 产品页/数据表（* = with sparsity）。
+- compute.fp8_tflops=null：Ampere 无 FP8 路径，NVIDIA 未列 FP8 值。
+- tdp_w=150 / interconnect=PCIe Gen4 x16 (64 GB/s)
+  同上 A10 产品页。
+- architecture=Ampere：同上 A10 产品页。
+- process_nm=8（Samsung 8nm 8N；A10 GPU SKU 为 GA102-890，见产品简报表 1）
+  https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf
+  （NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0）
+- launch=2021-04
+  https://rss.globenewswire.com/fr/news-release/2021/04/12/2208492/0/en/NVIDIA-and-Global-Computer-Makers-Launch-Industry-Standard-Enterprise-Server-Platforms-for-AI.html
+  （NVIDIA 新闻稿 2021-04-12，GTC 2021：A10 当日发布）
+核对方式说明：A10 产品页与数据表的直接打开在核对时被限流（HTTP 429），按要求未重试；数值以 nvidia.com 检索结果正文逐项核对（产品页规格表与数据表全文），与产品简报（表 1/表 2）及新闻稿交叉一致。
+
+================================================================
+4. RTX 6000 Ada（NVIDIA / gpu / Ada Lovelace / 4nm）—— 成功入库
+----------------------------------------------------------------
+产品全名：NVIDIA RTX 6000 Ada Generation。
+- memory.type=GDDR6 / size_gb=48 / bandwidth_gb_s=960 / bus_width_bits=384
+  https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf
+  （NVIDIA RTX 6000 Ada Generation Datasheet, Feb23, 2647623，Technical Specifications）
+- compute.fp8_tflops=728.5（数据表 Tensor performance 1457.0 TFLOPS，脚注 4 为“Effective FP8 teraFLOPS using the new sparsity feature”，稠密值 1457.0 ÷ 2）
+  同上数据表。
+- compute.fp16_tflops=null / bf16_tflops=null / int8_tops=null：数据表仅列单精度 91.1 TFLOPS、RT Core 210.6 TFLOPS 与上述 FP8 一项，未给 FP16/BF16/INT8 分项值；产品页规格表亦无分精度算力行，按铁律不从 CUDA/Tensor Core 数量反推。
+- tdp_w=300（Total board power 300W）/ interconnect=PCIe Gen4 x16; no NVLink
+  同上数据表（System interface PCIe 4.0 x16；NVLink: No）。
+- architecture=Ada Lovelace：同上数据表。
+- process_nm=4（TSMC 4N）
+  https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf
+  （NVIDIA Ada GPU Architecture 白皮书 v2.02）
+- launch=2022-09
+  https://nvidianews.nvidia.com/_gallery/download_pdf/6329dafaed6ae51f13c89be9/
+  （NVIDIA 新闻稿，GTC 2022：RTX 6000 发布，12 月上市）
+核对方式说明：该数据表的直接打开在核对时被限流（HTTP 429），按要求未重试；数值以 nvidia.com 检索结果正文（数据表全文）逐项核对。
+
+================================================================
+5. Jetson AGX Orin 64GB（NVIDIA / soc / Ampere / 工艺未确认）—— 成功入库
+----------------------------------------------------------------
+- memory.type=LPDDR5 / size_gb=64 / bandwidth_gb_s=204.8 / bus_width_bits=256
+  https://www.nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf
+  （NVIDIA Jetson AGX Orin Series Technical Brief v1.2, TB_10749-001_v1.2, July 2022，表 1；直接打开核对）
+  说明：64GB 为整机统一内存（CPU/GPU/DLA 共享），非独立显存。
+- compute.int8_tops=137.5（简报表 1  headline 275 TOPS (INT8) 为稀疏值；简报稀疏章节说明稀疏使吞吐翻倍，开发者博客表为 275 SPARSE | 138 DENSE，故稠密值 275 ÷ 2 = 137.5，博客将稠密值取整为 138）
+  同上技术简报；另见 https://developer.nvidia.com/blog/delivering-server-class-performance-at-the-edge-with-nvidia-jetson-orin/
+- compute.fp16_tflops=null / bf16_tflops=null / fp8_tflops=null：简报仅给 FP32 CUDA 算力 5.3 TFLOPS 与 INT8 TOPS，未给 FP16/BF16/FP8 值。
+- tdp_w=60（简报表 1 Power 15W–60W 可配置范围的上限；非固定 TDP，已在 notes 说明）
+  同上技术简报。
+- interconnect=Unified memory（Orin SoC 系统级模块，CPU/GPU/DLA 共享片上 LPDDR5）
+  同上技术简报。
+- architecture=Ampere（Orin SoC 搭载 Ampere 架构 GPU，另含 12 核 Arm Cortex-A78AE CPU；详见 notes）
+  同上技术简报。
+- process_nm=null：未找到 NVIDIA 原始资料说明 Orin SoC 制程节点，不填。
+- launch=2021-11
+  https://developer.nvidia.com/blog/nvidia-jetson-agx-orin-charts-new-path-for-edge-ai-and-robotics
+  （NVIDIA 开发者博客，2021-11-09，GTC 2021 发布当日）
+已知缺口/说明：
+  * 发布时（2021-11） headline 为 200 TOPS，64GB 版 275 TOPS 为简报 v1.1（2022-03）更新值；模块与开发者套件 2022 年 Q1 上市。
+  * 简报 GPU 章节另给 GPU 单独 INT8 稀疏算力“up to 170 Sparse TOPs”；275 为模块级（GPU + DLA）值。
+
+================================================================
+6. RTX A6000（NVIDIA / gpu / Ampere / 8nm）—— 成功入库
+----------------------------------------------------------------
+- memory.type=GDDR6 / size_gb=48 / bandwidth_gb_s=768 / bus_width_bits=384
+  https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf
+  （NVIDIA RTX A6000 Datasheet, MAY22，Specifications；直接打开核对）
+- compute.fp16_tflops=154.85（数据表 Tensor performance 309.7 TFLOPS，脚注 8 为“Effective teraFLOPS using the new sparsity feature”，稠密值 309.7 ÷ 2）
+  同上数据表。
+- compute.bf16_tflops=null：数据表只给一个总合 Tensor 数字，无 BF16 分项，不从 FP16 推断。
+- compute.int8_tops=null：数据表无 INT8 值（309.7 为 FP16 TFLOPS，不是 INT8 TOPS）。
+- compute.fp8_tflops=null：Ampere 无 FP8 路径。
+- tdp_w=300（Total board power 300W）
+  同上数据表。
+- interconnect=NVLink 3 (112.5 GB/s bidirectional), PCIe Gen4 x16
+  同上数据表（NVLink bandwidth 112.5 GB/s bidirectional；System interface PCIe 4.0 x16）。
+- architecture=Ampere：同上数据表。
+- process_nm=8（Samsung 8nm 8N；满血 GA102 为 10752 CUDA Core / 336 Tensor Core）
+  https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf
+  （NVIDIA Ampere GA102 GPU Architecture Whitepaper V2.0，含 RTX A6000 信息更新）
+- launch=2020-10
+  https://blogs.nvidia.com/blog/2020/10/05/nvidia-ampere-pro-graphics/
+  （NVIDIA 博客，2020-10-05：RTX A6000 与 A40 发布；A6000 12 月中旬上市）
+
+================================================================
+7. Apple M3 Max（Apple / soc / Apple M3 / 3nm）—— 成功入库
+----------------------------------------------------------------
+- memory.size_gb=128（最大统一内存配置；基础 36GB，可选 48/64/96/128GB）
+  https://images.apple.com/uk/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/
+  （Apple 新闻稿，2023-10-30：M3 Max 支持 up to 128GB unified memory）
+- memory.bandwidth_gb_s=400（16 核 CPU / 40 核 GPU 顶配；14 核 CPU / 30 核 GPU 版为 300GB/s）
+  https://support.apple.com/en-us/117736
+  （Apple 支持：MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs）
+- memory.type=null：Apple 只称“unified memory”，所读官方资料无 LPDDR5X 表述（与 M4 Max 记录口径一致）。
+- memory.bus_width_bits=null：Apple 未公布位宽。
+- compute 全 null：Apple 未公布 M3 Max 的 TFLOPS/TOPS 值。
+- tdp_w=null：Apple 未公布 TDP。
+- interconnect=Unified memory（统一内存架构）
+  同上 Apple 新闻稿。
+- architecture=Apple M3：同上 Apple 新闻稿（92 billion transistors；up to 16-core CPU, 40-core GPU）。
+- process_nm=3（M3 家族 3 纳米工艺）
+  https://www.apple.com/business/docs/site/Whats_New_for_Business.pdf
+  （Apple《What's New for Business》, October 2023：M3 家族 industry-leading 3-nanometer process technology）
+- launch=2023-10（同上 Apple 新闻稿，2023-10-30）
+核对方式说明：Apple 新闻稿与支持页面的直接打开在核对时失败（浏览器服务错误），按要求未重试；数值以 apple.com / support.apple.com 检索结果正文逐项核对。
+
+================================================================
+跳过清单：无（7 款全部成功核实入库，0 款跳过）
+================================================================
+
+================================================================
+已知缺口汇总（组装方注意）
+================================================================
+1. H100 PCIe 80GB：带宽数据表 2000 vs 白皮书 v1.04 的 2039 GB/s（见第 1 条）；数据表为 Cisco 托管的 NVIDIA 原始文档逐字副本，NVIDIA 自家托管副本未由检索返回。
+2. L4：memory.bus_width_bits 未确认（192-bit 仅见非厂商来源）。
+3. A10：产品页/数据表数值以 nvidia.com 检索正文核对（直接打开被限流 429，未重试）。
+4. RTX 6000 Ada：fp16/bf16/int8 无厂商分项值；数据表以 nvidia.com 检索正文核对（直接打开被限流 429，未重试）。
+5. Jetson AGX Orin 64GB：process_nm 未确认；fp16/bf16/fp8 无值；tdp_w 取可配置功率范围上限 60W（非固定 TDP）。
+6. RTX A6000：bf16/int8 无厂商分项值（未从 FP16 推断）；fp8 为空（Ampere 无 FP8）。
+7. Apple M3 Max：compute 全空、tdp_w 空、memory.type 空、bus_width_bits 空（Apple 未公布）；新闻稿与支持页面以 apple.com 检索正文核对（直接打开失败，未重试）。
+8. 本批未做 GitHub 操作，未提交、未推送。
