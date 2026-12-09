@@ -18,3 +18,5 @@
 目录快照由 scripts/check_catalog_snapshot.py --write 重建，CI 检查与原始数据一致。证据维护：python scripts/maintenance_report.py 生成待核验清单，不自动修改日期或许可。
 
 - [训练资源、Ring通信及业务收益规划](browser/resources.html)（候审；稠密6PD、状态均分假设、线路情景、收益兑现率；非实际训练或报价）。
+
+集成复核：硬件比较不对混合内存口径排名；模型适配不将标称内存视作实际可用、不将任意滑窗确认为可部署；MoE 不套 Dense TPOT 下界，精度峰值严格对应。目录已补人工别名并由快照校验维护。

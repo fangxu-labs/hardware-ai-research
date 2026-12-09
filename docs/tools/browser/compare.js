@@ -136,9 +136,12 @@
         higherIsBetter: def.higherIsBetter, values: values,
         best: bestIndex(values, def.higherIsBetter) };
     });
+    // Capacity and bandwidth are not comparable across distinct memory scopes.
+    var mixedScope = new Set(hw.map(function(h){return h.memory_scope;})).size !== 1;
+    if (mixedScope) rows.forEach(function(row){if (row.key === "memory_gb" || row.key === "bandwidth_gb_s") row.best = null;});
     var extra = derivedRows(hw);
     for (var i = 0; i < extra.length; i++)
-      extra[i].best = bestIndex(extra[i].values, extra[i].higherIsBetter);
+      extra[i].best = mixedScope ? null : bestIndex(extra[i].values, extra[i].higherIsBetter);
     rows = rows.concat(extra);
     return {
       columns: hw.map(function (h) {
@@ -147,7 +150,7 @@
           sources: h.sources || [] };
       }),
       rows: rows,
-      missing_note: "— 表示原始数据无此值，不参与最高/最低比较；不以缺失值判断优劣。"
+      missing_note: "— 表示原始数据无此值，不参与最高/最低比较；不以缺失值判断优劣。混合内存口径不评出容量、带宽或派生比值优胜；其余为标称数值比较，不代表实测排名。"
     };
   }
 
@@ -224,7 +227,9 @@
     }
 
     var usableBytes = Math.round(hw.memory_gb * 1e9);
-    var shared = hw.memory_scope === "shared-system";
+    var shared = hw.memory_scope !== "dedicated-per-accelerator";
+    if (slidingWindow) warnings.push("滑窗为用户假设：只有实际模型所有相关层与运行时支持该缓存上限时才适用；不据此确认适配。");
+    warnings.push("容量为标称预算，未确认可用内存、量化元数据或算子兼容性。");
     if (shared)
       warnings.push("共享内存硬件：整机内存与 CPU/系统共享，不能把全部 "
         + hw.memory_gb + " GB 当作 GPU 可用显存；以下比较仅以上限为参照，不构成部署结论。");
@@ -240,23 +245,26 @@
     } else if (shared) {
       verdict = "UNKNOWN";
       reason = "共享内存硬件：总足迹与整机内存上限比较仅供参考，可用 GPU 内存未知。";
+    } else if (slidingWindow) {
+      verdict = "UNKNOWN";
+      reason = "用户指定滑窗，模型及运行时缓存行为未验证。";
     } else if (total <= usableBytes) {
       verdict = "FITS";
-      reason = "权重 + KV + 激活 + 预留 <= 可用内存（" + usableBytes + " B）。";
+      reason = "权重 + KV + 激活 + 预留 <= 标称容量（" + usableBytes + " B）。";
     } else {
       verdict = "DOES_NOT_FIT";
-      reason = "总足迹超出可用内存 " + (total - usableBytes) + " B。";
+      reason = "总足迹超出标称容量 " + (total - usableBytes) + " B。";
     }
 
     // Optional Roofline TPOT bound (selector formula). Only when the
     // hardware records a compute peak for the weight dtype.
     var tpot = null;
     var peak = null;
-    if (dtype === "bf16" || dtype === "fp16")
-      peak = isNum(hw.bf16_tflops) ? hw.bf16_tflops : (isNum(hw.fp16_tflops) ? hw.fp16_tflops : null);
+    if (dtype === "bf16") peak = isNum(hw.bf16_tflops) ? hw.bf16_tflops : null;
+    else if (dtype === "fp16") peak = isNum(hw.fp16_tflops) ? hw.fp16_tflops : null;
     else if (dtype === "fp8")
       peak = isNum(hw.fp8_tflops) ? hw.fp8_tflops : null;
-    if (peak !== null && isNum(hw.bandwidth_gb_s) && hw.bandwidth_gb_s > 0) {
+    if (model.architecture === "dense" && peak !== null && peak > 0 && isNum(hw.bandwidth_gb_s) && hw.bandwidth_gb_s > 0) {
       var flopsPerToken = 2 * params;
       var trafficPerToken = w.bytes / batch;
       var intensity = trafficPerToken > 0 ? flopsPerToken / trafficPerToken : 0;
@@ -272,10 +280,10 @@
         tpot_bound_ms_peak: Math.round(1000 * batch / boundTokS * 100) / 100,
         tpot_bound_ms_achievable: Math.round(1000 * batch / achTokS * 100) / 100,
         achievable_fraction_assumed: achievable,
-        note: "Roofline 理论上界，不是实测；KV 流量未计入，故偏乐观；不作为采购定论。"
+        note: "Dense 同步完整读权重情景：吞吐上界与时延下界，不是实测；可达比例为假设，KV 流量未计入。"
       };
     } else {
-      warnings.push("TPOT 下界未给出：该硬件无对应精度算力峰值或带宽记录。");
+      warnings.push("TPOT 下界未给出：非 Dense 模型，或无对应精度算力峰值/带宽证据。");
     }
 
     return {

@@ -8,6 +8,11 @@ window.HarCatalog = {
       "scope": "shared-system",
       "source_ids": [
         "SRC-0028"
+      ],
+      "aliases": [
+        "英伟达",
+        "统一内存",
+        "GB10"
       ]
     },
     {
@@ -18,6 +23,9 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0032"
+      ],
+      "aliases": [
+        "英伟达"
       ]
     },
     {
@@ -28,6 +36,9 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0032"
+      ],
+      "aliases": [
+        "英伟达"
       ]
     },
     {
@@ -38,6 +49,9 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0032"
+      ],
+      "aliases": [
+        "英伟达"
       ]
     },
     {
@@ -48,6 +62,10 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0033"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -58,6 +76,10 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0034"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -68,6 +90,9 @@ window.HarCatalog = {
       "scope": "dedicated-per-accelerator",
       "source_ids": [
         "SRC-0035"
+      ],
+      "aliases": [
+        "英特尔"
       ]
     },
     {
@@ -79,6 +104,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0040",
         "SRC-0041"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -91,6 +120,10 @@ window.HarCatalog = {
         "SRC-0042",
         "SRC-0043",
         "SRC-0044"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -103,6 +136,10 @@ window.HarCatalog = {
         "SRC-0043",
         "SRC-0045",
         "SRC-0046"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -114,6 +151,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0047",
         "SRC-0048"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -125,6 +166,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0049",
         "SRC-0050"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -137,6 +182,10 @@ window.HarCatalog = {
         "SRC-0051",
         "SRC-0052",
         "SRC-0053"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -149,6 +198,10 @@ window.HarCatalog = {
         "SRC-0054",
         "SRC-0055",
         "SRC-0056"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -160,6 +213,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0057",
         "SRC-0058"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -172,6 +229,10 @@ window.HarCatalog = {
         "SRC-0059",
         "SRC-0060",
         "SRC-0058"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -183,6 +244,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0061",
         "SRC-0062"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -197,6 +262,10 @@ window.HarCatalog = {
         "SRC-0065",
         "SRC-0066",
         "SRC-0067"
+      ],
+      "aliases": [
+        "英特尔",
+        "Intel"
       ]
     },
     {
@@ -209,6 +278,10 @@ window.HarCatalog = {
         "SRC-0068",
         "SRC-0069",
         "SRC-0070"
+      ],
+      "aliases": [
+        "英特尔",
+        "Intel"
       ]
     },
     {
@@ -219,6 +292,10 @@ window.HarCatalog = {
       "scope": "host-memory-or-maximum-supported",
       "source_ids": [
         "SRC-0071"
+      ],
+      "aliases": [
+        "英特尔",
+        "Intel"
       ]
     },
     {
@@ -229,6 +306,10 @@ window.HarCatalog = {
       "scope": "shared-system; verify configuration",
       "source_ids": [
         "SRC-0072"
+      ],
+      "aliases": [
+        "苹果",
+        "Apple"
       ]
     },
     {
@@ -240,6 +321,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0073",
         "SRC-0072"
+      ],
+      "aliases": [
+        "苹果",
+        "Apple"
       ]
     },
     {
@@ -251,7 +336,8 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0074",
         "SRC-0075"
-      ]
+      ],
+      "aliases": []
     },
     {
       "id": "HW-0017",
@@ -261,6 +347,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0076"
+      ],
+      "aliases": [
+        "华为",
+        "昇腾"
       ]
     },
     {
@@ -273,6 +363,9 @@ window.HarCatalog = {
         "SRC-0077",
         "SRC-0078",
         "SRC-0079"
+      ],
+      "aliases": [
+        "寒武纪"
       ]
     },
     {
@@ -284,6 +377,9 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0080",
         "SRC-0302"
+      ],
+      "aliases": [
+        "壁仞"
       ]
     },
     {
@@ -294,6 +390,9 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0081"
+      ],
+      "aliases": [
+        "摩尔线程"
       ]
     },
     {
@@ -306,6 +405,9 @@ window.HarCatalog = {
         "SRC-0082",
         "SRC-0083",
         "SRC-0084"
+      ],
+      "aliases": [
+        "龙芯"
       ]
     },
     {
@@ -319,6 +421,10 @@ window.HarCatalog = {
         "SRC-0127",
         "SRC-0130",
         "SRC-0128"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -332,6 +438,10 @@ window.HarCatalog = {
         "SRC-0131",
         "SRC-0043",
         "SRC-0132"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -346,6 +456,10 @@ window.HarCatalog = {
         "SRC-0136",
         "SRC-0135",
         "SRC-0134"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -358,6 +472,10 @@ window.HarCatalog = {
         "SRC-0140",
         "SRC-0043",
         "SRC-0139"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -370,6 +488,10 @@ window.HarCatalog = {
         "SRC-0143",
         "SRC-0141",
         "SRC-0142"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -382,6 +504,10 @@ window.HarCatalog = {
         "SRC-0145",
         "SRC-0135",
         "SRC-0144"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     },
     {
@@ -394,6 +520,10 @@ window.HarCatalog = {
         "SRC-0146",
         "SRC-0147",
         "SRC-0148"
+      ],
+      "aliases": [
+        "苹果",
+        "Apple"
       ]
     },
     {
@@ -404,6 +534,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0149"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -414,6 +548,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0150"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -425,6 +563,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0152",
         "SRC-0151"
+      ],
+      "aliases": [
+        "超微半导体",
+        "AMD"
       ]
     },
     {
@@ -437,6 +579,10 @@ window.HarCatalog = {
         "SRC-0155",
         "SRC-0154",
         "SRC-0153"
+      ],
+      "aliases": [
+        "英特尔",
+        "Intel"
       ]
     },
     {
@@ -448,6 +594,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0156",
         "SRC-0157"
+      ],
+      "aliases": [
+        "英特尔",
+        "Intel"
       ]
     },
     {
@@ -459,6 +609,9 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0159",
         "SRC-0158"
+      ],
+      "aliases": [
+        "富士通"
       ]
     },
     {
@@ -470,7 +623,8 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0160",
         "SRC-0161"
-      ]
+      ],
+      "aliases": []
     },
     {
       "id": "HW-0037",
@@ -480,6 +634,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0162"
+      ],
+      "aliases": [
+        "谷歌",
+        "Google"
       ]
     },
     {
@@ -490,6 +648,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0163"
+      ],
+      "aliases": [
+        "谷歌",
+        "Google"
       ]
     },
     {
@@ -501,6 +663,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0165",
         "SRC-0164"
+      ],
+      "aliases": [
+        "亚马逊",
+        "AWS"
       ]
     },
     {
@@ -511,6 +677,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0166"
+      ],
+      "aliases": [
+        "亚马逊",
+        "AWS"
       ]
     },
     {
@@ -521,6 +691,9 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0167"
+      ],
+      "aliases": [
+        "Meta"
       ]
     },
     {
@@ -531,6 +704,10 @@ window.HarCatalog = {
       "scope": "host-memory-or-maximum-supported",
       "source_ids": [
         "SRC-0168"
+      ],
+      "aliases": [
+        "亚马逊",
+        "AWS"
       ]
     },
     {
@@ -541,6 +718,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0169"
+      ],
+      "aliases": [
+        "华为",
+        "昇腾"
       ]
     },
     {
@@ -552,6 +733,9 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0171",
         "SRC-0170"
+      ],
+      "aliases": [
+        "摩尔线程"
       ]
     },
     {
@@ -562,6 +746,9 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0172"
+      ],
+      "aliases": [
+        "沐曦"
       ]
     },
     {
@@ -572,6 +759,10 @@ window.HarCatalog = {
       "scope": "device-or-board; verify variant",
       "source_ids": [
         "SRC-0173"
+      ],
+      "aliases": [
+        "谷歌",
+        "Google"
       ]
     },
     {
@@ -583,6 +774,10 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0174",
         "SRC-0175"
+      ],
+      "aliases": [
+        "英伟达",
+        "NVIDIA"
       ]
     }
   ],
@@ -600,6 +795,11 @@ window.HarCatalog = {
         "SRC-0085",
         "SRC-0086",
         "SRC-0087"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -616,6 +816,11 @@ window.HarCatalog = {
         "SRC-0089",
         "SRC-0087",
         "SRC-0090"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -632,6 +837,11 @@ window.HarCatalog = {
         "SRC-0256",
         "SRC-0255",
         "SRC-0257"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -648,6 +858,10 @@ window.HarCatalog = {
         "SRC-0258",
         "SRC-0260",
         "SRC-0259"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -664,6 +878,10 @@ window.HarCatalog = {
         "SRC-0261",
         "SRC-0263",
         "SRC-0262"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -679,6 +897,11 @@ window.HarCatalog = {
         "SRC-0098",
         "SRC-0099",
         "SRC-0100"
+      ],
+      "aliases": [
+        "深度求索",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -697,6 +920,11 @@ window.HarCatalog = {
         "SRC-0264",
         "SRC-0266",
         "SRC-0265"
+      ],
+      "aliases": [
+        "深度求索",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -713,6 +941,11 @@ window.HarCatalog = {
         "SRC-0267",
         "SRC-0269",
         "SRC-0268"
+      ],
+      "aliases": [
+        "深度求索",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -729,6 +962,10 @@ window.HarCatalog = {
         "SRC-0270",
         "SRC-0272",
         "SRC-0271"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -745,6 +982,10 @@ window.HarCatalog = {
         "SRC-0273",
         "SRC-0275",
         "SRC-0274"
+      ],
+      "aliases": [
+        "混合专家",
+        "分组查询注意力"
       ]
     },
     {
@@ -760,6 +1001,11 @@ window.HarCatalog = {
         "SRC-0276",
         "SRC-0278",
         "SRC-0277"
+      ],
+      "aliases": [
+        "谷歌",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -776,6 +1022,10 @@ window.HarCatalog = {
         "SRC-0279",
         "SRC-0281",
         "SRC-0280"
+      ],
+      "aliases": [
+        "混合专家",
+        "分组查询注意力"
       ]
     },
     {
@@ -793,6 +1043,9 @@ window.HarCatalog = {
         "SRC-0282",
         "SRC-0284",
         "SRC-0283"
+      ],
+      "aliases": [
+        "稠密模型"
       ]
     },
     {
@@ -809,6 +1062,9 @@ window.HarCatalog = {
         "SRC-0285",
         "SRC-0287",
         "SRC-0286"
+      ],
+      "aliases": [
+        "稠密模型"
       ]
     },
     {
@@ -824,6 +1080,11 @@ window.HarCatalog = {
         "SRC-0178",
         "SRC-0177",
         "SRC-0093"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -839,6 +1100,11 @@ window.HarCatalog = {
         "SRC-0183",
         "SRC-0182",
         "SRC-0180"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -854,6 +1120,11 @@ window.HarCatalog = {
         "SRC-0188",
         "SRC-0187",
         "SRC-0185"
+      ],
+      "aliases": [
+        "通义千问",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -869,6 +1140,10 @@ window.HarCatalog = {
         "SRC-0190",
         "SRC-0193",
         "SRC-0191"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -884,6 +1159,10 @@ window.HarCatalog = {
         "SRC-0194",
         "SRC-0193",
         "SRC-0195"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -899,6 +1178,10 @@ window.HarCatalog = {
         "SRC-0197",
         "SRC-0200",
         "SRC-0198"
+      ],
+      "aliases": [
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -914,6 +1197,9 @@ window.HarCatalog = {
         "SRC-0201",
         "SRC-0205",
         "SRC-0202"
+      ],
+      "aliases": [
+        "混合专家"
       ]
     },
     {
@@ -929,6 +1215,9 @@ window.HarCatalog = {
         "SRC-0206",
         "SRC-0205",
         "SRC-0207"
+      ],
+      "aliases": [
+        "混合专家"
       ]
     },
     {
@@ -946,6 +1235,11 @@ window.HarCatalog = {
         "SRC-0214",
         "SRC-0211",
         "SRC-0103"
+      ],
+      "aliases": [
+        "深度求索",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -962,6 +1256,11 @@ window.HarCatalog = {
         "SRC-0215",
         "SRC-0220",
         "SRC-0218"
+      ],
+      "aliases": [
+        "深度求索",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -978,6 +1277,11 @@ window.HarCatalog = {
         "SRC-0221",
         "SRC-0226",
         "SRC-0224"
+      ],
+      "aliases": [
+        "月之暗面",
+        "混合专家",
+        "多头潜在注意力"
       ]
     },
     {
@@ -994,6 +1298,11 @@ window.HarCatalog = {
         "SRC-0230",
         "SRC-0232",
         "SRC-0227"
+      ],
+      "aliases": [
+        "智谱",
+        "混合专家",
+        "分组查询注意力"
       ]
     },
     {
@@ -1010,6 +1319,9 @@ window.HarCatalog = {
         "SRC-0233",
         "SRC-0236",
         "SRC-0237"
+      ],
+      "aliases": [
+        "稠密模型"
       ]
     },
     {
@@ -1025,6 +1337,10 @@ window.HarCatalog = {
         "SRC-0239",
         "SRC-0243",
         "SRC-0242"
+      ],
+      "aliases": [
+        "混合专家",
+        "分组查询注意力"
       ]
     },
     {
@@ -1040,6 +1356,11 @@ window.HarCatalog = {
         "SRC-0248",
         "SRC-0245",
         "SRC-0247"
+      ],
+      "aliases": [
+        "谷歌",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -1056,6 +1377,11 @@ window.HarCatalog = {
         "SRC-0254",
         "SRC-0249",
         "SRC-0252"
+      ],
+      "aliases": [
+        "微软",
+        "稠密模型",
+        "分组查询注意力"
       ]
     },
     {
@@ -1068,6 +1394,11 @@ window.HarCatalog = {
       "source_ids": [
         "SRC-0309",
         "SRC-0310"
+      ],
+      "aliases": [
+        "通义千问",
+        "混合专家",
+        "分组查询注意力"
       ]
     }
   ],

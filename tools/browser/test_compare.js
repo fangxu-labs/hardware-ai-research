@@ -230,4 +230,20 @@ ok("lists: listHardware/listModels return 53 / 31 entries", () => {
   assert.equal(compare.listModels(data).find((m) => m.id === "MDL-0001").kv_known, true);
 });
 
+ok("fit: do not claim fit from unverified sliding window or Dense bound for MoE", () => {
+  const slide=compare.fitModel(data,"MDL-0001","HW-0001",{seqLen:32768,slidingWindow:4096});
+  assert.equal(slide.verdict,"UNKNOWN");
+  const moe=compare.fitModel(data,"MDL-0007","HW-0001",{dtype:"bf16"});
+  assert.equal(moe.tpot_bound,null);
+});
+ok("compare: mixed memory scopes not ranked", () => {
+  const r=compare.compareHardware(data,["HW-0001","HW-NVIDIA-DGX-SPARK"]);
+  assert.equal(r.rows.find(x=>x.key==="memory_gb").best,null);
+  assert.equal(r.rows.find(x=>x.key==="bandwidth_gb_s").best,null);
+});
+ok("fit: precision-specific peak cannot use a different dtype", () => {
+  const d=JSON.parse(JSON.stringify(data));
+  const h=d.hardware.find(x=>x.id==="HW-0001");h.bf16_tflops=null;
+  assert.equal(compare.fitModel(d,"MDL-0001","HW-0001",{dtype:"bf16"}).tpot_bound,null);
+});
 console.log("PASS: compare tests (" + passed + " cases)");
