@@ -10,3 +10,7 @@
 研究示例：参数量 P（十亿）× 每参数字节数 B = 理论权重大小（十进制 GB）。70B × 0.5 = 35 GB，不含量化元数据、KV Cache、激活值或运行时开销；不能据此判定部署可行性。完整口径见[计算器文档](calculators.md)：70B INT4 = 35 GB = 32.60 GiB，且须另算 KV 与预留。
 
 - [能耗、TCO 与链路规划工具](browser/planning.html)（候审，离线JS；情景计算，非报价或真实性能）。
+
+- [硬件、模型与资料检索](browser/catalog.html)（离线可筛选类型、名称、状态，显示原始证据；不是自动选型排名）。
+
+目录快照由 scripts/check_catalog_snapshot.py --write 重建，CI 检查与原始数据一致。证据维护：python scripts/maintenance_report.py 生成待核验清单，不自动修改日期或许可。

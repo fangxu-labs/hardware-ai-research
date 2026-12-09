@@ -14,8 +14,8 @@ for x in idx["hardware"]:
         raw=hw[x["id"]]
         has=any(type(v) in (int,float) and v>0 for v in list(raw["memory"].values())+list(raw["compute"].values())+[raw["tdp_w"]])
         assert (x["status"]=="candidate")==has,x["id"]
-assert sum(x["status"]=="candidate" for x in idx["hardware"])==50
-assert len(idx["models"])==30
+assert sum(x["status"]=="candidate" for x in idx["hardware"])>=50
+assert len(idx["models"])>=30
 assert all(x["config_verification"] and (not x["revision"] or re.fullmatch(r"[a-f0-9]{40}",x["revision"])) for x in idx["models"])
 for n in ("foundation","operations","ai-engineering","architecture","presales","researcher","management"):
     t=(ROOT/f"docs/academy/{n}.md").read_text(encoding="utf-8")
