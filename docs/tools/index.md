@@ -8,3 +8,5 @@
 - [技术反例：峰值 FLOPS 与权重纸面容量](../research/counterexample-decode.md)（MUSE-001：候审）
 
 研究示例：参数量 P（十亿）× 每参数字节数 B = 理论权重大小（十进制 GB）。70B × 0.5 = 35 GB，不含量化元数据、KV Cache、激活值或运行时开销；不能据此判定部署可行性。完整口径见[计算器文档](calculators.md)：70B INT4 = 35 GB = 32.60 GiB，且须另算 KV 与预留。
+
+- [能耗、TCO 与链路规划工具](browser/planning.html)（候审，离线JS；情景计算，非报价或真实性能）。

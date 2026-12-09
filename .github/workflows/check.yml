@@ -24,4 +24,6 @@ jobs:
       - run: python scripts/check_unified_catalog.py
       - run: python -m unittest discover -s tools -v
       - run: node tools/browser/test_consistency.js
+      - run: node tools/browser/test_planning.js
+      - run: python scripts/check_completion_assets.py
       - run: mkdocs build --strict
