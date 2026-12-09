@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "status": "candidate retrieval aliases; not normative translations",
+  "terms": [
+    {
+      "en": "Arithmetic intensity",
+      "zh": "算术强度",
+      "aliases": [
+        "FLOP/B"
+      ]
+    },
+    {
+      "en": "Memory bandwidth",
+      "zh": "内存带宽",
+      "aliases": [
+        "显存带宽"
+      ]
+    },
+    {
+      "en": "Roofline model",
+      "zh": "屋顶线模型",
+      "aliases": [
+        "Roofline"
+      ]
+    },
+    {
+      "en": "Instruction set architecture",
+      "zh": "指令集架构",
+      "aliases": [
+        "ISA"
+      ]
+    },
+    {
+      "en": "Microarchitecture",
+      "zh": "微架构",
+      "aliases": []
+    },
+    {
+      "en": "Chiplet",
+      "zh": "芯粒",
+      "aliases": [
+        "小芯片"
+      ]
+    },
+    {
+      "en": "High bandwidth memory",
+      "zh": "高带宽内存",
+      "aliases": [
+        "HBM"
+      ]
+    },
+    {
+      "en": "Unified memory",
+      "zh": "统一内存",
+      "aliases": []
+    },
+    {
+      "en": "Non-uniform memory access",
+      "zh": "非一致性内存访问",
+      "aliases": [
+        "NUMA"
+      ]
+    },
+    {
+      "en": "Memory channel",
+      "zh": "内存通道",
+      "aliases": []
+    },
+    {
+      "en": "Remote direct memory access",
+      "zh": "远程直接内存访问",
+      "aliases": [
+        "RDMA"
+      ]
+    },
+    {
+      "en": "RDMA over Converged Ethernet",
+      "zh": "融合以太网RDMA",
+      "aliases": [
+        "RoCE"
+      ]
+    },
+    {
+      "en": "Peripheral Component Interconnect Express",
+      "zh": "高速串行计算机扩展总线",
+      "aliases": [
+        "PCIe"
+      ]
+    },
+    {
+      "en": "Compute Express Link",
+      "zh": "计算快速链接",
+      "aliases": [
+        "CXL"
+      ]
+    },
+    {
+      "en": "Key-value cache",
+      "zh": "键值缓存",
+      "aliases": [
+        "KV Cache",
+        "KV缓存"
+      ]
+    },
+    {
+      "en": "Multi-head attention",
+      "zh": "多头注意力",
+      "aliases": [
+        "MHA"
+      ]
+    },
+    {
+      "en": "Multi-query attention",
+      "zh": "多查询注意力",
+      "aliases": [
+        "MQA"
+      ]
+    },
+    {
+      "en": "Grouped-query attention",
+      "zh": "分组查询注意力",
+      "aliases": [
+        "GQA"
+      ]
+    },
+    {
+      "en": "Multi-head latent attention",
+      "zh": "多头潜在注意力",
+      "aliases": [
+        "MLA"
+      ]
+    },
+    {
+      "en": "Mixture of experts",
+      "zh": "混合专家",
+      "aliases": [
+        "MoE"
+      ]
+    },
+    {
+      "en": "Dense model",
+      "zh": "稠密模型",
+      "aliases": [
+        "Dense"
+      ]
+    },
+    {
+      "en": "Multi-token prediction",
+      "zh": "多Token预测",
+      "aliases": [
+        "MTP"
+      ]
+    },
+    {
+      "en": "Quantization",
+      "zh": "量化",
+      "aliases": []
+    },
+    {
+      "en": "Prefill",
+      "zh": "预填充",
+      "aliases": []
+    },
+    {
+      "en": "Decode",
+      "zh": "解码",
+      "aliases": []
+    },
+    {
+      "en": "Continuous batching",
+      "zh": "连续批处理",
+      "aliases": []
+    },
+    {
+      "en": "Time to first token",
+      "zh": "首Token延迟",
+      "aliases": [
+        "TTFT"
+      ]
+    },
+    {
+      "en": "Time per output token",
+      "zh": "每输出Token时间",
+      "aliases": [
+        "TPOT"
+      ]
+    },
+    {
+      "en": "Throughput",
+      "zh": "吞吐量",
+      "aliases": []
+    },
+    {
+      "en": "Tensor parallelism",
+      "zh": "张量并行",
+      "aliases": [
+        "TP"
+      ]
+    },
+    {
+      "en": "Pipeline parallelism",
+      "zh": "流水线并行",
+      "aliases": [
+        "PP"
+      ]
+    },
+    {
+      "en": "Data parallelism",
+      "zh": "数据并行",
+      "aliases": [
+        "DP"
+      ]
+    },
+    {
+      "en": "Expert parallelism",
+      "zh": "专家并行",
+      "aliases": [
+        "EP"
+      ]
+    },
+    {
+      "en": "All-reduce",
+      "zh": "全归约",
+      "aliases": [
+        "allreduce"
+      ]
+    },
+    {
+      "en": "All-to-all",
+      "zh": "全交换",
+      "aliases": [
+        "alltoall"
+      ]
+    },
+    {
+      "en": "Low-rank adaptation",
+      "zh": "低秩适配",
+      "aliases": [
+        "LoRA"
+      ]
+    },
+    {
+      "en": "Supervised fine-tuning",
+      "zh": "监督微调",
+      "aliases": [
+        "SFT"
+      ]
+    },
+    {
+      "en": "Retrieval-augmented generation",
+      "zh": "检索增强生成",
+      "aliases": [
+        "RAG"
+      ]
+    },
+    {
+      "en": "Model Context Protocol",
+      "zh": "模型上下文协议",
+      "aliases": [
+        "MCP"
+      ]
+    },
+    {
+      "en": "Power usage effectiveness",
+      "zh": "电能使用效率",
+      "aliases": [
+        "PUE"
+      ]
+    },
+    {
+      "en": "Total cost of ownership",
+      "zh": "总体拥有成本",
+      "aliases": [
+        "TCO"
+      ]
+    },
+    {
+      "en": "Bill of materials",
+      "zh": "物料清单",
+      "aliases": [
+        "BOM"
+      ]
+    },
+    {
+      "en": "Service level objective",
+      "zh": "服务等级目标",
+      "aliases": [
+        "SLO"
+      ]
+    },
+    {
+      "en": "Service level agreement",
+      "zh": "服务等级协议",
+      "aliases": [
+        "SLA"
+      ]
+    },
+    {
+      "en": "Proof of concept",
+      "zh": "概念验证",
+      "aliases": [
+        "PoC"
+      ]
+    },
+    {
+      "en": "Cold plate",
+      "zh": "冷板",
+      "aliases": []
+    },
+    {
+      "en": "Immersion cooling",
+      "zh": "浸没冷却",
+      "aliases": []
+    },
+    {
+      "en": "Checkpoint",
+      "zh": "检查点",
+      "aliases": []
+    },
+    {
+      "en": "Safetensors",
+      "zh": "安全张量格式",
+      "aliases": []
+    },
+    {
+      "en": "Activation",
+      "zh": "激活值",
+      "aliases": []
+    }
+  ]
+}
