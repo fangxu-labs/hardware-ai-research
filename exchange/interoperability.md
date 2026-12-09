@@ -45,3 +45,15 @@ python scripts/knowledge_interop.py jsonl updated.zip --output har-corpus.jsonl
 5. 不自动将内容上传到外部 SaaS，不导入私有、客户或未授权资料。
 
 该格式是通用中间交换格式，并非已适配某个第三方产品的专有导入协议。未建立向 MaxKB、Open WebUI、ChatGPT、Gemini 的实际连接，未生成向量或启动付费模型。无需新增服务器或后端。
+
+
+## 4. 来源一致性与记录级变更审查
+
+```bash
+python scripts/knowledge_audit.py origin updated.zip --ref <独立核对的完整提交SHA>
+python scripts/knowledge_audit.py records old.zip updated.zip
+```
+
+origin 将包的完整内容与本地可信 Git 提交的精确白名单和 blob 比较，可识别修改内容后重新计算包内哈希的伪造包；不能证明本地 Git 本身可信。records 输出具体硬件、模型及资料 ID 的新增、删除和修改字段；独立原始观察发生变化时也能发现，不因同一 JSON 文件其他记录变化而把全部产品标为已修改。结构变化不是事实纠正或许可复核。
+
+英文使用入口：[English quick start](README.en.md)；仅交付入口与术语映射，正文尚未完成完整翻译。
