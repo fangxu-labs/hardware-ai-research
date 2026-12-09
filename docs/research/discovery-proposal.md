@@ -85,3 +85,7 @@
 | 厂商 sitemap / 大学 RSS | 0 |
 | 人工审核 | 每月约 1–2 小时（人力，非费用） |
 | 合计新增现金支出 | 0 |
+
+
+## 已实现的第一阶段（2026-12-09）
+`python scripts/discover_releases.py --live` 仅访问四个固定上游项目的公开 Releases API，每项目最多一次请求、最多三条候选、单次响应上限4MiB；去重、不保存正文、不下载资产、不写registry、不授予M2。403/429停止后续请求，错误保留。接口依据：https://docs.github.com/en/rest/releases/releases 。`discovery.yml` 只允许人工触发、公有仓库标准 runner，输出到日志，不上传收费存储产物；未开启定时运行，尚未在真实网络运行该新工作流。现有CI仅运行模拟测试。其余资料渠道仍待开发。
