@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "status": "candidate-only; not release authorization",
+  "files": [
+    {
+      "path": "LICENSE-CODE",
+      "kind": "license",
+      "maturity": "project-license-text"
+    },
+    {
+      "path": "LICENSE-DOCS",
+      "kind": "license",
+      "maturity": "project-license-text"
+    },
+    {
+      "path": "data/catalog-index.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/domains.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/hardware.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/hardware/catalog.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/models.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/models/catalog.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "docs/academy/ai-engineering.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/architecture.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/foundation.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/management.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/operations.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/presales.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/researcher.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/hardware/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/procurement.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/knowledge/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/models/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/attention-kv.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/compute-ecosystems.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/counterexample-decode.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/cpu-instruction-sets.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/cpu-numa.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/dense-vs-moe.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/discovery-proposal.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/enterprise-selection-tco.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/experiment-dgx-spark-001.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/finetuning-rl.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/gpu-microarchitecture.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/hardware-database.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/inference-engines.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/innovation-measurement-gap.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/innovation-unified-memory-scheduling.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/interconnects.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/memory-technologies.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/model-database.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/model-fit-baseline.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/parallelism-communication.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/prefill-decode-batching.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/pretraining-distributed.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/quantization.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/roofline.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/semiconductor-process-packaging.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/transformer-computation-source.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/unified-memory-inference.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "sources/registry.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    }
+  ]
+}

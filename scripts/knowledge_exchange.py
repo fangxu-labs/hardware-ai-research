@@ -1,0 +1,188 @@
+"""Offline candidate knowledge pack: fixed git snapshot, allowlist, integrity, bounded retrieval."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import zipfile
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+POLICY = "exchange/allowlist.json"
+MAX_FILE = 4 * 1024 * 1024
+MAX_TOTAL = 32 * 1024 * 1024
+MAX_ENTRIES = 1000
+MAX_QUERY = 300
+MAX_CHARS = 30000
+ALLOWED = re.compile(r"(?:docs/(?:academy|research|hardware|models|knowledge|industry|solutions)/[a-zA-Z0-9_-]+\.md|data/(?:domains|catalog-index|hardware|models)\.json|data/(?:hardware|models)/catalog\.json|sources/registry\.json|LICENSE-(?:CODE|DOCS))\Z")
+HEX = re.compile(r"[0-9a-f]{40}\Z")
+HASH = re.compile(r"[0-9a-f]{64}\Z")
+STATUS = "candidate-unreviewed"
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+def git(*args, root=ROOT):
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True).stdout
+
+def validate_path(path):
+    if not isinstance(path, str) or not ALLOWED.fullmatch(path):
+        raise ValueError("path outside exact export boundary: " + repr(path))
+    return path
+
+def git_blob(commit, path, root):
+    if not HEX.fullmatch(commit):
+        raise ValueError("full commit SHA required")
+    result = git("ls-tree", commit, "--", path, root=root).decode().strip()
+    match = re.fullmatch(r"100(?:644|755) blob ([0-9a-f]{40})\t(.+)", result)
+    if not match or match.group(2) != path:
+        raise ValueError("not a regular committed file: " + path)
+    oid = match.group(1)
+    size = int(git("cat-file", "-s", oid, root=root))
+    if size > MAX_FILE:
+        raise ValueError("file too large: " + path)
+    data = git("cat-file", "blob", oid, root=root)
+    data.decode("utf-8")
+    return data
+
+def snapshot(ref, root=ROOT):
+    commit = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}", root=root).decode().strip()
+    if not HEX.fullmatch(commit):
+        raise ValueError("invalid commit")
+    policy = json.loads(git_blob(commit, POLICY, root))
+    if policy.get("version") != 1 or policy.get("status") != "candidate-only; not release authorization":
+        raise ValueError("unsupported policy or status")
+    rows = policy["files"]
+    if not rows or len(rows) > MAX_ENTRIES:
+        raise ValueError("invalid file count")
+    files = {}
+    for item in rows:
+        path = validate_path(item["path"])
+        if path in files:
+            raise ValueError("duplicate path")
+        files[path] = git_blob(commit, path, root)
+    if sum(map(len, files.values())) > MAX_TOTAL:
+        raise ValueError("pack too large")
+    return commit, files
+
+def manifest_for(commit, files):
+    if not HEX.fullmatch(commit):
+        raise ValueError("invalid commit")
+    return {"format":1,"commit":commit,"status":STATUS,"publication_authorized":False,
+            "files":[{"path":validate_path(path),"sha256":sha(data),"bytes":len(data)} for path,data in sorted(files.items())]}
+
+def export_pack(ref, output, root=ROOT):
+    commit, files = snapshot(ref, root)
+    manifest = manifest_for(commit, files)
+    # Exclusive creation prevents accidental overwrite. ZIP uses fixed timestamp and stored bytes.
+    with Path(output).open("xb") as out:
+        with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_STORED) as z:
+            for path,data in [("manifest.json",encoded(manifest)), *sorted(files.items())]:
+                info=zipfile.ZipInfo(path, date_time=(1980,1,1,0,0,0))
+                info.create_system=3
+                info.external_attr=0o100644 << 16
+                z.writestr(info,data)
+    return {"commit":commit,"files":len(files),"status":STATUS,"archive_sha256":sha(Path(output).read_bytes())}
+
+def read_pack(path):
+    with zipfile.ZipFile(path) as z:
+        infos=z.infolist()
+        names=[x.filename for x in infos]
+        if len(infos)>MAX_ENTRIES+1 or len(set(names))!=len(names) or "manifest.json" not in names:
+            raise ValueError("invalid archive inventory")
+        if any(x.file_size>MAX_FILE or x.is_dir() or x.flag_bits&1 or ((x.external_attr>>16)&0o170000)==0o120000 for x in infos) or sum(x.file_size for x in infos)>MAX_TOTAL+MAX_FILE:
+            raise ValueError("invalid archive member")
+        for name in names:
+            if name!="manifest.json":
+                validate_path(name)
+        m=json.loads(z.read("manifest.json"))
+        if m.get("format")!=1 or m.get("status")!=STATUS or m.get("publication_authorized") is not False or not HEX.fullmatch(m.get("commit","")):
+            raise ValueError("invalid manifest or publication status")
+        files={}
+        for row in m["files"]:
+            name=validate_path(row["path"])
+            if name in files or name not in names or not HASH.fullmatch(row["sha256"]):
+                raise ValueError("invalid manifest member")
+            data=z.read(name)
+            if len(data)!=row["bytes"] or sha(data)!=row["sha256"]:
+                raise ValueError("hash or length mismatch: "+name)
+            data.decode("utf-8")
+            files[name]=data
+        if set(names)!=(set(files)|{"manifest.json"}):
+            raise ValueError("undeclared files")
+        return m,files
+
+def chunks(text):
+    # Keep line anchors; cap each passage so a long table cannot dominate a context window.
+    lines=text.splitlines()
+    start=0
+    heading=""
+    for i,line in enumerate(lines):
+        if re.match(r"^#{1,6} ",line) and i>start:
+            yield from sections(lines,start,i,heading)
+            start=i
+        if re.match(r"^#{1,6} ",line):
+            heading=line.lstrip("# ")
+    yield from sections(lines,start,len(lines),heading)
+
+def sections(lines,start,end,heading):
+    for a in range(start,end,24):
+        b=min(a+24,end)
+        body="\n".join(lines[a:b])
+        if body.strip():
+            yield a+1,b,heading,body
+
+def query_pack(path, text, limit=5, max_chars=12000):
+    if not text.strip() or len(text)>MAX_QUERY or not 1<=limit<=30 or not 1<=max_chars<=MAX_CHARS:
+        raise ValueError("invalid retrieval limits")
+    m,files=read_pack(path)
+    q=text.casefold().strip()
+    terms=list(dict.fromkeys(q.split()))
+    hits=[]
+    for name,data in files.items():
+        if not name.endswith(".md"):
+            continue
+        for start,end,heading,body in chunks(data.decode("utf-8")):
+            low=(heading+"\n"+body).casefold()
+            score=sum(low.count(term) for term in terms)+4*low.count(q)
+            if score:
+                hits.append((score,name,start,end,heading,body))
+    hits.sort(key=lambda x:(-x[0],x[1],x[2]))
+    rows=[]
+    remaining=max_chars
+    for score,name,start,end,heading,body in hits[:limit]:
+        if remaining<=0:break
+        selected=[]
+        for line in body.splitlines():
+            extra=len(line)+(1 if selected else 0)
+            if extra>remaining:break
+            selected.append(line)
+            remaining-=extra
+        if not selected:continue
+        rows.append({"path":name,"line_start":start,"line_end":start+len(selected)-1,"heading":heading,
+                     "excerpt":"\n".join(selected),"sha256":sha(files[name]),"score":score,
+                     "truncated":len(selected)<len(body.splitlines()),
+                     "citation_url":"https://github.com/fangxu-labs/hardware-ai-research/blob/"+m["commit"]+"/"+name+"#L"+str(start)+"-L"+str(start+len(selected)-1)})
+    return {"commit":m["commit"],"status":STATUS,"query":text,"matches":len(rows),"passages":rows,
+            "note":"Keyword retrieval only; candidate evidence, no factual or commercial clearance. Check original sources."}
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    sp=ap.add_subparsers(dest="command",required=True)
+    e=sp.add_parser("export");e.add_argument("--ref",required=True);e.add_argument("--output",required=True);e.add_argument("--accept-candidate",action="store_true",required=True)
+    v=sp.add_parser("verify");v.add_argument("archive")
+    q=sp.add_parser("query");q.add_argument("archive");q.add_argument("--text",required=True);q.add_argument("--limit",type=int,default=5);q.add_argument("--max-chars",type=int,default=12000)
+    a=ap.parse_args()
+    try:
+        if a.command=="export":
+            result=export_pack(a.ref,a.output)
+        elif a.command=="verify":
+            m,files=read_pack(a.archive);result={"commit":m["commit"],"status":m["status"],"files":len(files),"integrity":"pass","authenticity":"not-verified"}
+        else:result=query_pack(a.archive,a.text,a.limit,a.max_chars)
+    except (ValueError,KeyError,TypeError,OSError,subprocess.CalledProcessError,zipfile.BadZipFile) as exc:
+        ap.exit(2,"ERROR: "+str(exc)+"\n")
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()
