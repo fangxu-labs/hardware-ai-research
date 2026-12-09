@@ -29,6 +29,8 @@ jobs:
       - run: node tools/browser/test_consistency.js
       - run: node tools/browser/test_planning.js
       - run: node tools/browser/test_compare.js
+      - run: node tools/browser/test_practice.js
+      - run: node tools/browser/test_resources.js
       - run: python scripts/check_license_evidence.py
       - run: python scripts/check_completion_assets.py
       - run: python scripts/check_catalog_snapshot.py

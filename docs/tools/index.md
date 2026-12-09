@@ -16,3 +16,5 @@
 - [硬件、模型与资料检索](browser/catalog.html)（离线可筛选类型、名称、状态，显示原始证据；不是自动选型排名）。
 
 目录快照由 scripts/check_catalog_snapshot.py --write 重建，CI 检查与原始数据一致。证据维护：python scripts/maintenance_report.py 生成待核验清单，不自动修改日期或许可。
+
+- [训练资源、Ring通信及业务收益规划](browser/resources.html)（候审；稠密6PD、状态均分假设、线路情景、收益兑现率；非实际训练或报价）。
