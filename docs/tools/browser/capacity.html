@@ -15,6 +15,7 @@
   .err { color: #b00020; font-weight: 600; }
   .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: .6rem .8rem; }
   .note { color: #555; font-size: .9rem; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } body { margin: 1rem auto; } }
 </style>
 </head>
 <body>
@@ -85,13 +86,14 @@
   function show(id, obj) { document.getElementById(id).textContent = JSON.stringify(obj, null, 2); }
   function fail(id, e) { document.getElementById(id).innerHTML = ""; document.getElementById(id).textContent = "错误：" + e.message; document.getElementById(id).className = "err"; }
   function ok(id) { document.getElementById(id).className = ""; }
+  function clearCombined() { var c = document.getElementById("c-out"); c.textContent = "—"; c.className = ""; }
   var lastW = null, lastK = null;
   document.getElementById("w-run").addEventListener("click", function () {
     try {
       lastW = C.weightBytes({ params: num("w-params"), dtype: document.getElementById("w-dtype").value,
         metadataFraction: num("w-meta"), tiedEmbeddingParams: num("w-tied") });
       ok("w-out"); show("w-out", lastW);
-    } catch (e) { lastW = null; fail("w-out", e); }
+    } catch (e) { lastW = null; fail("w-out", e); clearCombined(); }
   });
   document.getElementById("k-run").addEventListener("click", function () {
     try {
@@ -103,7 +105,7 @@
         { pagingBlockTokens: num("k-block"), pagingOverheadFraction: num("k-frac") });
       lastK.spec = spec;
       ok("k-out"); show("k-out", lastK);
-    } catch (e) { lastK = null; fail("k-out", e); }
+    } catch (e) { lastK = null; fail("k-out", e); clearCombined(); }
   });
   document.getElementById("c-run").addEventListener("click", function () {
     try {

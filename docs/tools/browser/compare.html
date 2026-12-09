@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方序｜硬件对比</title><style>body{max-width:1050px;margin:28px auto;padding:0 16px;font:16px system-ui,sans-serif;color:#192836;line-height:1.6}h1{font-size:1.4rem}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1rem}label{display:block;padding:.3rem .2rem;border:1px solid #dbe4ec;border-radius:6px;cursor:pointer}label input{margin-right:.4rem}button{padding:.6rem 1.2rem;font-size:1rem;margin-top:1rem;cursor:pointer}table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.95rem}th,td{border:1px solid #cbd5df;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#edf2f6}td.num{text-align:right;font-variant-numeric:tabular-nums}.best{font-weight:700}.best::after{content:" ▲";color:#0b6e3f}.miss{color:#8a97a3}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;white-space:pre-wrap}.err{color:#b00020;font-weight:600}.note{color:#555;font-size:.9rem}@media (max-width:560px){.grid{grid-template-columns:1fr}table{font-size:.85rem}th,td{padding:.35rem .4rem}}</style></head><body><h1>硬件对比</h1><p class="note">离线工具，无网络请求。数据为 <code>compare-data.js</code> 快照（53 个硬件身份，来自 data/hardware.json 与 data/hardware/catalog.json；空值表示原始数据无此值，显示为“—”，不参与比较）。“▲”表示该行在有数值的参选硬件中最高（TDP 为最低）。派生行给出可复算公式。对比不是选型排名：只看峰值数字不能判定实际性能。</p><div class="grid" id="pick"></div><button id="run" type="button">对比所选硬件</button><p id="err" class="err" aria-live="polite"></p><div id="out"></div><pre id="raw">—</pre><script src="capacity.js"></script><script src="compare-data.js"></script><script src="compare.js"></script><script>
+(function () {
+  var D = window.HarCompareData, H = window.HarCompare;
+  var host = document.getElementById("pick");
+  H.listHardware(D).forEach(function (h) {
+    var lab = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = h.id;
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(" " + (h.vendor ? h.vendor + " " : "") + h.product
+      + (h.memory_gb ? "（" + h.memory_gb + " GB）" : "（内存未知）")));
+    host.appendChild(lab);
+  });
+  function fmt(v, unit) {
+    if (v === null || v === undefined) return '<span class="miss">—</span>';
+    if (typeof v === "number") {
+      var s = (Math.round(v * 10000) / 10000).toLocaleString("zh-CN", { maximumFractionDigits: 4 });
+      return s + (unit ? " " + unit : "");
+    }
+    return String(v);
+  }
+  document.getElementById("run").addEventListener("click", function () {
+    var err = document.getElementById("err"), out = document.getElementById("out"),
+        raw = document.getElementById("raw");
+    err.textContent = ""; out.replaceChildren(); raw.textContent = "—";
+    try {
+      var ids = Array.prototype.slice.call(host.querySelectorAll("input:checked")).map(function (c) { return c.value; });
+      var r = H.compareHardware(D, ids);
+      var t = document.createElement("table");
+      var head = document.createElement("tr");
+      var th0 = document.createElement("th"); th0.textContent = "指标"; head.appendChild(th0);
+      r.columns.forEach(function (c) {
+        var th = document.createElement("th");
+        th.textContent = (c.vendor ? c.vendor + " " : "") + c.product
+          + (c.memory_scope === "shared-system" ? "（共享内存）" : "");
+        head.appendChild(th);
+      });
+      t.appendChild(head);
+      r.rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("th");
+        th.textContent = row.label + (row.unit ? "（" + row.unit + "）" : "")
+          + (row.derived ? " = " + row.derived : "");
+        tr.appendChild(th);
+        row.values.forEach(function (v, i) {
+          var td = document.createElement("td");
+          td.innerHTML = fmt(v, "");
+          if (typeof v === "number") td.className = "num";
+          if (row.best === i) td.classList.add("best");
+          tr.appendChild(td);
+        });
+        t.appendChild(tr);
+      });
+      out.appendChild(t);
+      var note = document.createElement("p");
+      note.className = "note"; note.textContent = r.missing_note;
+      out.appendChild(note);
+      raw.textContent = JSON.stringify(r, null, 2);
+    } catch (e) { err.textContent = "错误：" + e.message; }
+  });
+})();
+</script></body></html>

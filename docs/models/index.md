@@ -1,6 +1,6 @@
 # 模型统一目录（M3 候审）
 
-30个发布名称，25个已定位 revision；取得提交号不代表读取对应配置。版本证据保留分级，未知不填充。主模型参数、张量计数、文件字节必须分开。
+31个发布名称，25个已定位 revision；取得提交号不代表读取对应配置。版本证据保留分级，未知不填充。主模型参数、张量计数、文件字节必须分开。
 
 | ID | 模型 | 架构 | 注意力 | 配置证据状态 | 来源 |
 |---|---|---|---|---|---|
@@ -34,5 +34,6 @@
 | MDL-0028 | Mixtral-8x22B-Instruct-v0.1 | moe | gqa | reported-config-observation | SRC-0240、SRC-0241、SRC-0239、SRC-0243、SRC-0242 |
 | MDL-0029 | Gemma-3-27b-it | dense | gqa | restricted-config | SRC-0246、SRC-0244、SRC-0248、SRC-0245、SRC-0247 |
 | MDL-0030 | Phi-4 | dense | gqa | reported-config-observation | SRC-0251、SRC-0253、SRC-0250、SRC-0254、SRC-0249、SRC-0252 |
+| MDL-0031 | Qwen3-235B-A22B-Instruct-2507 | moe | gqa | revision-pending | SRC-0309、SRC-0310 |
 
 DeepSeek-V3/R1官方主模型671B与发布权重口径不同；精确张量差异未闭合。滑窗KV全上下文估算并非实测。[原始观察](../research/model-database.md)。

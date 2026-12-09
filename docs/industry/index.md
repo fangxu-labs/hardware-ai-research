@@ -33,3 +33,13 @@
 ## 采购台账与价格证据
 
 价格必须同时记录SKU、地区、币种、税费、配置、报价日期、交付期、维保、有效期和来源。缺少可比配置的价格不得排序；不虚构实际市场价。可用 [采购记录模板](procurement.md) 进行匿名公开记录或在自己的私有环境填写完整报价。
+
+已核实的价格引用见 [可核验的价格资料](pricing.md)（Lambda、AWS、Google Cloud TPU、OpenAI、Anthropic、DGX Spark，核对日期 2026-12-09）；未收录的价格见该页“未收录的价格”一节，不得自行补写数字。
+
+## 新增研究文档
+
+- [全球厂商研究](vendors.md)：NVIDIA、AMD、Intel、Google、AWS、Apple、华为、Meta、Microsoft 的定位、产品、销售模式与未知项。
+- [产业链与供应链研究](supply-chain.md)：TSMC 先进制程、CoWoS 封装瓶颈、HBM 三家供给与供应链风险。
+- [产品生命周期研究](lifecycle.md)：驱动分支、AI Enterprise 生命周期状态、服务器寿命五限与退役净化。
+- [软件生态研究](software-ecosystem.md)：CUDA/ROCm 栈分层、推理引擎版本快照、迁移评估与锁定风险。
+- [可核验的价格资料](pricing.md)：带来源 URL 与核对日期的价格表与演示算例。

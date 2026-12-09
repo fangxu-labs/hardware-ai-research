@@ -7,7 +7,7 @@
 - NVIDIA，《CUDA Programming Guide》第 1.2 章 Programming Model（docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html，2026-12-08 阅读）：warp 为 32 线程，SIMT 执行，分歧分支掩码（masked off），线程块以 32 的倍数指定，线程块运行在单个 SM 上，SM 组成 GPC，计算能力 9.0 及以上支持线程块簇（cluster）。
 - NVIDIA，《NVIDIA Hopper Architecture In-Depth》（developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/，2022-03-22）：完整 GH100 为 144 SM、每 SM 128 FP32 CUDA Core、共 18,432 FP32 Core、每 SM 4 个第四代 Tensor Core、共 576 个、60 MB L2；H100 SXM5 为 132 SM、16,896 FP32 Core、528 Tensor Core、80 GB HBM3、50 MB L2；H100 PCIe 为 114 SM、14,592 FP32 Core、456 Tensor Core、80 GB HBM2e、50 MB L2。
 - NVIDIA，H100 产品页（nvidia.com/en-us/data-center/h100/，2026-12-08 阅读）：H100 SXM：FP64 34 TFLOPS、FP32 67、TF32 Tensor Core* 989、BF16/FP16 Tensor Core* 1,979、FP8 Tensor Core* 3,958、80 GB、3.35 TB/s、TDP 最高 700 W；H100 NVL：FP8* 3,341、94 GB、3.9 TB/s、TDP 350–400 W。*表示含稀疏（with sparsity），稠密值为其一半。
-- AMD，Instinct MI300X 数据表（amd.com，MI300X data sheet，2026-12-08 阅读）：CDNA 3，304 CU、19,456 流处理器、1,216 矩阵核心、192 GB HBM3、5.3 TB/s（峰值理论值）、256 MB Infinity Cache、8192 位显存接口、5.2 GT/s、750 W；FP8 峰值 5,229.8 TFLOPS（含稀疏）/ 2,614.9（稠密），FP16/BF16 2,614.9 / 1,307.4，TF32 1,307.4 / 653.7，FP64 向量 81.7、FP32 向量 163.4 TFLOPS；Infinity Fabric 卡间 128 GB/s 双向。
+- AMD，Instinct MI300X 数据表（amd.com，MI300X data sheet，2026-12-08 阅读）：CDNA 3，304 CU、19,456 流处理器、1,216 矩阵核心、192 GB HBM3、5.3 TB/s（峰值理论值）、256 MB Infinity Cache、8192 位显存接口、5.2 GT/s、750 W；FP8 峰值 5,229.8 TFLOPS（含稀疏）/ 2,614.9（稠密），FP16/BF16 2,614.9 / 1,307.4，TF32 1,307.4 / 653.7，FP64 向量 81.7、FP32 向量 163.4 TFLOPS；Infinity Fabric 卡间每链路 128 GB/s 双向，每卡 7 条链路、单卡聚合 896 GB/s。
 - AMD，ROCm Compute Profiler 文档，Pipeline metrics（rocm.docs.amd.com，docs-6.3.3，2026-12-08 阅读）：“On AMD Instinct™ CDNA™ accelerators and GCN™ GPUs, the wavefront size is always 64 work-items.”（CDNA 与 GCN 上 wavefront 恒为 64 个 work-item。）
 - Intel/Habana，《Intel Gaudi2 AI Accelerators》白皮书 v2.0（2023-10，cdrdv2-public.intel.com）及 Habana 架构文档（docs.habana.ai，v1.20.0）：24 个 Tensor Processor Core（TPC）、2 个 Matrix Multiplication Engine（MME）、96 GB HBM2e、2.45 TB/s、48 MB 片上 SRAM、24 个 100 Gb/s RoCE v2 网口（合计 2.4 Tbps）、PCIe Gen4 x16、600 W；支持 FP32/TF32/BF16/FP16/FP8（E4M3 与 E5M2）。
 - NVIDIA，DGX B200 规格页（nvidia.com/en-us/data-center/dgx-b200/，2026-12-08 阅读）：8 块 Blackwell GPU、共 1,440 GB（每卡 180 GB）、共 64 TB/s HBM3e（每卡 8 TB/s）、FP4 Tensor Core 144 PFLOPS | 72 PFLOPS*（8 卡合计，稀疏 | 稠密）、FP8 Tensor Core 72 PFLOPS**（稀疏，稠密为一半）、NVLink 合计 14.4 TB/s、整机功耗约 14.3 kW。
@@ -42,10 +42,8 @@ H100 SXM：132 SM × 128 FP32 CUDA Core/SM = 16,896 个 FP32 Core；132 SM × 4 
 工作负载：7B 模型 FP8 权重，batch=1，保留序列 4096，Qwen2.5-7B 式 GQA KV（BF16），激活预留 3 GB，TPOT SLO 5 ms/token。三块卡的峰值均取**稠密**值（H100 1,979、MI300X 2,614.9、B200 4,500 TFLOPS——B200 由 DGX B200 页 8 卡 FP8 稀疏 72 PFLOPS 折算：72 ÷ 8 = 9 稀疏，稠密 4.5 PFLOPS），带宽取厂商标称（3.35、5.3、8.0 TB/s），单价 2.00 美元/小时为**假设的场景输入**（仅用于演示排序逻辑，不是市场报价）。
 
 ```bash
-PYTHONPATH=tools python3 /tmp/muse004-selector.py
-# 脚本内：Workload(weight=WeightSpec(params=7_000_000_000, dtype="fp8"), kv=GQA 28层/4 kv头/128维/BF16,
-#                 batch=1, seq_len=4096, slo_tpot_ms=5.0, activations_bytes=3_000_000_000)
-# 候选：H100 SXM(1979, 3.35, 80GB)、MI300X(2614.9, 5.3, 192GB)、B200(4500, 8.0, 180GB)，单价均为 2.00 美元/小时
+python3 -c "import sys; sys.path.insert(0, 'tools'); from capacity import WeightSpec, KVSpec; from selector import GPUCandidate, Workload, select; w = Workload(weight=WeightSpec(params=7_000_000_000, dtype='fp8'), kv=KVSpec(layers=28, family='gqa', kv_heads=4, q_heads=28, head_dim=128, dtype='bf16'), batch=1, seq_len=4096, slo_tpot_ms=5.0, activations_bytes=3_000_000_000); cands = [GPUCandidate(name='H100-SXM', peak_tflops=1979.0, bandwidth_tbps=3.35, vram_bytes=80_000_000_000, price_per_hour_usd=2.0), GPUCandidate(name='MI300X', peak_tflops=2614.9, bandwidth_tbps=5.3, vram_bytes=192_000_000_000, price_per_hour_usd=2.0), GPUCandidate(name='B200', peak_tflops=4500.0, bandwidth_tbps=8.0, vram_bytes=180_000_000_000, price_per_hour_usd=2.0)]; print(select(cands, w))"
+# 三卡均为 SURVIVOR：H100-SXM 2.09/2.99 ms、MI300X 1.32/1.89 ms、B200 0.88/1.25 ms（峰值/0.7 可达 TPOT 下界）；情景成本 1.6584/1.0482/0.6944 美元/百万 token
 ```
 
 结果（选择器 `select()` 输出）：

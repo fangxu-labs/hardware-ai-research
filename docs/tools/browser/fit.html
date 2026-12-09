@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方序｜模型硬件适配</title><style>body{max-width:820px;margin:28px auto;padding:0 16px;font:16px system-ui,sans-serif;color:#192836;line-height:1.6}h1{font-size:1.4rem}label{display:block;margin:.6rem 0 .15rem;font-weight:600}input,select{width:100%;padding:.45rem;font-size:1rem;box-sizing:border-box}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}button{padding:.6rem 1.2rem;font-size:1rem;margin-top:1rem;cursor:pointer}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;white-space:pre-wrap}.err{color:#b00020;font-weight:600}.verdict{font-size:1.15rem;font-weight:700;padding:.7rem .9rem;margin-top:1rem;border-left:5px solid #888}.v-fits{border-color:#0b6e3f;background:#e8f5ee}.v-nofit{border-color:#b00020;background:#fdecea}.v-unknown{border-color:#f9a825;background:#fff8e1}.warn{background:#fff8e1;border-left:4px solid #f9a825;padding:.6rem .8rem;margin-top:.8rem}.note{color:#555;font-size:.9rem}@media (max-width:560px){.grid{grid-template-columns:1fr}}</style></head><body><h1>模型硬件适配</h1><p class="note">离线工具，无网络请求。给定一个模型与一块硬件，判定权重 + KV Cache + 激活 + 预留能否装下，并列出每一项的字节数。权重按模型 <code>params_total_b</code>（源数据保留 2 位小数）估算；KV 按记录的 BF16 每 token 成本换算；共享内存硬件不给“能装下”的结论。TPOT 为 Roofline 理论下界，不是实测。适配通过 ≠ 可以部署：仍需实测。</p><div class="grid">
+<div><label for="model">模型（31 个）</label><select id="model"></select></div>
+<div><label for="hw">硬件（53 个）</label><select id="hw"></select></div>
+<div><label for="dtype">权重精度</label><select id="dtype"><option value="bf16" selected>BF16（2 字节/参数）</option><option value="fp16">FP16（2）</option><option value="fp8">FP8（1）</option><option value="int8">INT8（1）</option><option value="int4">INT4（0.5）</option></select></div>
+<div><label for="kvdtype">KV 精度</label><select id="kvdtype"><option value="bf16" selected>BF16（2 字节/元素）</option><option value="fp16">FP16（2）</option><option value="fp8">FP8（1）</option></select></div>
+<div><label for="batch">batch</label><input id="batch" type="number" value="1" min="1" step="1"></div>
+<div><label for="seq">保留序列长</label><input id="seq" type="number" value="4096" min="1" step="1"></div>
+<div><label for="window">滑动窗口（0 = 无窗口）</label><input id="window" type="number" value="0" min="0" step="1"></div>
+<div><label for="act">激活（字节）</label><input id="act" type="number" value="0" min="0" step="1"></div>
+<div><label for="reserve">运行时预留（字节）</label><input id="reserve" type="number" value="2000000000" min="0" step="1"></div>
+<div><label for="ach">带宽可达比例（0–1，仅用于 TPOT 下界）</label><input id="ach" type="number" value="0.7" min="0" max="1" step="0.05"></div>
+</div><button id="run" type="button">判定适配</button><p id="err" class="err" aria-live="polite"></p><div id="verdict"></div><div id="warns"></div><pre id="out">—</pre><script src="capacity.js"></script><script src="compare-data.js"></script><script src="compare.js"></script><script>
+(function () {
+  var D = window.HarCompareData, H = window.HarCompare;
+  function fill(id, items, fmt) {
+    var s = document.getElementById(id);
+    items.forEach(function (it) {
+      var o = document.createElement("option");
+      o.value = it.id; o.textContent = fmt(it); s.appendChild(o);
+    });
+  }
+  fill("model", H.listModels(D), function (m) {
+    return m.name + "（" + (m.params_total_b === null ? "参数未知" : m.params_total_b + "B") + "，"
+      + (m.attention || "架构未知") + (m.kv_known ? "" : "，KV 未知") + "）";
+  });
+  fill("hw", H.listHardware(D), function (h) {
+    return (h.vendor ? h.vendor + " " : "") + h.product
+      + (h.memory_gb === null ? "（内存未知）" : "（" + h.memory_gb + " GB"
+      + (h.memory_scope === "shared-system" ? "，共享内存" : "") + "）");
+  });
+  document.getElementById("model").value = "MDL-0001";
+  document.getElementById("hw").value = "HW-0001";
+  function num(id, integer) {
+    var raw = document.getElementById(id).value, v = Number(raw);
+    if (raw.trim() === "" || !Number.isFinite(v)) throw new Error("请输入有效数字：" + id);
+    if (integer && !Number.isSafeInteger(v)) throw new Error("请输入安全范围内的整数：" + id);
+    return v;
+  }
+  var VERDICT_TEXT = { FITS: "能装下", DOES_NOT_FIT: "装不下", UNKNOWN: "无法判定" };
+  document.getElementById("run").addEventListener("click", function () {
+    var err = document.getElementById("err"), vd = document.getElementById("verdict"),
+        wn = document.getElementById("warns"), out = document.getElementById("out");
+    err.textContent = ""; vd.replaceChildren(); wn.replaceChildren(); out.textContent = "—";
+    try {
+      var r = H.fitModel(D, document.getElementById("model").value,
+        document.getElementById("hw").value, {
+          dtype: document.getElementById("dtype").value,
+          kvDtype: document.getElementById("kvdtype").value,
+          batch: num("batch", true), seqLen: num("seq", true),
+          slidingWindow: num("window", true), activationsBytes: num("act", true),
+          runtimeReservedBytes: num("reserve", true),
+          achievableFraction: num("ach", false) });
+      var box = document.createElement("div");
+      box.className = "verdict " + (r.verdict === "FITS" ? "v-fits" : r.verdict === "DOES_NOT_FIT" ? "v-nofit" : "v-unknown");
+      box.textContent = "结论：" + VERDICT_TEXT[r.verdict] + " — " + r.reason;
+      vd.appendChild(box);
+      r.warnings.forEach(function (w) {
+        var p = document.createElement("p"); p.className = "warn"; p.textContent = w;
+        wn.appendChild(p);
+      });
+      out.textContent = JSON.stringify(r, null, 2);
+    } catch (e) { err.textContent = "错误：" + e.message; }
+  });
+})();
+</script></body></html>

@@ -432,7 +432,8 @@
       "scope": "device-or-board; verify variant",
       "category": "accelerator",
       "source_ids": [
-        "SRC-0080"
+        "SRC-0080",
+        "SRC-0302"
       ],
       "observations": [
         {
@@ -440,7 +441,7 @@
           "id": "HW-0019"
         }
       ],
-      "status": "existence-only"
+      "status": "candidate"
     },
     {
       "id": "HW-0020",
@@ -1777,6 +1778,31 @@
       "parameter_count_scope": "Original Muse observations retained; tensor count, main parameters and file bytes are distinct.",
       "status": "candidate",
       "config_verification": "reported-config-observation"
+    },
+    {
+      "id": "MDL-0031",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "organization": "Qwen",
+      "revision": null,
+      "revision_status": "release name; revision pending",
+      "architecture": "moe",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0309",
+        "SRC-0310"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0031"
+        }
+      ],
+      "main_parameters_b": 235,
+      "reported_active_parameters_b": 22,
+      "reported_checkpoint_or_other_count_b": null,
+      "parameter_count_scope": "Nominal 235B total / 22B active from model card; HF counted total not recovered (HF 429 on 2026-12-09); tensor count and file bytes are distinct.",
+      "status": "candidate",
+      "config_verification": "revision-pending"
     }
   ]
 }

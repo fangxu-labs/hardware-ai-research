@@ -1,6 +1,6 @@
 # 模型版本数据库（MUSE-005 Task 2）
 
-状态：M3 候审数据，2026-12-08 核对。数据文件：`data/models.json`（30 条记录：原 14 条 + 新增 16 条）。本文件是指引与覆盖说明，不是数据的第二份副本——数字以 `data/models.json` 为准，本文件只列摘要。
+状态：M3 候审数据，2026-12-08 核对；2026-12-09 T1 复核：KV 28/28 重算一致，DeepSeek 系 index 成因确定，Kimi 2 倍前提不成立，GLM-4.5 反向异常确认，新增 MDL-0031。数据文件：`data/models.json`（31 条记录：原 14 条 + MUSE-005 新增 16 条 + MUSE-006-T1 新增 1 条 MDL-0031）。本文件是指引与覆盖说明，不是数据的第二份副本——数字以 `data/models.json` 为准，本文件只列摘要。
 
 ## 全部模型一览
 
@@ -36,15 +36,16 @@
 | MDL-0028 | Mixtral-8x22B-Instruct-v0.1 | Mistral AI | MoE | 140.63B | 39.0B | GQA | 229,376 B | — |
 | MDL-0029 | Gemma-3-27b-it | Google | Dense | 27.43B | 27.43B | GQA | 507,904 B | — |
 | MDL-0030 | Phi-4 | Microsoft | Dense | 14.66B | 14.66B | GQA | 204,800 B | — |
+| MDL-0031 | Qwen3-235B-A22B-Instruct-2507 | Qwen | MoE | — | 22.0B | GQA | 192,512 B | — |
 
 ## 覆盖摘要
 
-- 结构：Dense 18 条，MoE 12 条（DeepSeek-V2/V3/R1/V3.1/V3.2、Mixtral-8x7B/8x22B、gpt-oss-120b、Llama-4-Scout/Maverick、Kimi-K2、GLM-4.5）。
-- 注意力：GQA 19 条，MLA 6 条，MHA 1 条（OPT-6.7b），MQA 1 条（Falcon-7B-Instruct），未确认 3 条（Llama-4-Scout/Maverick、Mistral-Large-Instruct-2407，config 门控 401）。
-- 组织：Meta 8、Qwen 6、DeepSeek 5、Mistral AI 4、Google 2、OpenAI 1、TII 1、Moonshot AI 1、Zhipu AI 1、Microsoft 1。
+- 结构：Dense 18 条，MoE 13 条（DeepSeek-V2/V3/R1/V3.1/V3.2、Mixtral-8x7B/8x22B、gpt-oss-120b、Llama-4-Scout/Maverick、Kimi-K2、GLM-4.5、Qwen3-235B-A22B-Instruct-2507）。
+- 注意力：GQA 20 条，MLA 6 条，MHA 1 条（OPT-6.7b），MQA 1 条（Falcon-7B-Instruct），未确认 3 条（Llama-4-Scout/Maverick、Mistral-Large-Instruct-2407，config 门控 401）。
+- 组织：Meta 8、Qwen 7、DeepSeek 5、Mistral AI 4、Google 2、OpenAI 1、TII 1、Moonshot AI 1、Zhipu AI 1、Microsoft 1。
 - 参数规模：总参数 1.24B–1026.41B；激活参数 1.24B–122.61B。
 - 类别覆盖：代码模型（Qwen2.5-Coder-32B）、推理模型（DeepSeek-R1、DeepSeek-V3.2）、多模态（Qwen2.5-VL-72B、Llama-3.2-11B-Vision、Gemma-3-27b-it）、端侧模型（Llama-3.2-1B/3B、Phi-4）。
-- 许可：Apache-2.0 有 10 条；其余为厂商自定义许可（Qwen License、DeepSeek Model License、Llama 3.1/3.2/3.3/4 Community License、Gemma License、OPT License、Mistral Research License、Modified MIT License）与 MIT 6 条。**全部记录均为 link-only：权重本身不在本仓库许可之下，不转载、不重许可。**
+- 许可：Apache-2.0 有 11 条；其余为厂商自定义许可（Qwen License、DeepSeek Model License、Llama 3.1/3.2/3.3/4 Community License、Gemma License、OPT License、Mistral Research License、Modified MIT License）与 MIT 6 条。**全部记录均为 link-only：权重本身不在本仓库许可之下，不转载、不重许可。**
 
 ## 冻结状态（MUSE-005 Task 2B）
 
@@ -60,10 +61,10 @@
 - `params_active_b`：每 token 实际激活的参数量，只对 MoE 有意义（论文摘要或模型卡）；Dense 与总数相等。DeepSeek-V3.2 的 37.0B 是谱系推导值（MoE 配置与 V3.1 完全相同，论文称除 DSA 外架构不变），已在记录中明确标注推导依据。
 - `head_dim`：`hidden_size / num_attention_heads`，除非 config 明确给出（Qwen3-32B 为 128、gpt-oss-120b 为 64、Gemma-3-27b-it 为 128——三者都不等于 hidden/heads）。
 - `num_kv_heads`：config 的 `num_key_value_heads`。MLA 模型此值（DeepSeek 系 128、Kimi-K2 64）**不是** KV Cache 的驱动量——MLA 的 KV 由潜向量决定（DeepSeek/Kimi 为 kv_lora_rank 512 + 解耦 RoPE 64 = 576 个元素/token/层），见 `notes`。
-- `kv_bytes_per_token_bf16`：由本仓库 `tools/capacity.py` 的 `kv_bytes_per_token` 算出（BF16 宽度，即 2 字节/元素；OPT-6.7b 权重为 FP16，宽度相同）。本次组装时已对全部 27 条非空值逐条重算，27/27 一致。这是**满上下文、无滑动窗口**的每 token 值：Gemma-2（滑动 4096/全局 8192 交替）、Gemma-3（滑动 1024，5:1 交错）与 gpt-oss-120b（滑动 128/全注意力交替）的真实留存 KV 更小，见各条 `notes`。Llama-4 两款与 Mistral-Large 的 KV 为 null（config 未核实）。
+- `kv_bytes_per_token_bf16`：由本仓库 `tools/capacity.py` 的 `kv_bytes_per_token` 算出（BF16 宽度，即 2 字节/元素；OPT-6.7b 权重为 FP16，宽度相同）。2026-12-09 T1 复核：全部 28 条非空值逐条重算，28/28 一致（新增 MDL-0031 的 192,512 B 已验算）。这是**满上下文、无滑动窗口**的每 token 值：Gemma-2（滑动 4096/全局 8192 交替）、Gemma-3（滑动 1024，5:1 交错）与 gpt-oss-120b（滑动 128/全注意力交替）的真实留存 KV 更小，见各条 `notes`。Llama-4 两款与 Mistral-Large 的 KV 为 null（config 未核实）。
 - `dtype`：存储权重的数据类型。注意 DeepSeek-V3/R1/V3.1/V3.2 与 Kimi-K2 的 config 称 bfloat16，但实际存储多为 FP8（F8_E4M3）；gpt-oss-120b 为 MXFP4（U8 packed）加少量 BF16；GLM-4.5 为 BF16。
 - `context_tokens`：config 的 `max_position_embeddings`，除非 config 没有该字段（Falcon-7B-Instruct 为 null）或论文另有说明（Llama 3.1/3.3 为论文的 128K）。Llama-4-Scout/Maverick 的 10,485,760 / 1,048,576 是按项目既有惯例（128K = 131072）对模型卡 "10M"/"1M" 的换算假设，已在记录中明确标注，config 未验证。Qwen2.5-VL-72B 的 128000 取 config 值，README 称按 32768 设定、超长用 YaRN 外推，两种说法均已记录。
-- 检查点字节数：`model.safetensors.index.json` 的 `metadata.total_size` 与分片文件字节求和**两者都记，不调和**。系统性现象：index 值常恰等于参数数×2 字节（BF16 载荷），而实际文件字节 = 该值 + 分片头开销（BF16 模型，差值 23,456–225,128 B）；FP8 模型（DeepSeek 系、Kimi-K2）的 index 值约为实际文件字节的 2 倍；GLM-4.5 的 index 值恰等于参数数本身（358,337,791,296），属错填。分片字节求和是实际文件字节数的权威值。HF API 的 siblings 字段不含 size，分片大小均取自同一 HF API 的 tree 端点。
+- 检查点字节数：`model.safetensors.index.json` 的 `metadata.total_size` 与分片文件字节求和**两者都记，不调和**。系统性现象：index 值常恰等于参数数×2 字节（BF16 载荷），而实际文件字节 = 该值 + 分片头开销（BF16 模型，差值 23,456–225,128 B）；FP8 模型 DeepSeek 系的 index 值约为实际文件字节的 2 倍，成因已确定（index 按 BF16 宽度计入 FP8 参数，见各条 `notes`）；Kimi-K2 不存在 2 倍异常（index/分片和 = 0.999983，2026-12-09 复核更正）；GLM-4.5 的 index 值恰等于参数数本身（358,337,791,296），反向异常已确认，属错填。分片字节求和是实际文件字节数的权威值。HF API 的 siblings 字段不含 size，分片大小均取自同一 HF API 的 tree 端点。
 
 ## 已知缺口与未决项
 
@@ -74,7 +75,7 @@
 5. **Qwen2.5-72B-Instruct 不是 Apache-2.0。** 其模型卡声明 Qwen License（`license_name: qwen`），与同系列 7B 不同——引用时不得混用。
 6. **Llama-4-Scout/Maverick 的架构字段为空。** layers、hidden、heads、kv-heads、head_dim、attention、KV 均为 null：Meta llama-models 仓库中 Llama 4 的 `arch_args={}` 为空，无 Meta 论文，HF config 401 门控。身份、参数、上下文、license 已由官方模型卡 + HF API 核实；补齐需有授权的 HF config 拉取。
 7. **Mistral-Large-Instruct-2407 的架构字段为空。** 同上，config/index 401 门控；身份、参数（HF 计数 122.61B，官方称 123B）、上下文、license 已核实。另发现该仓库以两种布局重复存放权重（51 个 consolidated-* + 51 个 model-*，合计 490,440,459,448 B）。
-8. **Qwen3-235B-A22B-Instruct 未收录。** 该仓库现为 gated 状态，config/API/revision/index 三次尝试全部 HTTP 401，无法核实任何字段，按规则删除。公开仓库 `Qwen/Qwen3-235B-A22B-Instruct-2507` 存在（94 层、128 专家、每 token 8 专家、HF 总数 235.09B、Apache-2.0），是否改用待定夺。
+8. **Qwen3-235B-A22B-Instruct 未收录；已改用公开替代 2507 入库（MDL-0031，2026-12-09）。** 原仓库 gated，config/API/revision/index 均 401/429 未取回。替代仓库 `Qwen/Qwen3-235B-A22B-Instruct-2507`：94 层、4096、64/4 头、128 专家、每 token 8 专家、262144 上下文、Apache-2.0（Qwen3 技术报告称全部 Qwen3 模型均以 Apache 2.0 公开）；config 值经搜索索引缓存的 config_1m.json 全文与 FP8/1M 模型卡三方交叉印证；params_total_b 与 revision 仍留 null（HF 429 未取回），模型卡本身未直接复核。
 9. **DeepSeek-V3.2 的激活参数 37.0B 为谱系推导值**（见上文“如何读一条记录”），非 V3.2 论文直接陈述。
 10. **OPT-6.7b 无 safetensors 文件。** 权重为 2 个 .bin 文件，共 13,317,111,142 B；无 index 文件。Falcon-7B-Instruct 并非单文件模型（确有 index 与 2 个分片）。
 11. **Llama-3.2-11B-Vision 的视觉编码器参数数无法核实**（仓库无编码器维度、模型卡无数字、HF params.json gated），记录中未写该数字；卡片 "11B (10.6)" 与 HF 计数 10.67B 的出入已并列记录。
