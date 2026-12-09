@@ -56,7 +56,7 @@ Qwen2.5-7B 式 GQA（每 token 57,344 字节），序列 4096 时：batch=1 KV �
 
 ### 案例四：batch 增大提高总吞吐、不降低单序列 TPOT（由本仓库选择器算出，非硬件实测）
 
-70B FP8、GQA-8 KV、序列 4096、SLO 5 ms、H100 SXM（选择器 S2，`/tmp/muse004-selector.py`）：batch=16 时总吞吐上界 765.71 token/s、TPOT 时延下界 20.90 ms；batch=4 时总吞吐 191.43 token/s、TPOT 时延下界同样是 20.90 ms。batch 翻 4 倍，总吞吐翻 4 倍，单序列 TPOT 不变——因为权重每步只读一次，由 batch 分摊；TPOT 的瓶颈是权重流量除以 batch 再乘以 batch，约掉了。结论：在此简化模型中 batch 提高吞吐，不降低单序列时延；实际调度需实测；SLO 5 ms 在该配置下在该假设下无法达到（INFEASIBLE--bound），加 batch 救不了。
+70B FP8 权重、80 层 GQA-8 KV（KV 按 BF16 计）、序列 4096、SLO 5 ms、H100 SXM 80 GB（选择器 S2，`tools/selector.py`；权重 70 GB，KV 每 token 2×80×8×128×2 = 327,680 字节）：batch=16 时总吞吐上界 765.71 token/s、TPOT 时延下界 20.90 ms，但足迹 = 70 + 21.47 = 91.47 GB > 80 GB，容量先失败，判定为 INFEASIBLE--capacity；batch=4 时总吞吐 191.43 token/s、TPOT 时延下界同样是 20.90 ms，足迹 = 70 + 5.37 = 75.37 GB 装得下，TPOT 20.90 ms > SLO 5 ms，判定为 INFEASIBLE--bound。batch 翻 4 倍，总吞吐翻 4 倍，单序列 TPOT 不变——因为权重每步只读一次，由 batch 分摊；TPOT 的瓶颈是权重流量除以 batch 再乘以 batch，约掉了。结论：在此简化模型中 batch 提高吞吐，不降低单序列时延；实际调度需实测；SLO 5 ms 在该配置下在该假设下无法达到，加 batch 救不了——batch=16 是容量先死，batch=4 是时延下界先死。
 
 ### 案例五：论文的加速比（引自摘要原文，含适用条件）
 

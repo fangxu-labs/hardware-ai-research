@@ -9,6 +9,8 @@
 
 研究示例：参数量 P（十亿）× 每参数字节数 B = 理论权重大小（十进制 GB）。70B × 0.5 = 35 GB，不含量化元数据、KV Cache、激活值或运行时开销；不能据此判定部署可行性。完整口径见[计算器文档](calculators.md)：70B INT4 = 35 GB = 32.60 GiB，且须另算 KV 与预留。
 
+- [硬件对比](browser/compare.html)（MUSE-006-T3：2–4 块硬件并排比较内存/带宽/算力/TDP，派生行可复算；空值显示为缺失，不参与比较）——`docs/tools/browser/compare.js`
+- [模型硬件适配](browser/fit.html)（MUSE-006-T3：给定模型 + 硬件，判定权重 + KV + 激活 + 预留能否装下，给出 KV 与权重明细与可选 TPOT 下界；共享内存硬件不给“能装下”结论）——`docs/tools/browser/compare.js`
 - [能耗、TCO 与链路规划工具](browser/planning.html)（候审，离线JS；情景计算，非报价或真实性能）。
 
 - [硬件、模型与资料检索](browser/catalog.html)（离线可筛选类型、名称、状态，显示原始证据；不是自动选型排名）。

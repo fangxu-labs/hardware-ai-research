@@ -279,10 +279,11 @@ window.HarCatalog = {
       "id": "HW-0019",
       "name": "BR100",
       "category": "accelerator",
-      "status": "existence-only",
+      "status": "candidate",
       "scope": "device-or-board; verify variant",
       "source_ids": [
-        "SRC-0080"
+        "SRC-0080",
+        "SRC-0302"
       ]
     },
     {
@@ -1055,6 +1056,18 @@ window.HarCatalog = {
         "SRC-0254",
         "SRC-0249",
         "SRC-0252"
+      ]
+    },
+    {
+      "id": "MDL-0031",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "category": "moe",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0309",
+        "SRC-0310"
       ]
     }
   ],
@@ -3466,6 +3479,270 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling; observed 2026-12-09",
       "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+    },
+    {
+      "id": "SRC-0302",
+      "name": "Biren BR100 at Hot Chips 34 (vendor deck)",
+      "category": "K03",
+      "status": "pending",
+      "scope": "Hot Chips 34, Aug 2022",
+      "url": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
+    },
+    {
+      "id": "SRC-0303",
+      "name": "Adam: A Method for Stochastic Optimization",
+      "category": "K01",
+      "status": "pending",
+      "scope": "arXiv:1412.6980v9",
+      "url": "https://arxiv.org/abs/1412.6980"
+    },
+    {
+      "id": "SRC-0304",
+      "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "category": "K10",
+      "status": "pending",
+      "scope": "arXiv:2005.11401v4",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "SRC-0305",
+      "name": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "category": "K10",
+      "status": "pending",
+      "scope": "arXiv:2210.03629v3",
+      "url": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "id": "SRC-0306",
+      "name": "OWASP Top 10 for Large Language Model Applications",
+      "category": "K10",
+      "status": "pending",
+      "scope": "2025 list (archive page)",
+      "url": "https://genai.owasp.org/llm-top-10/"
+    },
+    {
+      "id": "SRC-0307",
+      "name": "DMTF Redfish Standard",
+      "category": "K06",
+      "status": "pending",
+      "scope": "DSP0266 v1.25.0 (2026-09-14)",
+      "url": "https://www.dmtf.org/standards/redfish"
+    },
+    {
+      "id": "SRC-0308",
+      "name": "Power Usage Effectiveness (IEEE Technology Navigator)",
+      "category": "K06",
+      "status": "pending",
+      "scope": "PUE 定义与计算；ISO/IEC 30134-2:2016",
+      "url": "https://technav.ieee.org/topic/power-usage-effectiveness/"
+    },
+    {
+      "id": "SRC-0309",
+      "name": "Qwen3 Technical Report",
+      "category": "K09",
+      "status": "pending",
+      "scope": "arXiv:2505.09388",
+      "url": "https://arxiv.org/abs/2505.09388"
+    },
+    {
+      "id": "SRC-0310",
+      "name": "Qwen3-235B-A22B-Instruct-2507 config",
+      "category": "K09",
+      "status": "pending",
+      "scope": "config.json / config_1m.json (search-index cached text)",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/resolve/main/config.json"
+    },
+    {
+      "id": "SRC-0311",
+      "name": "Lambda GPU Cloud Pricing",
+      "category": "K12",
+      "status": "pending",
+      "scope": "定价页快照",
+      "url": "https://lambda.ai/pricing"
+    },
+    {
+      "id": "SRC-0312",
+      "name": "OpenAI API Pricing",
+      "category": "K12",
+      "status": "pending",
+      "scope": "定价页快照",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "SRC-0313",
+      "name": "Claude API Pricing per 1M Tokens (Dec 2026)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-08 复核",
+      "url": "https://underclassic.com/claude-api-pricing.html"
+    },
+    {
+      "id": "SRC-0314",
+      "name": "Claude API Pricing (Dec 2026): Token Rates & Real Bills",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-07 核对",
+      "url": "https://reflektlab.ai/blog/claude-api-pricing/"
+    },
+    {
+      "id": "SRC-0315",
+      "name": "Google TPU Price 2026: Ironwood, Trillium, v5p, v5e",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-04 核对",
+      "url": "https://physicalailab.io/en/google-tpu-price-2026-ironwood-trillium-v5p-v5e-per-chip-hour/"
+    },
+    {
+      "id": "SRC-0316",
+      "name": "TPU Pricing: Google Cloud Chip-Hour Rates vs GPUs",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-09 核对",
+      "url": "https://leanopstech.com/blog/google-cloud-tpu-pricing/"
+    },
+    {
+      "id": "SRC-0317",
+      "name": "p5.48xlarge pricing in N. Virginia: on-demand, RI, Savings Plans",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-06 快照",
+      "url": "https://trucost.cloud/instances/ec2/us-east-1/p5.48xlarge"
+    },
+    {
+      "id": "SRC-0318",
+      "name": "AWS H100 Pricing 2026: P5 Cost vs Spheron and Neoclouds",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-05-21 价目基准",
+      "url": "https://www.spheron.network/blog/aws-h100-pricing-2026/"
+    },
+    {
+      "id": "SRC-0319",
+      "name": "DGX Spark 64GB: $4,999 for Half the RAM (Oct 23)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-10-03 核对",
+      "url": "https://explainx.ai/blog/nvidia-dgx-spark-4999-memory-cut-october-2026"
+    },
+    {
+      "id": "SRC-0320",
+      "name": "NVIDIA DGX Spark Price, Specs and Business Uses (2026)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-12-09 核对",
+      "url": "https://www.layer3labs.io/guides/dgx-spark-explained"
+    },
+    {
+      "id": "SRC-0321",
+      "name": "NVIDIA DGX Spark: Price, Specs and Rent vs Buy (2026)",
+      "category": "K12",
+      "status": "pending",
+      "scope": "2026-10-08 核对",
+      "url": "https://www.aquanode.io/blog/nvidia-dgx-spark-guide"
+    },
+    {
+      "id": "SRC-0322",
+      "name": "Unveiling the Real Bottlenecks of TSMC",
+      "category": "K02",
+      "status": "pending",
+      "scope": "2026-12-09 核对",
+      "url": "https://eu.36kr.com/en/p/3627284731446275"
+    },
+    {
+      "id": "SRC-0323",
+      "name": "TSMC plans nine 2nm fabs and record $38–42 billion capex in 2025",
+      "category": "K02",
+      "status": "pending",
+      "scope": "2025 年技术研讨会口径",
+      "url": "https://www.notebookcheck.net/TSMC-plans-nine-2nm-fabs-and-record-38-42-billion-capex-in-2025.1018499.0.html"
+    },
+    {
+      "id": "SRC-0324",
+      "name": "TSMC: Can Its Foundry Dominance Survive the AI Semiconductor Boom?",
+      "category": "K02",
+      "status": "pending",
+      "scope": "2026-11-08",
+      "url": "https://www.thecodew.com/2026/11/company-deep-dive-tsmc-foundry-dominance.html"
+    },
+    {
+      "id": "SRC-0325",
+      "name": "HBM3E vs. HBM4 vs. HBM4E: what changes, and who supplies whom",
+      "category": "K04",
+      "status": "pending",
+      "scope": "2026-12-09 核对",
+      "url": "https://chipdecoder.com/analysis/articles/hbm3e-vs-hbm4-vs-hbm4e"
+    },
+    {
+      "id": "SRC-0326",
+      "name": "HBM4 Market Share 2026: Samsung vs SK Hynix vs Micron",
+      "category": "K04",
+      "status": "pending",
+      "scope": "2026 年中核对",
+      "url": "https://siliconanalysts.com/analysis/hbm4-market-share-race-2026"
+    },
+    {
+      "id": "SRC-0327",
+      "name": "HBM4 Explained: Bandwidth, Base Dies, Suppliers and What Changes for AI Chips in 2027",
+      "category": "K04",
+      "status": "pending",
+      "scope": "2026-11-13",
+      "url": "https://blog.digitalelectronics.co.in/2026/11/hbm4-explained-bandwidth-base-dies.html"
+    },
+    {
+      "id": "SRC-0328",
+      "name": "End of Life Notices — NVIDIA AI Enterprise Lifecycle Policy",
+      "category": "K07",
+      "status": "pending",
+      "scope": "latest",
+      "url": "https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html"
+    },
+    {
+      "id": "SRC-0329",
+      "name": "GPU Server Lifespan: Planning a Five-Year Lifecycle",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-11-19",
+      "url": "https://eurokommerz.at/blog/gpu-server-lifecycle-five-years/"
+    },
+    {
+      "id": "SRC-0330",
+      "name": "NVIDIA GPU End of Life: Driver, CUDA and vGPU Support Status",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-08-18 核对",
+      "url": "https://pcnmobile.com/nvidia-gpu-lifecycle-end-of-life-and-support-status-in-2026/"
+    },
+    {
+      "id": "SRC-0331",
+      "name": "The CUDA and ROCm Software Stacks, Layer by Layer",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-12-09 核对",
+      "url": "https://topnotchnote.com/gpu/cuda_rocm_stack"
+    },
+    {
+      "id": "SRC-0332",
+      "name": "vLLM vs. SGLang (2026): v0.34.0, KV Cache & Serving Guide",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-12-02 核对",
+      "url": "https://www.geek.college/i/vllm-vs-sglang-self-hosted-inference-guide"
+    },
+    {
+      "id": "SRC-0333",
+      "name": "vLLM vs llama.cpp vs SGLang: Which Should You Use?",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-12-03 核对",
+      "url": "https://axiomi.si/guides/vllm-vs-llama-cpp"
+    },
+    {
+      "id": "SRC-0334",
+      "name": "What is ROCm?",
+      "category": "K07",
+      "status": "pending",
+      "scope": "2026-12-07",
+      "url": "https://temperature2.com/p/2026-12-07-learning-what-is-rocm/"
     }
   ]
 };

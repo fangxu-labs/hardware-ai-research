@@ -42,7 +42,7 @@
       },
       {
         "field": "process_nm",
-        "url": "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/?fbclid=IwAR0QMtLwffZq4Rrm2nVcyH2gPupNuQ4_BRtC10FpbQsfvrDwPSkRU1-g4LI",
+        "url": "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/",
         "version": "NVIDIA Ampere Architecture In-Depth blog",
         "checked_on": "2026-12-08"
       }
@@ -1288,29 +1288,35 @@
     "vendor": "Biren",
     "product": "BR100",
     "category": "accelerator",
-    "architecture": null,
-    "process_nm": null,
+    "architecture": "SPC (Streaming Processing Cluster)",
+    "process_nm": 7,
     "memory": {
-      "type": null,
-      "size_gb": null,
+      "type": "HBM2e",
+      "size_gb": 64,
       "bandwidth_gb_s": null,
       "bus_width_bits": null
     },
     "compute": {
       "fp16_tflops": null,
-      "bf16_tflops": null,
+      "bf16_tflops": 1024,
       "fp8_tflops": null,
-      "int8_tops": null
+      "int8_tops": 2048
     },
-    "tdp_w": null,
-    "interconnect": null,
-    "launch": null,
+    "tdp_w": 550,
+    "interconnect": "8x BLink, PCIe Gen5 x16 w/ CXL",
+    "launch": "2022-08",
     "sources": [
       {
         "field": "product",
         "url": "https://www.birentech.com/csr-article/gblwq16edn07xrb9pjky963s/",
         "version": "current",
         "checked_on": "2026-12-08"
+      },
+      {
+        "field": "architecture,process_nm,memory,compute,tdp_w,interconnect,launch",
+        "url": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf",
+        "version": "Hot Chips 34, Aug 2022, vendor deck (Biren Technology)",
+        "checked_on": "2026-12-09"
       }
     ],
     "license": {
@@ -1318,7 +1324,7 @@
       "status": "pending",
       "reuse": "link-only"
     },
-    "notes": "Could not verify any spec from a primary source. No birentech.com BR100 product/spec page surfaced in search (site: queries returned no results); the only birentech.com page opened is a CSR article stating only that the BR100 series was released, with no numbers. unknown: architecture, process_nm, memory, compute, tdp_w, interconnect, launch — not confirmed. Secondary figures seen but NOT used: 1024 BF16 TFLOPS, 2048 INT8 TOPS, 64 GB HBM2e, 1.64 TB/s, 550 W, 7 nm, 2022-08 launch."
+    "notes": "Specs from Biren vendor deck at Hot Chips 34 (Aug 2022), read directly 2026-12-09: 1074mm2 @7nm, 77B transistors, 64GB HBM2e, BF16 1024 TFLOPS, INT8 2048 TOPS, FP32 256 TFLOPS, TF32+ 512 TFLOPS, OAM 550W Max TDP, 8x BLink, PCIe Gen5 x16 w/ CXL. FP32/TF32+ peaks are in the deck but have no schema field, recorded here in notes only. Memory bandwidth stays null: the deck gives 2.3 TB/s external I/O bandwidth (BLink), not HBM bandwidth; the 1.64 TB/s figure in secondary compilations is a third-party derivation (4096-bit interface), not used. FP16 has no separate peak in the deck (\"also supports FP16\" only), stays null; FP8 not listed, stays null. Deck carries a vendor confidentiality/forward-looking disclaimer; figures are vendor-stated peaks, not independently measured. No birentech.com product/spec page exists; the CSR article only confirms the BR100 series was released."
   },
   {
     "id": "HW-0020",

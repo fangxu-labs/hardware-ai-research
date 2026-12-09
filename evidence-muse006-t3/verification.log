@@ -1,0 +1,191 @@
+# MUSE-006-T3 工具及网站产品验收 — 验证日志
+
+日期：2026-12-09。基线：bcbe883ea98b3ea1d8af50092480f669ad9ff50b（PR #13 固定提交）。
+工作区：muse006-t3（detached HEAD）。Python：/home/hatch/workspace/.venvs/har/bin/python。
+Node：v24.22.1。本机无 Chromium/Playwright，未安装浏览器；真实浏览器交互未做，
+见文末“需真实浏览器复核”清单。
+
+## 1. 通读与公式核对（已实际验证）
+
+通读文件：docs/tools/browser/capacity.html、capacity.js、catalog.html、
+catalog-data.js、planning.html、planning.js；tools/browser/test_consistency.js、
+test_planning.js、consistency.json、generate_consistency.py；
+docs/tools/calculators.md、index.md、selector.md；
+对照 Python：tools/capacity.py、tools/selector.py。
+
+- 权重 W = P x b x (1+m)：JS capacity.js 与 Python capacity.py 逐行同公式、
+  同校验（tied 减项、m in [0,1)、GB=1e9、GiB=2^30、round-half-up 到 4 位小数）。
+  共享用例 7 权重 + 6 KV + 3 maxbatch + 5 异常，test_consistency.js 全过。
+- KV：MHA/GQA/MQA 按 2 x kv_heads x head_dim；MLA 按 latent_dim，不乘 2。
+  滑动窗口 S_eff = min(S, window)；分页浪费每序列最多 block-1 token；
+  max_batch 与 kv_bytes 共用同一 per-sequence 成本。JS 与 Python 一致。
+- TPOT（selector.py）：tpot = 1000 x batch / bound_tok_s，batch=16 修正口径已在
+  代码中（tpot_peak_ms = 1000.0 * batch / bound_tok_s）。选型器无浏览器版，
+  本轮 fit 工具复用该公式作可选 TPOT 下界，见第 3 节。
+- TCO/能耗/网络（planning.js，无 Python 对照版；逐项手算核对）：
+  默认输入 kw10/util0.7/pue1.3/hours8760/rate0.8：IT 年用电 61320 kWh、
+  设施 79716 kWh、电费 63772.8；TCO 自建 371318.4、外部 252；
+  链路 8GB/400Gb/s/eff0.8：线速 50 GB/s、理想 0.16 s、情景 0.2 s。
+  与 test_planning.js 期望值逐项一致。异常输入（pue<1、util>1、hours>8784、
+  负数、NaN、Infinity、eff>1、gbps=0）均抛错，test_planning.js 全过。
+- 目录检索（catalog.html）：纯子串匹配 JSON.stringify(记录).toLowerCase()，
+  无分词；大小写不敏感（实测 "a100" 与 "A100" 同为 2 命中）。
+  机制本身对中英文一视同仁，见第 5 节中文搜索结论。
+
+## 2. 新增：硬件对比（已实际验证，Node 测试）
+
+- 实现：docs/tools/browser/compare.js（compareHardware），页面
+  docs/tools/browser/compare.html，数据 docs/tools/browser/compare-data.js
+  （生成器 tools/browser/generate_compare_data.py，53 硬件 + 30 模型）。
+- 功能：2–4 块硬件并排比较内存/带宽/FP16/BF16/FP8/INT8/TDP/内存类型/架构/
+  制程/发布 + 2 个派生行（带宽/TDP、BF16 算力/TDP，公式写在表头）。
+  每行在有数值的参选者中标最高（TDP 标最低）；空值显示“—”，不参与比较。
+- 测试：tools/browser/test_compare.js，17 项全过。手算锚点：
+  A100/L40S/4090 带宽最高 A100（2039）、TDP 最低 L40S（350）、
+  BF16 最高 L40S（362）、FP8 最高 L40S（733，A100 空值被排除）；
+  派生行 2039/400、864/350 与手算一致；全空记录 Ascend 910B 永不获胜。
+
+## 3. 新增：模型硬件适配（已实际验证，Node 测试）
+
+- 实现：docs/tools/browser/compare.js（fitModel），页面
+  docs/tools/browser/fit.html。
+- 功能：给定模型 + 硬件 + 精度/batch/序列长/滑动窗口/激活/预留，
+  输出权重字节、KV 字节（按记录的 BF16 每 token 成本换算 KV 精度）、
+  激活、预留、总足迹、可用内存、余量、最大 batch、结论
+  FITS / DOES_NOT_FIT / UNKNOWN；可选 TPOT Roofline 下界（峰值与可达比例）。
+- 手算锚点（测试中逐项断言）：
+  Qwen2.5-7B BF16 batch16 seq4096 + 预留 2e9 在 A100 80GB 上：
+  权重 15,240,000,000 B、KV 3,758,096,384 B、总计 20,998,096,384 B、
+  余量 59,001,903,616 B、最大 batch 267，结论 FITS。
+  FP8 KV 时每 token 28,672 B、KV 总计 1,879,048,192 B。
+  滑动窗口 4096 时 seq 32768 按 4096 计。
+  DeepSeek-V3 BF16 在 T4 16GB 上：权重 1,368,980,000,000 B，DOES_NOT_FIT，
+  最大 batch 0。TPOT 下界：A100 上 7B BF16 batch16 峰值 7.47 ms、
+  可达比例 0.7 时 10.68 ms（与 selector 公式一致）。
+- 诚实边界（测试覆盖）：
+  Llama-4-Scout/Maverick 与 Mistral-Large-2407 无 KV 数据 → UNKNOWN，
+  只给权重（108.64B → 217,280,000,000 B），不猜 KV。
+  共享内存硬件（DGX Spark 128GB）→ UNKNOWN：总足迹仍算出作上限参照，
+  但明确不构成部署结论。
+  无对应精度算力峰值的硬件 → 不给 TPOT 下界。
+  权重按 params_total_b x 1e9 估算（源数据保留 2 位小数），输出中写明。
+- KV 交叉核对：21 个非 MLA 模型，记录的 kv_bytes_per_token_bf16 与
+  capacity.kvBytesPerToken（由 layers/heads/head_dim 重算）逐项相等。
+  MLA 模型无 latent_dim 字段，无法重算，以记录值为准（已在日志与页面注明）。
+- 快照新鲜度：测试逐项比对 compare-data.js 与 data/hardware.json、
+  data/hardware/catalog.json、data/models.json 的全部记录
+  （内存、带宽、BF16、TDP、参数量、KV 成本、attention），53 + 30 全部一致，
+  ID 唯一。注意：CI 未接入该快照的新鲜度检查（见未闭合第 5 项）。
+
+## 4. 异常输入（已实际验证，Node 测试 + 代码复核）
+
+- compare.js / fitModel：未知 id、重复 id、少于 2 / 多于 4 个硬件、
+  batch 0/1.5/1e16（超安全整数）、seq 负数、滑动窗口负数、激活/预留负数、
+  可达比例 0 与 1.5、未知 KV 精度、无内存记录的硬件，全部抛错（测试覆盖）。
+- capacity.html：num() 对空值、非数字、非安全整数抛错；负数/越界由
+  capacity.js 校验抛错并在页内显示。planning.html：空值抛“缺少输入”，
+  非数字由 HarPlanning 抛错。以上 DOM 层行为只在代码层复核，
+  未在真实浏览器中点击验证（见复核清单第 1、2 项）。
+- 超大数：batch 1e12 是安全整数，工具接受并计算（结果超安全整数精度，
+  仅作数量级参考）；batch 1e16 被拒。fitModel 要求 batch/seq/窗口/
+  激活/预留均为安全整数。
+
+## 5. 五项检查结论
+
+### (a) 中文搜索 — 已实际验证（构建产物 + 分词器实测），结论：能用，有边界
+- MkDocs 全站搜索：mkdocs.yml 配 search lang [zh, en]；构建产物含
+  lunr tinyseg.js 与 wordcut.js；实测 tinyseg 分词（与站点所用同一分词器）：
+  “量化”→[量化]、“显存”→[显存]、“知识体系”→[知识，体系]、
+  “滑动窗口”→[滑动，窗口]、“统一内存推理”→[统一内存，推理]、
+  “注意力机制”→[注意，力机，制]（“力机”为错误切分）。
+  结论：中文搜索可用，按切分后的 token 匹配（OR 语义、按命中数排序），
+  常用二字词多保持完整，长词组被切散、无短语精确匹配；个别词切分错误。
+  未验证：在真实浏览器搜索框中逐键输入并点开结果（见复核清单第 3 项）。
+- 目录检索（catalog.html）：子串匹配，中文机制与英文相同；但硬件 0/53、
+  模型 0/30 的记录含任何中文字符（名称全为英文，如 Ascend 910B），
+  来源 187/301 含中文但多为“（索引标签）”后缀与中文标点，无主题关键词。
+  实测：“量化”“显存”“知识体系”“华为”“论文”均为 0 命中；
+  “索引标签”186 命中、“A100”2 命中。结论：目录中文检索“能用”仅限数据中
+  已有的中文子串；主题中文词搜不到是数据缺中文别名，不是检索实现 bug。
+  修复需在 catalog-index / 快照中补中文别名（不在本 lane 权限内，已列入未闭合）。
+
+### (b) 数学公式渲染 — 已实际验证：未渲染
+- mkdocs.yml 无 markdown_extensions、无 arithmatex、无 MathJax/KaTeX。
+- 构建产物 site/tools/calculators/index.html 中 $$W = P ...$$、$$KV = ...$$、
+  $$Total = ...$$ 三处原样输出为字面文本；全站构建产物中 mathjax/katex/
+  arithmatex 出现 0 次。结论：公式目前显示为 LaTeX 源码形态，未排版。
+  修复需改 mkdocs.yml（pymdownx.arithmatex + MathJax），不在本 lane 权限内，
+  已列入未闭合第 1 项与导航/配置清单。
+
+### (c) 移动端窄屏布局 — 已修复（CSS），未在真机验证
+- capacity.html：新增 @media (max-width:560px)，.grid 两列改一列。
+- planning.html：新增同断点媒体查询，label 换行、input 占满。
+- catalog.html：新增同断点媒体查询，input/select 占满。
+- compare.html / fit.html：新建时即带同断点媒体查询（grid 一列、表格字号缩小）。
+- 未验证：真实手机/窄窗口渲染（见复核清单第 4 项）。Material 主题本身响应式，
+  本轮只改了四个自写工具页的布局。
+
+### (d) 导航与页面跳转 — 已实际验证（构建产物静态检查）
+- 构建产物内链检查：3419 → 3425 条内链（新页面加入后），缺失 0 条。
+  （404.html 的 /hardware-ai-research/ 绝对路径按 Pages 子路径解析，不计为缺失。）
+- 工具中心 docs/tools/index.md 已加 compare.html / fit.html 链接，
+  构建后 site/tools/index.html 中两链接均存在。
+- mkdocs.yml 导航未加新页面（不在本 lane 权限内），见导航/配置清单。
+- 未验证：真实浏览器中点击导航/链接逐页跳转（见复核清单第 5 项）。
+
+### (e) 异常输入处理 — 见第 4 节
+- 纯函数层全部 Node 测试覆盖；DOM 层代码复核通过，未在真实浏览器点击验证。
+
+## 6. 校验结果（全部为本次实测）
+
+- node tools/browser/test_consistency.js：PASS（JS 与 Python 共享用例全过）
+- node tools/browser/test_planning.js：PASS
+- node tools/browser/test_compare.js：PASS（17 项，新增）
+- python -m unittest discover -s tools：75/75 通过（Ran 75 tests, OK）
+- mkdocs build --strict：通过，60 页（基线 58 页；+2 为新增 compare.html、
+  fit.html 静态页）。构建后已删除本地 site/。
+- 构建产物内链检查：3425 条，缺失 0 条。
+- 五个工具页内联脚本：node --check 全过；getElementById 引用与 id 定义
+  逐项核对，无缺失。新页面无 fetch/XHR、无 http(s) 链接。
+
+## 7. 未闭合事项
+
+1. 数学公式未排版：需 mkdocs.yml 加 pymdownx.arithmatex + MathJax
+   （或 KaTeX）；本 lane 无权改 mkdocs.yml。
+2. 目录中文检索缺中文别名：硬件/模型记录无中文，主题中文词 0 命中；
+   需在 catalog-index 或快照生成处补中文别名/关键词（T1 或 ChatGPT 定夺）。
+3. compare-data.js 快照新鲜度无 CI 检查：Node 测试 test_compare.js 覆盖了
+   新鲜度比对，但 tools/test_browser_consistency.py 与 .github/workflows
+   未接入 test_compare.js；建议后续把 node tools/browser/test_compare.js
+   接入 CI（需改 tools/ 或 workflow 文件，不在本 lane 权限内）。
+4. 模型权重按 params_total_b（2 位小数）估算：精确值须以权重文件头为准；
+   Llama-4/Mistral-Large 的 KV 仍未知；TPOT 下界为理论值，未实测。
+5. 共享内存硬件的可用 GPU 内存未知：fit 工具只给上限参照，不给结论；
+   需真实设备或厂商文档确认可用显存口径。
+
+## 8. 需真实浏览器复核的清单（父代理用公开镜像复核）
+
+基线 bcbe883，raw.githack 镜像或本地 mkdocs serve 均可。
+1. capacity.html：空值、负数、超大数、非数字输入是否页内报错；
+   组合计算只改权重/只改 KV 后是否重算（旧 lastW/lastK 缺陷已在 PR #5 修复，
+   本轮未改该逻辑，需复核回归）。
+2. planning.html：空值与非数字输入的报错文案；窄屏下 label 是否换行。
+3. 全站搜索框：输入“量化”“知识体系”“注意力机制”，核对命中页与排序；
+   输入英文 “KV Cache” 核对。
+4. 移动端：360px 宽下 capacity/compare/fit/planning/catalog 五页是否
+   无横向溢出、输入框可点。
+5. 导航：首页 → 工具中心 → 新链接（硬件对比、模型硬件适配）逐页跳转；
+   compare.html 选 2–4 硬件出表、fit.html 选 Qwen2.5-7B + A100 出 FITS。
+6. catalog.html：输入“索引标签”（应命中 186 条）与“量化”（应 0 条），
+   核对与本日志一致。
+
+## 9. 导航 / 配置清单（本 lane 无权改，需父代理或 ChatGPT 处理）
+
+- mkdocs.yml nav 增加：
+  - 硬件对比: tools/browser/compare.html
+  - 模型硬件适配: tools/browser/fit.html
+  （tools/index.md 内链已由本 lane 加好。）
+- mkdocs.yml 增加数学排版：markdown_extensions: [pymdownx.arithmatex] +
+  extra_javascript 引入 MathJax（或 KaTeX）；注意离线原则——工具页本身
+  不得因此引入 CDN，公式排版如用 CDN 须在治理层面定夺。
+- CI 接入 node tools/browser/test_compare.js（见未闭合第 3 项）。

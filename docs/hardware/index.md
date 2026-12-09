@@ -1,6 +1,6 @@
 # 硬件统一目录（M3 候审）
 
-53个产品身份，50个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
+53个产品身份，51个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
 
 | ID | 产品 | 容量归属 | 状态 | 来源 |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@
 | HW-0016 | Altra Q80-30 | host-memory-or-maximum-supported | candidate | SRC-0074、SRC-0075 |
 | HW-0017 | Ascend 910B | device-or-board; verify variant | existence-only | SRC-0076 |
 | HW-0018 | MLU370-S4 | device-or-board; verify variant | candidate | SRC-0077、SRC-0078、SRC-0079 |
-| HW-0019 | BR100 | device-or-board; verify variant | existence-only | SRC-0080 |
+| HW-0019 | BR100 | device-or-board; verify variant | candidate | SRC-0080、SRC-0302 |
 | HW-0020 | MTT S4000 | device-or-board; verify variant | candidate | SRC-0081 |
 | HW-0022 | 3A6000 | host-memory-or-maximum-supported | candidate | SRC-0082、SRC-0083、SRC-0084 |
 | HW-0023 | H100 PCIe 80GB | device-or-board; verify variant | candidate | SRC-0129、SRC-0127、SRC-0130、SRC-0128 |

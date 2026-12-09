@@ -66,8 +66,8 @@
     "layers": 60,
     "q_heads": 128,
     "kv_heads": 128,
-    "hidden_size": null,
-    "head_dim": null,
+    "hidden_size": 5120,
+    "head_dim": 128,
     "kv_lora_rank": 512,
     "rope_key_dim": 64,
     "max_position_embeddings": 163840,
@@ -81,7 +81,7 @@
       "SRC-0027"
     ],
     "model_card_license_label": null,
-    "note": "236B/21B 为论文报告近似值；配置 KV 头字段不用于 GQA 公式。论文公布 128K 上下文与配置位置上限不等同；缓存压缩实现需确认。",
+    "note": "236B/21B 为论文报告近似值；配置 KV 头字段不用于 GQA 公式。论文公布 128K 上下文与配置位置上限不等同；缓存压缩实现需确认。 hidden_size/head_dim 5120/128 filled 2026-12-09 from frozen models.json record (config-verified).",
     "checked_on": "2026-12-08",
     "evidence": "E2",
     "status": "M3-candidate"

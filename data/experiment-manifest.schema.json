@@ -1,0 +1,584 @@
+{
+  "$defs": {
+    "archived_file": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "bench_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "avg_ts",
+        "avg_ns",
+        "samples_ns",
+        "samples_stats"
+      ],
+      "properties": {
+        "avg_ts": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "avg_ns": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stddev_ns": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        },
+        "samples_ns": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "samples_stats": {
+          "type": "object",
+          "required": [
+            "n",
+            "mean_ns",
+            "stddev_ns",
+            "stddev_over_mean",
+            "min_ns",
+            "max_ns"
+          ],
+          "properties": {
+            "n": {
+              "const": 5
+            },
+            "mean_ns": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stddev_ns": {
+              "type": "number",
+              "minimum": 0
+            },
+            "stddev_over_mean": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min_ns": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_ns": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "samples_stddev_over_mean": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$id": "https://github.com/fangxu-labs/hardware-ai-research/data/experiment-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "performance_file": {
+            "type": "null"
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "exit_code": {
+            "const": 0
+          },
+          "performance_file": {
+            "const": "performance.json"
+          },
+          "results": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "results"
+        ]
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "ngl_actual_source": {
+            "const": "stderr-log"
+          }
+        },
+        "required": [
+          "ngl_actual_source"
+        ]
+      },
+      "if": {
+        "properties": {
+          "ngl_actual": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "ngl_actual"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ngl_actual_unverified_reason": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ngl_actual_unverified_reason"
+        ]
+      }
+    }
+  ],
+  "description": "Manifest written by scripts/experiments/dgx-spark-001/run_bench_v2.py for one EXP-001 v2 bench run (manifest version 2). A manifest is valid only when every field the protocol requires is present; a failed run carries status 'failed' plus a reason and no results, never estimates or filled-in values. See docs/research/experiment-dgx-spark-001.md and docs/research/experiment-standards.md.",
+  "properties": {
+    "command": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
+    "command_string": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        }
+      ]
+    },
+    "duration_seconds": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "environment": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "help_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              ]
+            },
+            "llama_bench": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "machine": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "os": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "python": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "os",
+            "machine",
+            "python",
+            "llama_bench",
+            "help_sha256"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "finished_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "manifest_version": {
+      "const": 2
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "filename": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "magic_ok": {
+              "type": "boolean"
+            },
+            "quant": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "shards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "bytes": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "filename": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "quant": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename",
+                  "bytes",
+                  "sha256",
+                  "quant"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "filename",
+            "bytes",
+            "sha256",
+            "quant",
+            "magic_ok",
+            "shards"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ngl_actual": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minimum": 0,
+          "type": "integer"
+        }
+      ]
+    },
+    "ngl_actual_source": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "const": "stderr-log"
+        }
+      ]
+    },
+    "ngl_actual_unverified_reason": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        }
+      ]
+    },
+    "ngl_requested": {
+      "type": "integer"
+    },
+    "operator": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "performance_file": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "const": "performance.json"
+        }
+      ]
+    },
+    "precheck": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "verdict": {
+              "enum": [
+                "pass",
+                "warn",
+                "blocked"
+              ]
+            },
+            "version": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "file",
+            "sha256",
+            "verdict",
+            "version"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "protocol": {
+      "const": "EXP-001 v2"
+    },
+    "raw_output": {
+      "$ref": "#/$defs/archived_file"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        }
+      ]
+    },
+    "results": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "apparent_note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "apparent_weight_throughput_gb_s": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "engine": {
+              "properties": {
+                "build_commit": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "model_n_params": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "n_gpu_layers_requested": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "build_commit",
+                "n_gpu_layers_requested",
+                "model_n_params"
+              ],
+              "type": "object"
+            },
+            "pp": {
+              "$ref": "#/$defs/bench_row"
+            },
+            "tg": {
+              "$ref": "#/$defs/bench_row"
+            },
+            "total_throughput_tokens_per_s": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "tpot_ms_per_token": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "pp",
+            "tg",
+            "tpot_ms_per_token",
+            "total_throughput_tokens_per_s",
+            "apparent_weight_throughput_gb_s",
+            "apparent_note",
+            "engine"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "started_utc": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "stderr_log": {
+      "$ref": "#/$defs/archived_file"
+    },
+    "tool": {
+      "const": "run_bench_v2"
+    }
+  },
+  "required": [
+    "tool",
+    "manifest_version",
+    "protocol",
+    "started_utc",
+    "finished_utc",
+    "duration_seconds",
+    "status",
+    "reason",
+    "operator",
+    "command",
+    "command_string",
+    "exit_code",
+    "ngl_requested",
+    "ngl_actual",
+    "ngl_actual_source",
+    "ngl_actual_unverified_reason",
+    "precheck",
+    "environment",
+    "model",
+    "results",
+    "raw_output",
+    "stderr_log",
+    "performance_file"
+  ],
+  "title": "EXP-001 v2 run manifest",
+  "type": "object"
+}

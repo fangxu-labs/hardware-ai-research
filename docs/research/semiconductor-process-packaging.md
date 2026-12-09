@@ -7,7 +7,7 @@
 - TSMC，《Smartphones Platform – Advanced Technologies》，tsmc.com（页面更新 2026-07-14，2026-12-08 阅读）：2nm（N2）为纳米片（nanosheet）晶体管技术；3nm（N3）用 N3 FINFLEX 方法，在单颗 die 上兼顾高性能与高能效并最大化晶体管密度；N3E 为优化版 3nm，相对 N5 速度提升约 20%、功耗降低逾 30%、逻辑密度提升约 1.6 倍；N3 于 2022 年开始量产；N2P 相对 N3E 性能提升约 18%、功耗降低约 36%、密度提升约 20%；N4P 相对 N5 性能提升 11%。
 - Samsung Electronics，《Samsung Begins Chip Production Using 3nm Process Technology With GAA Architecture》，Samsung Global Newsroom（2022-06-30，2026-12-08 阅读）：三星开始量产应用 GAA（Gate-All-Around）晶体管架构的 3nm 工艺；MBCFET（Multi-Bridge-Channel FET）为三星首次实装的 GAA 技术，以纳米片（nanosheet）加宽沟道提升性能与能效；相对 5nm，第一代 3nm 功耗降低至多 45%、性能提升 23%、面积缩小 16%，第二代功耗降低至多 50%、性能提升 30%、面积缩小 35%。
 - Intel，《PowerVia Test Shows Industry-Leading Performance》，Intel Newsroom（2023-06-05，2026-12-08 阅读）：PowerVia 为背面供电技术，属 Intel 20A 工艺节点，产品化测试芯片实现逾 90% 的单元利用率（cell utilization）；PowerVia 先在独立测试节点上调试，再与 RibbonFET 集成进 Intel 20A。
-- Intel，《Intel Innovation 2023: Day 1 Keynote Live Blog》，Intel Newsroom（2023-09-19，2026-12-08 阅读，文中检索核对）：Intel 20A 将是首个同时包含 PowerVia 背面供电与新 GAA 晶体管设计 RibbonFET 的工艺节点；Intel 18A 沿用 PowerVia 与 RibbonFET。
+- Intel，《Intel Innovation 2023: Day 1 Keynote Live Blog》，Intel Newsroom（2023-09-19，2026-12-08 阅读，文中检索核对）：按 2023 年规划，Intel 20A 将是首个同时包含 PowerVia 背面供电与新 GAA 晶体管设计 RibbonFET 的工艺节点；Intel 18A 沿用 PowerVia 与 RibbonFET。时效注：20A 后已取消产品化，18A 成为首个量产集成两者的节点（20A 的 RibbonFET + PowerVia 集成经验用于 18A）。
 - TSMC，《HPC Platform – TSMC 3DFabric》，tsmc.com（页面更新 2026-07-14，2026-12-08 阅读）：3DFabric 覆盖前端到后端、从同质到异质集成的方案；前端 3D 堆叠为 TSMC-SoIC，支持相似与不同 die 的堆叠，提高芯片间互连密度、缩小尺寸；后端 CoWoS 先进封装服务为 TSMC 专有的 chip-last on interposer 工艺，家族含 CoWoS-S、CoWoS-L、CoWoS-R 三种；2025 年完成 5.5 倍掩模/光罩（mask/reticle）尺寸 interposer 的 CoWoS 方案认证，将于 2026 年量产；将扩大 CoWoS 组合，以更大 interposer 容纳更先进节点与更多 HBM，换取更大算力与带宽。
 - UCIe Consortium，《UCIe Consortium Advances from Chiplet Connectivity to System-Level Integration with UCIe 4.0 Specification》，uciexpress.org（2026-11-12，2026-12-08 阅读）：UCIe 4.0 规范发布；标准化片上内存链路（UCIe.mem）数据效率最高 93.75%、die-edge 带宽密度约 2.5 TB/s/mm；可选的功耗优化链路在 64 GT/s 下能效提升 30–80%；UCIe 联盟成员逾 150 家公司；4.0 规范向后兼容全部此前版本。
 
@@ -68,7 +68,7 @@ python3 tools/capacity.py weights --params 70000000000 --dtype int4
 
 - TSMC N3E 相对 N5：速度提升约 20%、功耗降低逾 30%、逻辑密度提升约 1.6 倍；N2P 相对 N3E：性能提升约 18%、功耗降低约 36%、密度提升约 20%。
 - 三星第一代 3nm 相对 5nm：功耗降低至多 45%、性能提升 23%、面积缩小 16%；第二代：功耗降低至多 50%、性能提升 30%、面积缩小 35%。
-- Intel PowerVia：产品化测试芯片单元利用率逾 90%；Intel 20A 为首个同时集成 PowerVia 与 RibbonFET 的节点。
+- Intel PowerVia：产品化测试芯片单元利用率逾 90%；按 2023 年规划，Intel 20A 为首个同时集成 PowerVia 与 RibbonFET 的节点（20A 后取消产品化，18A 成为首个量产集成两者的节点）。
 
 结论：三组数字的基线各不相同（N5、5nm、测试芯片），彼此不可直接比较大小；“提升 20%”与“提升 23%”分属两家公司的不同基线，写成排行榜是错误的。背面供电（PowerVia）与 GAA（RibbonFET）是同一节点的两项独立技术：前者把供电移到背面、释放正面布线，后者换晶体管结构；一颗芯片可以只用其中一项。
 

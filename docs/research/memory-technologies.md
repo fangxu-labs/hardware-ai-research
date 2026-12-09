@@ -52,7 +52,7 @@ python3 tools/capacity.py weights --params 7000000000 --dtype bf16
 # {"bytes": 14000000000, "GB": 14.0, ...}
 python3 tools/capacity.py weights --params 70000000000 --dtype fp8
 # {"bytes": 70000000000, "GB": 70.0, ...}
-PYTHONPATH=tools python3 /tmp/muse004-selector.py   # 内含 S1 与 S3 两个用例
+python3 -c "import sys; sys.path.insert(0, 'tools'); from capacity import WeightSpec, KVSpec; from selector import GPUCandidate, Workload, evaluate; c = GPUCandidate(name='DGX-Spark', peak_tflops=500.0, bandwidth_tbps=0.273, vram_bytes=128_000_000_000, price_per_hour_usd=0.0); w = Workload(weight=WeightSpec(params=7_000_000_000, dtype='bf16'), kv=KVSpec(layers=28, family='gqa', kv_heads=4, q_heads=28, head_dim=128, dtype='bf16'), batch=1, seq_len=4096, slo_tpot_ms=50.0); print(evaluate(c, w)['verdict'])"   # SLO 50 ms 判 INFEASIBLE--bound（51.28/73.26 ms）；SLO 改为 60.0 时判 UNDECIDABLE
 ```
 
 7B BF16 权重 14 GB。在 DGX Spark（273 GB/s）上，单序列解码 TPOT 带宽下界为 14 GB ÷ 273 GB/s = 51.28 ms/token；选择器在 SLO 50 ms 时判 INFEASIBLE--bound（下界 51.28 ms 已超 SLO），SLO 60 ms 时判 UNDECIDABLE（峰值 51.28 ms 通过、0.7 可达带宽下 73.26 ms 不通过）。同一模型 FP8（7 GB）在 H100 SXM（3.35 TB/s）上为 2.09 ms/token。带宽差 12.3 倍，时延下界同比例差 12.3 倍——这就是简化带宽模型中的一个重要选型杠杆。
