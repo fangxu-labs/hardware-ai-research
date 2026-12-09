@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fangxu candidate exchange record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "status",
+    "commit",
+    "path",
+    "file_sha256",
+    "citation_url",
+    "text",
+    "source_policy",
+    "source_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "passage",
+        "hardware",
+        "models",
+        "source"
+      ]
+    },
+    "status": {
+      "const": "candidate-unreviewed"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "citation_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/fangxu-labs/hardware-ai-research/blob/"
+    },
+    "text": {
+      "type": "string"
+    },
+    "source_policy": {
+      "const": "retain-original-source-terms; link-only for third-party sources"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-[0-9]+$"
+      },
+      "uniqueItems": true
+    },
+    "heading": {
+      "type": "string"
+    },
+    "line_start": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "line_end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "section_char_offset": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

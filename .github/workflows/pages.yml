@@ -28,6 +28,8 @@ jobs:
       - run: python -m unittest discover -s tools -v
       - run: node tools/browser/test_consistency.js
       - run: node tools/browser/test_planning.js
+      - run: node tools/browser/test_compare.js
+      - run: python scripts/check_license_evidence.py
       - run: python scripts/check_completion_assets.py
       - run: python scripts/check_catalog_snapshot.py
       - run: python scripts/maintenance_report.py > maintenance-report.json

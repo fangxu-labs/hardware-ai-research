@@ -1,0 +1,2715 @@
+{
+  "baseline": "bcbe883ea98b3ea1d8af50092480f669ad9ff50b",
+  "scope": "Full baseline inventory triage; no license status upgraded; preserve link-only.",
+  "records": [
+    {
+      "source_id": "SRC-0001",
+      "category": "publisher-asset",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0002",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0003",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0004",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0005",
+      "category": "model-card-or-other",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0006",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0007",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0008",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0009",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0010",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0011",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0012",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0013",
+      "category": "publisher-asset",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0014",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0015",
+      "category": "publisher-asset",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0016",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0017",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0018",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0019",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0020",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0021",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0022",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0023",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0024",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0025",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0026",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0027",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0028",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0029",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0030",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0031",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0032",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0033",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0034",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0035",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0036",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0037",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0038",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0039",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0040",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0041",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://developer.nvidia.com/legal/terms",
+      "next_review": "check applicable developer terms and specific asset license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0042",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0043",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0044",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0045",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0046",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0047",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0048",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0049",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0050",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0051",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0052",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0053",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0054",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0055",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0056",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0057",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0058",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0059",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0060",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0061",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0062",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0063",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0064",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0065",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0066",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0067",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0068",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "replace signed expiring distribution URL with canonical publisher link; preserve history; verify asset terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0069",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0070",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0071",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0072",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0073",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0074",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0075",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0076",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0077",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0078",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0079",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0080",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0081",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0082",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0083",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0084",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0085",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0086",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0087",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0088",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0089",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0090",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0091",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0092",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0093",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0094",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0095",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0096",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0097",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0098",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0099",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0100",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0101",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0102",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0103",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0104",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0105",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0106",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0107",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0108",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0109",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0110",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0111",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0112",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0113",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0114",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0115",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0116",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0117",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0118",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0119",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0120",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0121",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0122",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0123",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0124",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0125",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0126",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0127",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://developer.nvidia.com/legal/terms",
+      "next_review": "check applicable developer terms and specific asset license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0128",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0129",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0130",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0131",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0132",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0133",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0134",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0135",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0136",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0137",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0138",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0139",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0140",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0141",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://developer.nvidia.com/legal/terms",
+      "next_review": "check applicable developer terms and specific asset license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0142",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://developer.nvidia.com/legal/terms",
+      "next_review": "check applicable developer terms and specific asset license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0143",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0144",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0145",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0146",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0147",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0148",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0149",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0150",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0151",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0152",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://www.amd.com/en/legal/copyright.html",
+      "next_review": "check applicable AMD subsite and specific asset exceptions",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0153",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0154",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0155",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0156",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0157",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0158",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0159",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0160",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0161",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0162",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0163",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0164",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0165",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0166",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0167",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0168",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0169",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0170",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0171",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0172",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0173",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0174",
+      "category": "document-pdf",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check publisher and document-specific notices",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0175",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0176",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0177",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0178",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0179",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0180",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0181",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0182",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0183",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0184",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0185",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0186",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0187",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0188",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0189",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0190",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0191",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0192",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0193",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0194",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0195",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0196",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0197",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0198",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0199",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0200",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0201",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0202",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0203",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0204",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0205",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0206",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0207",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0208",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0209",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0210",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0211",
+      "category": "license-text",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0212",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0213",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0214",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0215",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0216",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0217",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0218",
+      "category": "license-text",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0219",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0220",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0221",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0222",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0223",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0224",
+      "category": "license-text",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0225",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0226",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0227",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0228",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0229",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0230",
+      "category": "model-card-or-other",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0231",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0232",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0233",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0234",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0235",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0236",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0237",
+      "category": "publisher-asset",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0238",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0239",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0240",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0241",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0242",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0243",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0244",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0245",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0246",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0247",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0248",
+      "category": "repository-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "check exact file revision, repository and file-specific license",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0249",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0250",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0251",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0252",
+      "category": "license-text",
+      "registry_license_status": "publisher-policy-identified",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0253",
+      "category": "model-config",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0254",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0255",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0256",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0257",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0258",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0259",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0260",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0261",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0262",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0263",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0264",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0265",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0266",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0267",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0268",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0269",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0270",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0271",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0272",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0273",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0274",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0275",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0276",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0277",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0278",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0279",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0280",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0281",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0282",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0283",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0284",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0285",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0286",
+      "category": "model-api-metadata",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0287",
+      "category": "model-index",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "distinguish asset type from model weights license; verify exact revision and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0288",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0289",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0290",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0291",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0292",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0293",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0294",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0295",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": "https://info.arxiv.org/help/license/index.html",
+      "next_review": "check exact paper version license and third-party figures; platform license is not article permission",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0296",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0297",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0298",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0299",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0300",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0301",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    }
+  ]
+}
