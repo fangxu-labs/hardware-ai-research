@@ -1,8 +1,27 @@
-name: Discover review-only software releases
+name: Discover review-only public metadata
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: "Discovery channel (manual, one request for arXiv/HF)"
+        type: choice
+        options: [releases, arxiv, hf]
+        default: releases
+      topic:
+        description: "arXiv topic"
+        type: choice
+        options: [network, architecture, models]
+        default: network
+      organization:
+        description: "HF public organization"
+        type: choice
+        options: [Qwen, deepseek-ai, mistralai, google, microsoft]
+        default: Qwen
 permissions:
   contents: read
+concurrency:
+  group: public-metadata-discovery
+  cancel-in-progress: false
 jobs:
   discover:
     if: github.event.repository.visibility == 'public'
@@ -13,4 +32,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/discover_releases.py --live
+      - name: Discover releases
+        if: inputs.channel == 'releases'
+        run: python scripts/discover_releases.py --live
+      - name: Discover paper or model metadata
+        if: inputs.channel != 'releases'
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          TOPIC: ${{ inputs.topic }}
+          ORGANIZATION: ${{ inputs.organization }}
+        run: python scripts/discover_research.py --live --channel "$CHANNEL" --topic "$TOPIC" --org "$ORGANIZATION"
