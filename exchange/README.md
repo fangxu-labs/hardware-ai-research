@@ -9,6 +9,8 @@
 python scripts/knowledge_exchange.py export --ref HEAD --output /tmp/har-candidate.zip --accept-candidate
 python scripts/knowledge_exchange.py verify /tmp/har-candidate.zip
 python scripts/knowledge_exchange.py query /tmp/har-candidate.zip --text "KV Cache" --limit 5 --max-chars 12000
+python scripts/knowledge_exchange.py lookup /tmp/har-candidate.zip --id HW-NVIDIA-DGX-SPARK
+python scripts/knowledge_exchange.py lookup /tmp/har-candidate.zip --id SRC-0028
 ```
 
 Windows 可用任意不存在的输出路径，例如 `.\har-candidate.zip`；同一提交与同一工具版本的输出确定性一致，不覆盖已有文件。查询结果 JSON 含固定提交、文件路径、章节行号、SHA256 和原文，适合人工复制给 ChatGPT、Muse、Gemini 或本地模型。先核验包，后检索；不把候审内容作为已验证事实。关键词匹配不是语义检索；找不到内容就返回空结果。
@@ -22,3 +24,5 @@ Windows 可用任意不存在的输出路径，例如 `.\har-candidate.zip`；�
 
 ## 后续集成
 Muse 完成交付后仅需扩充人工审核清单，重建同一提交的知识包并验收；不要求改变 Muse 教材或数据库结构。公开发布须由项目所有者单独批准，届时应建立经审核的发布清单（本模块不提供自动将候审升为正式的功能）。
+
+结构化 lookup 以统一目录 ID 返回原始观察及关联来源记录（保留原始许可状态），不自动解决互相矛盾的规格或推断实际性能。未知 ID 返回 null。当前接口为离线命令行 JSON，不是 HTTP API。

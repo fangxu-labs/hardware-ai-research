@@ -64,3 +64,20 @@ class ExchangeTests(unittest.TestCase):
         self.assertIn("sources/registry.json",files)
         self.assertIn("data/catalog-index.json",files)
         self.assertNotIn("docs/review/MUSE-005-review.md",files)
+
+    def test_real_export_lookup_and_retrieval(self):
+        a=self.root/"real.zip"
+        result=m.export_pack("HEAD",a)
+        self.assertGreaterEqual(result["files"],40)
+        meta,files=m.read_pack(a)
+        idx=json.loads(files["data/catalog-index.json"])
+        for row in (idx["hardware"][0],idx["models"][0]):
+            hit=m.lookup_pack(a,row["id"])
+            self.assertEqual(hit["record"]["id"],row["id"])
+            self.assertEqual(len(hit["observations"]),len(row["observations"]))
+            self.assertEqual({x["id"] for x in hit["sources"]},set(row["source_ids"]))
+        src=m.lookup_pack(a,"SRC-0028")
+        self.assertEqual(src["record"]["id"],"SRC-0028")
+        self.assertIsNone(m.lookup_pack(a,"HW-DOES-NOT-EXIST")["record"])
+        self.assertTrue(m.query_pack(a,"KV Cache")["passages"])
+        self.assertEqual(meta["commit"],result["commit"])

@@ -169,18 +169,49 @@ def query_pack(path, text, limit=5, max_chars=12000):
     return {"commit":m["commit"],"status":STATUS,"query":text,"matches":len(rows),"passages":rows,
             "note":"Keyword retrieval only; candidate evidence, no factual or commercial clearance. Check original sources."}
 
+def lookup_pack(path, identifier):
+    """Resolve canonical identities to original observations and source records without inference."""
+    if not isinstance(identifier,str) or not re.fullmatch(r"(?:HW|MDL|SRC)-[A-Z0-9._-]{1,100}",identifier):
+        raise ValueError("invalid identifier")
+    m,files=read_pack(path)
+    sources=json.loads(files["sources/registry.json"])
+    index=json.loads(files["data/catalog-index.json"])
+    source_map={x["id"]:x for x in sources}
+    if identifier.startswith("SRC-"):
+        record=source_map.get(identifier)
+        return {"commit":m["commit"],"status":STATUS,"record":record,"note":"Original source record; access does not imply permission."}
+    group="hardware" if identifier.startswith("HW-") else "models"
+    record=next((x for x in index[group] if x["id"]==identifier),None)
+    if record is None:
+        return {"commit":m["commit"],"status":STATUS,"record":None}
+    observations=[]
+    for o in record["observations"]:
+        name=validate_path(o["file"])
+        if not name.endswith(".json") or name not in files:
+            raise ValueError("missing observation dataset")
+        rows=json.loads(files[name])
+        raw=next((x for x in rows if x["id"]==o["id"]),None)
+        if raw is None:
+            raise ValueError("missing original observation")
+        observations.append({"path":name,"sha256":sha(files[name]),"record":raw})
+    refs=[source_map[x] for x in record["source_ids"]]
+    return {"commit":m["commit"],"status":STATUS,"record":record,"observations":observations,"sources":refs,
+            "note":"Independent observations may disagree; no automatic reconciliation or factual approval."}
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     sp=ap.add_subparsers(dest="command",required=True)
     e=sp.add_parser("export");e.add_argument("--ref",required=True);e.add_argument("--output",required=True);e.add_argument("--accept-candidate",action="store_true",required=True)
     v=sp.add_parser("verify");v.add_argument("archive")
     q=sp.add_parser("query");q.add_argument("archive");q.add_argument("--text",required=True);q.add_argument("--limit",type=int,default=5);q.add_argument("--max-chars",type=int,default=12000)
+    l=sp.add_parser("lookup");l.add_argument("archive");l.add_argument("--id",required=True)
     a=ap.parse_args()
     try:
         if a.command=="export":
             result=export_pack(a.ref,a.output)
         elif a.command=="verify":
             m,files=read_pack(a.archive);result={"commit":m["commit"],"status":m["status"],"files":len(files),"integrity":"pass","authenticity":"not-verified"}
+        elif a.command=="lookup":result=lookup_pack(a.archive,a.id)
         else:result=query_pack(a.archive,a.text,a.limit,a.max_chars)
     except (ValueError,KeyError,TypeError,OSError,subprocess.CalledProcessError,zipfile.BadZipFile) as exc:
         ap.exit(2,"ERROR: "+str(exc)+"\n")
