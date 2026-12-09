@@ -51,3 +51,10 @@
   技术原理见 [计算生态](../research/compute-ecosystems.md) 与
   [推理引擎](../research/inference-engines.md)。
 - 本库不承诺任何方案的实际效果；PoC 验收不通过时不得进入采购。
+
+
+## 新增企业实施方案
+
+- [SOL-0004 私有知识问答与权限验证](sol-0004-private-rag.md)
+- [SOL-0005 异构平台迁移与替代](sol-0005-platform-migration.md)
+- [SOL-0006 AI平台运维与故障治理](sol-0006-ai-operations.md)

@@ -113,6 +113,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/industry/professional-services.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/industry/software-ecosystem.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -199,6 +204,11 @@
     },
     {
       "path": "docs/research/experiment-dgx-spark-001.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/experiment-portfolio.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -354,6 +364,21 @@
     },
     {
       "path": "docs/solutions/sol-0003-build-vs-buy.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0004-private-rag.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0005-platform-migration.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/solutions/sol-0006-ai-operations.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },

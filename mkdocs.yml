@@ -28,6 +28,9 @@ nav:
       - SOL-0001 内部知识问答: solutions/sol-0001-internal-qa.md
       - SOL-0002 多设备分片: solutions/sol-0002-multi-device.md
       - SOL-0003 三年成本决策: solutions/sol-0003-build-vs-buy.md
+      - SOL-0004 私有知识问答: solutions/sol-0004-private-rag.md
+      - SOL-0005 异构平台迁移: solutions/sol-0005-platform-migration.md
+      - SOL-0006 AI平台运维: solutions/sol-0006-ai-operations.md
   - 产业与商业:
       - 产业研究: industry/index.md
       - 全球厂商研究: industry/vendors.md
@@ -36,10 +39,12 @@ nav:
       - 软件生态: industry/software-ecosystem.md
       - 可核验的价格资料: industry/pricing.md
       - 采购工作表: industry/procurement.md
+      - 专业服务产品: industry/professional-services.md
   - 创新与社区:
       - 社区总纲: community/index.md
       - 贡献流程: community/contribution.md
       - 知识纠错机制: community/correction.md
+      - 创新准入研究: community/innovation-admission.md
   - 整体建设与缺口: progress.md
   - 全球资料: sources.md
   - 硬件统一目录: hardware/index.md
@@ -80,6 +85,7 @@ nav:
   - 计算技术历史与演进: research/computing-evolution.md
   - 网络传输与集群通信: research/network-transport.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
+  - 实验专题组合: research/experiment-portfolio.md
   - 实验标准与数据结构: research/experiment-standards.md
   - 可复现实验规范: research/reproducibility-guide.md
   - 技术反例: research/counterexample-decode.md
