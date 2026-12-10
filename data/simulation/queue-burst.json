@@ -1,0 +1,46 @@
+{
+  "evidence_type": "synthetic-input",
+  "description": "Designed burst; not observed requests.",
+  "requests": [
+    {
+      "id": "S0",
+      "arrival_s": 0,
+      "service_s": 1
+    },
+    {
+      "id": "S1",
+      "arrival_s": 0,
+      "service_s": 1
+    },
+    {
+      "id": "S2",
+      "arrival_s": 0,
+      "service_s": 1
+    },
+    {
+      "id": "S3",
+      "arrival_s": 0,
+      "service_s": 1
+    },
+    {
+      "id": "S4",
+      "arrival_s": 2,
+      "service_s": 1
+    },
+    {
+      "id": "S5",
+      "arrival_s": 2,
+      "service_s": 1
+    },
+    {
+      "id": "S6",
+      "arrival_s": 2,
+      "service_s": 1
+    },
+    {
+      "id": "S7",
+      "arrival_s": 2,
+      "service_s": 1
+    }
+  ]
+}

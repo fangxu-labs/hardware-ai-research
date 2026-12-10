@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "status": "candidate; no deployment clearance",
+  "records": [
+    {
+      "id": "MOD-0001",
+      "name": "openai/whisper-large-v3",
+      "task": "automatic-speech-recognition",
+      "input": "audio",
+      "output": "text",
+      "source_id": "SRC-0386",
+      "evaluation": "WER/CER、实时因子、语言和噪声条件",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "config_status": "revision-located",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10",
+      "revision_source_id": "SRC-0395",
+      "license_evidence_id": null,
+      "additional_source_ids": [
+        "SRC-0395"
+      ],
+      "config_observation": null,
+      "access_observation": "public metadata; fixed config inaccessible in this review"
+    },
+    {
+      "id": "MOD-0002",
+      "name": "google/siglip-base-patch16-224",
+      "task": "image-text-representation",
+      "input": "image+text",
+      "output": "embedding/scores",
+      "source_id": "SRC-0387",
+      "evaluation": "检索Recall@K、零样本准确率、图像预处理",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "config_status": "pinned-config-observed",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10",
+      "revision_source_id": "SRC-0396",
+      "license_evidence_id": null,
+      "additional_source_ids": [
+        "SRC-0396"
+      ],
+      "config_observation": {
+        "architecture": "SiglipModel",
+        "text_hidden_size": 768,
+        "text_intermediate_size": 3072,
+        "text_attention_heads": 12,
+        "text_vocab_size": 32000,
+        "vision_patch_size": 16,
+        "config_dtype": "float32"
+      },
+      "access_observation": "fixed config visible; weight dtype and full component license unverified"
+    },
+    {
+      "id": "MOD-0003",
+      "name": "black-forest-labs/FLUX.1-schnell",
+      "task": "text-to-image",
+      "input": "text",
+      "output": "image",
+      "source_id": "SRC-0388",
+      "evaluation": "固定分辨率、采样步数、种子、质量与显存峰值",
+      "revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "config_status": "revision-located",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10",
+      "revision_source_id": "SRC-0397",
+      "license_evidence_id": null,
+      "additional_source_ids": [
+        "SRC-0397"
+      ],
+      "config_observation": null,
+      "access_observation": "public metadata; gated=auto; fixed model_index not retrieved; no gate bypass"
+    },
+    {
+      "id": "MOD-0004",
+      "name": "Wan-AI/Wan2.1-T2V-1.3B",
+      "task": "text-to-video",
+      "input": "text",
+      "output": "video",
+      "source_id": "SRC-0389",
+      "evaluation": "固定帧数、尺寸、帧率、采样步数、质量与生成耗时",
+      "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "config_status": "pinned-config-observed",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10",
+      "revision_source_id": "SRC-0398",
+      "license_evidence_id": "SRC-0399",
+      "additional_source_ids": [
+        "SRC-0398",
+        "SRC-0399"
+      ],
+      "config_observation": {
+        "architecture": "WanModel",
+        "dim": 1536,
+        "ffn_dim": 8960,
+        "num_heads": 12,
+        "num_layers": 30,
+        "in_dim": 16,
+        "out_dim": 16,
+        "text_len": 512
+      },
+      "access_observation": "fixed config and license file visible; dependency licenses, weights, actual runtime unverified"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "avg_ns": 70285660,
+    "avg_ts": 7285.676949,
+    "build_commit": "8cf427ff",
+    "model_filename": "models/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "model_n_params": 7615616512,
+    "model_size": 4677120000,
+    "n_gen": 0,
+    "n_gpu_layers": -1,
+    "n_prompt": 512,
+    "samples_ns": [
+      74601900,
+      71632900,
+      71745200,
+      71952700,
+      70745500
+    ],
+    "test_time": "2025-04-24T11:57:09Z"
+  },
+  {
+    "avg_ts": 119.915244,
+    "build_commit": "8cf427ff",
+    "model_filename": "models/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "model_n_params": 7615616512,
+    "model_size": 4677120000,
+    "n_gen": 128,
+    "n_gpu_layers": -1,
+    "n_prompt": 0,
+    "samples_ns": [
+      1069000000,
+      1065000000,
+      1068000000,
+      1066000000,
+      1069000000
+    ],
+    "test_time": "2025-04-24T11:57:10Z"
+  }
+]

@@ -2,25 +2,115 @@ site_name: 方序｜硬件与 AI 技术研究中心
 site_url: https://fangxu-labs.github.io/hardware-ai-research/
 site_author: 方序 Fangxu Labs
 copyright: 原创文档 CC BY-SA 4.0；原创代码 Apache-2.0；第三方权利保留。品牌不在开放许可范围。
-repo_url: https://github.com/fangxu-labs/hardware-ai-research
-repo_name: fangxu-labs/hardware-ai-research
+# 仓库链接保留为手动访问入口；不启用主题的仓库统计自动请求。
 theme:
   name: material
   language: zh
+  font: false
 plugins:
   - search:
       lang: [zh, en]
 nav:
   - 首页: index.md
-  - 知识体系: knowledge/index.md
-  - 学习路径: academy/index.md
+  - 知识体系:
+      - 知识总图: knowledge/index.md
+      - 分层知识点: knowledge/topics.md
+  - 学习学院:
+      - 学习路线: academy/index.md
+      - 零基础: academy/foundation.md
+      - IT运维: academy/operations.md
+      - AI工程: academy/ai-engineering.md
+      - 算力架构: academy/architecture.md
+      - 技术售前: academy/presales.md
+      - 研究人员: academy/researcher.md
+      - 企业管理: academy/management.md
+      - 学习学院验收评估: academy/assessment.md
+      - 综合考核项目: academy/capstone-labs.md
+      - 专项专业课程与实验: academy/specialist-courses.md
+  - 企业方案:
+      - 方案总纲: solutions/index.md
+      - SOL-0001 内部知识问答: solutions/sol-0001-internal-qa.md
+      - SOL-0002 多设备分片: solutions/sol-0002-multi-device.md
+      - SOL-0003 三年成本决策: solutions/sol-0003-build-vs-buy.md
+      - SOL-0004 私有知识问答: solutions/sol-0004-private-rag.md
+      - SOL-0005 异构平台迁移: solutions/sol-0005-platform-migration.md
+      - SOL-0006 AI平台运维: solutions/sol-0006-ai-operations.md
+  - 产业与商业:
+      - 产业研究: industry/index.md
+      - 全球厂商研究: industry/vendors.md
+      - 产业链与供应链: industry/supply-chain.md
+      - 产品生命周期: industry/lifecycle.md
+      - 软件生态: industry/software-ecosystem.md
+      - 可核验的价格资料: industry/pricing.md
+      - 采购工作表: industry/procurement.md
+      - 专业服务产品: industry/professional-services.md
+      - 专业服务交付工作包: industry/service-delivery-kit.md
+  - 创新与社区:
+      - 社区总纲: community/index.md
+      - 贡献流程: community/contribution.md
+      - 知识纠错机制: community/correction.md
+      - 创新准入研究: community/innovation-admission.md
+  - 整体建设与缺口: progress.md
   - 全球资料: sources.md
+  - 硬件统一目录: hardware/index.md
+  - 企业基础设施目录: hardware/infrastructure.md
+  - 模型统一目录: models/index.md
+  - 非纯文本模型目录: models/modalities.md
+  - 模型容量预算: research/model-fit-baseline.md
+  - CPU 内存与 NUMA: research/cpu-numa.md
   - 研究课题: research/roofline.md
   - 模型量化: research/quantization.md
   - 注意力与 KV Cache: research/attention-kv.md
   - 统一内存推理: research/unified-memory-inference.md
   - 实验 EXP-001: research/experiment-dgx-spark-001.md
   - 创新课题：带宽感知准入: research/innovation-unified-memory-scheduling.md
+  - 创新方向：时延流量分解: research/innovation-measurement-gap.md
+  - 硬件产品数据库: research/hardware-database.md
+  - 模型版本数据库: research/model-database.md
+  - GPU 微架构: research/gpu-microarchitecture.md
+  - 内存技术与带宽: research/memory-technologies.md
+  - Dense 与 MoE: research/dense-vs-moe.md
+  - 高速互联: research/interconnects.md
+  - Prefill 与 Decode: research/prefill-decode-batching.md
+  - CPU 指令集与微架构: research/cpu-instruction-sets.md
+  - 半导体制程与先进封装: research/semiconductor-process-packaging.md
+  - CUDA、ROCm、CANN 计算生态: research/compute-ecosystems.md
+  - Transformer 计算与源码分析: research/transformer-computation-source.md
+  - 大模型预训练与分布式训练: research/pretraining-distributed.md
+  - SFT、LoRA、QLoRA 与强化学习: research/finetuning-rl.md
+  - TP、PP、DP、EP 与集群通信: research/parallelism-communication.md
+  - 主流推理引擎架构: research/inference-engines.md
+  - 企业算力选型与 TCO: research/enterprise-selection-tco.md
+  - 基础数学: research/math-foundations.md
+  - 计算机体系结构: research/computer-architecture.md
+  - 操作系统: research/operating-systems.md
+  - 存储系统: research/storage-systems.md
+  - 服务器与数据中心: research/servers-datacenters.md
+  - AI 安全: research/ai-safety.md
+  - RAG 检索增强生成: research/retrieval-augmented-generation.md
+  - Agent 智能体: research/ai-agents.md
+  - 计算技术历史与演进: research/computing-evolution.md
+  - 网络传输与集群通信: research/network-transport.md
+  - 容器资源治理: research/container-resource-governance.md
+  - 存储性能观测: research/storage-observability.md
+  - 软硬件兼容矩阵: research/software-compatibility.md
+  - RAG验收与质量评估: research/rag-evaluation.md
+  - 算法、数据结构与软件编译路径: research/algorithms-compiler.md
+  - RTL、EDA验证与芯片成本模型: research/eda-chip-economics.md
+  - FPGA、NPU与可编程加速器工程: research/programmable-accelerators.md
+  - CXL内存扩展与分布式存储故障域: research/cxl-distributed-storage.md
+  - RDMA拥塞、InfiniBand、DPU与光互联: research/fabric-congestion-optics.md
+  - 数据中心高可用与服务器整机BOM验收: research/server-ha-bom.md
+  - 虚拟化、设备直通与算子编译优化: research/virtualization-compiler-optimization.md
+  - 分块Attention与在线Softmax: research/attention-blocking.md
+  - 生成采样、多模态表征与评估统计: research/generation-multimodal.md
+  - 多智能体状态、知识交换与产业数据解读: research/agent-state-market.md
+  - 公开性能数据库: research/performance-database.md
+  - 能耗与质量测量工程: research/energy-quality-lab.md
+  - 知识缺口台账: research/knowledge-gap-ledger.md
+  - 实验专题组合: research/experiment-portfolio.md
+  - 实验标准与数据结构: research/experiment-standards.md
+  - 可复现实验规范: research/reproducibility-guide.md
   - 技术反例: research/counterexample-decode.md
   - 自动发现方案: research/discovery-proposal.md
   - 工具中心: tools/index.md
@@ -30,3 +120,16 @@ nav:
   - 独立评审 MUSE-002: review/MUSE-002-review.md
   - Zensical 评估 MUSE-002: review/MUSE-002-zensical-eval.md
   - 独立复验 MUSE-003: review/MUSE-003-review.md
+  - 独立评审 MUSE-004: review/MUSE-004-review.md
+  - 独立验收 MUSE-005: review/MUSE-005-review.md
+  - 独立验收 MUSE-006: review/MUSE-006-review.md
+markdown_extensions:
+  # 本地固定版本渲染资产由构建前置步骤准备。
+  - pymdownx.arithmatex:
+      generic: true
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/math-render.css
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/math-render.js

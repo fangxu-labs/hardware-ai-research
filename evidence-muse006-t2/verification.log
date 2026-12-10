@@ -1,0 +1,47 @@
+PASS  Qwen2.5-7B KV/token (28L GQA 28q/4kv/128d): got=57344.0 want=57344
+PASS  Llama-3.1-8B KV/token (32L GQA 32q/8kv/128d): got=131072.0 want=131072
+PASS  L04 project GQA KV/token (80L GQA 64q/8kv/128d): got=327680.0 want=327680
+PASS  DeepSeek-V2 MLA KV/token (60L latent 576): got=69120.0 want=69120
+PASS  7B BF16 weights: got=14000000000 want=14000000000.0
+PASS  70B BF16 weights: got=140000000000 want=140000000000.0
+PASS  L01 project total bytes: got=18234881024.0 want=18234881024
+      = 18.234881 GB ; 24GB remainder = 5.765119 GB
+PASS  L02 U3 total (with 4GB reserve): got=21758096384.0 want=21758096384
+      = 21.758 GB ; remainder vs 24GB = 2.242 GB
+      WITHOUT reserve: 17.758 GB, remainder 6.242 GB  <- exercise text states neither reserve nor KV/token
+PASS  L03 U1 KV/token: got=57344 want=57344
+PASS  L03 U3 total 46.7B BF16 GB: got=93.4 want=93.4
+PASS  L03 U3 active 13B BF16 GB: got=26 want=26
+PASS  L03 U4 TPOT ms (16 seq, 1000 tok/s): got=16.0 want=16
+PASS  L04 U1 roofline TFLOP/s: got=20 want=20
+PASS  L04 U2 400Gb/s -> GB/s: got=50.0 want=50
+PASS  L04 project KV 16x4096 GB: got=21.47483648 want=21.47483648
+PASS  L05 U3 7B BF16-INT4 diff GB: got=10.5 want=10.5
+      DeepSeek-V3 gap = 13.49B params = 26.98 GB BF16
+L01-E1 total = 8.058720 GB -> over 8GB budget by 0.058720 GB
+L01-E2 70B BF16 140 GB, INT4 35.0 GB, diff 105.0 GB
+L01-E3 8000 words ~= 10667 tokens
+L02-E1 total = 21.758 GB, remainder 2.242 GB
+L02-E3 total 6.46 s, avg throughput 15.5 tok/s
+L03-E1 KV = 8.589935 GB
+L03-E2 MLA KV = 9.059697 GB
+L03-E3 total 281.26 GB, active 78 GB
+L04-E1 intensity 25 -> 60 TFLOP/s (compute-bound); intensity 10 -> 30 TFLOP/s (bandwidth-bound)
+L04-E2 NVLink 0.311 s, PCIe 2.188 s
+L04-E3 TP2 per-GPU 84.74 GB (>80); TP3 per-GPU 57.82 GB (<80)
+L05-E2 daily tokens 3840000, peak KV 0.881 GB
+L06-E1 gap 13.49B params
+L06-E3 mean 51.9 ms, sample sd 0.99 ms, rel 1.9%
+L07-E1 lease 3y $12,480; power 374.40; buy total $15,374.40
+L07-E2 daily saving $250, yearly $65,000, payback 80 days
+ALL PASS
+
+=== MUSE-006-T2 second run: revised + new-exercise numbers (2026-12-09) ===
+L02-E1 revised (12x4096, 4GB reserve): total 20.818572 GB remainder 3.181428 GB
+L01 case INT4: 7.734881 GB
+L03 case batch 8: 19.879 GB
+L03 case batch 16: 21.758 GB
+L03 case batch 32: 25.516 GB
+L04 case TP8/GPU: 24.18 GB
+L03-E1 KV/token via capacity.py: 131072.0
+L03-E2 MLA KV/token via capacity.py: 69120.0

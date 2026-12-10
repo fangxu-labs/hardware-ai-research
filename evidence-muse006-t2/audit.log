@@ -1,0 +1,55 @@
+# MUSE-006-T2 学习学院审核日志
+
+基线：PR #13 固定提交 bcbe883ea98b3ea1d8af50092480f669ad9ff50b（detached HEAD）。
+工作区：muse006-t2。日期：2026-12-09。评估文件：docs/academy/assessment.md。
+
+## 1. 通读记录
+
+七门课 + index.md 全部通读原文（每门 70 行，index 14 行，共 504 行）：
+foundation、operations、ai-engineering、architecture、presales、researcher、management。
+
+## 2. 数值答案复算（全部 PASS，见 verification.log）
+
+用 tools/capacity.py（KVSpec/WeightSpec）与 Python 独立复算：
+
+- L01 综合项目：14GB + 57,344×4096B + 4GB = 18,234,881,024B = 18.235GB；24GB 余量 5.765GB。
+- L02 单元 3：以“KV 57,344B/Token + 4GB 预留”计 21.758GB、余 2.242GB；无预留时为 17.758GB、余 6.242GB——原题干未写两项输入，已修复。
+- L03 单元 1：2×28×4×128×2 = 57,344B；单元 3：46.7B→93.4GB、13B→26GB；单元 4：16ms。
+- L04 单元 1：min(100, 10×2) = 20TFLOP/s；单元 2：400÷8 = 50GB/s；综合项目 KV 16×4096×327,680B = 21.475GB。
+- L05 单元 3：14−3.5 = 10.5GB。
+- L06 单元 2：684.49−671 = 13.49B 参数，BF16 约 26.98GB。
+- 新增 21 道练习与 7 个案例的全部数字均在 verification.log 第二轮复算通过。
+
+## 3. 链接核查
+
+- 全部 28 处“对应教材”链接的目标文件均在磁盘上存在。
+- 纠正一条初查误判：初查时误读三处链接为 `../research/hardware/index.md` 并判定断裂；当场用 grep/sed 对照磁盘核实，三处实际均为 `../hardware/index.md`（目标 docs/hardware/index.md 存在），链接有效，未作改动。`docs/research/hardware/index.md` 本身不存在，但无任何文件引用它。
+
+## 4. 修复记录（7 项，见 assessment.md 第四节）
+
+F1 operations.md:41（补 KV 数值与预留）、F2 architecture.md:63（补模型形状）、
+F3 ai-engineering.md:45（13B 约数加注）、F4 researcher.md:57（扫掠具体规格）、
+F5 management.md:27（阅读改 TCO 教材）、F6 index.md:17（先修关系）、
+F7 七门课各 1 处复核标注。
+
+## 5. 新增内容
+
+每门课 3 道练习 + 1 个案例 + 1 份能力考核说明，共 21 道练习、7 个案例、7 份考核说明；
+新增 assessment.md（难度矩阵、先修图、缺口台账 G1–G9）。
+
+## 6. 构建校验
+
+- 改前基线：mkdocs build --strict 通过，58 页。
+- 改后：mkdocs build --strict 通过，59 页（+ assessment.md）；本地 site/ 已删除。
+
+## 7. 未改动范围
+
+仅改动 docs/academy/* 与 evidence-muse006-t2/*。未碰 mkdocs.yml、registry、research、tools、
+industry、solutions、community、governance、.github 及其他任何目录。需集成方处理：
+将 docs/academy/assessment.md 加入 mkdocs.yml 导航（缺口 G9）。
+
+## 8. 验证状态区分
+
+- 已实际验证：全部数值答案复算、链接磁盘核查、改前/改后 mkdocs --strict 构建。
+- 仅声明未测试：七门课的教学效果、新增案例与考核说明未经真实学习者试用。
+- 无法验证：教材原文的事实核验属 T1 lane；本 lane 只核课程内数字自洽性与计算正确性。

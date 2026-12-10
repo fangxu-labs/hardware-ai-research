@@ -1,0 +1,109 @@
+{
+  "kind": "synthetic-input",
+  "weight_bytes": 10000000000,
+  "kv_bytes_per_token": 100000,
+  "independent_probe_gb_s": 100,
+  "overhead_ms": 2,
+  "sweeps": [
+    {
+      "batch": 1,
+      "points": [
+        {
+          "context": 1000,
+          "split": "train",
+          "tpot_ms": [
+            103,
+            103,
+            103
+          ]
+        },
+        {
+          "context": 2000,
+          "split": "holdout",
+          "tpot_ms": [
+            104,
+            104,
+            104
+          ]
+        },
+        {
+          "context": 3000,
+          "split": "train",
+          "tpot_ms": [
+            105,
+            105,
+            105
+          ]
+        },
+        {
+          "context": 4000,
+          "split": "holdout",
+          "tpot_ms": [
+            106,
+            106,
+            106
+          ]
+        },
+        {
+          "context": 5000,
+          "split": "train",
+          "tpot_ms": [
+            107,
+            107,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "points": [
+        {
+          "context": 1000,
+          "split": "train",
+          "tpot_ms": [
+            106,
+            106,
+            106
+          ]
+        },
+        {
+          "context": 2000,
+          "split": "holdout",
+          "tpot_ms": [
+            110,
+            110,
+            110
+          ]
+        },
+        {
+          "context": 3000,
+          "split": "train",
+          "tpot_ms": [
+            114,
+            114,
+            114
+          ]
+        },
+        {
+          "context": 4000,
+          "split": "holdout",
+          "tpot_ms": [
+            118,
+            118,
+            118
+          ]
+        },
+        {
+          "context": 5000,
+          "split": "train",
+          "tpot_ms": [
+            122,
+            122,
+            122
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,743 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "status": "provisional finite construction matrix; final owner approval deferred",
+  "baseline": "a82c43dcb48c51106d7b5f590267462ef52d63b3",
+  "definitions": {
+    "implemented": "candidate capability delivered, not final approved",
+    "partial": "implementation or evidence closure remains",
+    "external-blocked": "requires external participant, real device, or final publication; no false completion"
+  },
+  "gates": [
+    {
+      "id": "G01-01",
+      "domain": "G01",
+      "title": "战略与责任边界",
+      "criterion": "存在已批准战略、研究范围、角色、成本和发布边界",
+      "construction": "implemented",
+      "verification": "documented-review",
+      "evidence": [
+        "GOVERNANCE.md",
+        "AGENTS.md"
+      ],
+      "next": "保持原决策，最终变更才审批",
+      "dependency": null,
+      "verification_ref": "2026-12-08已批准治理基线",
+      "approval": "baseline-approved"
+    },
+    {
+      "id": "G01-02",
+      "domain": "G01",
+      "title": "证据分级与研究标准",
+      "criterion": "研究结论保留来源、版本、证据等级、未知项、失败记录",
+      "construction": "implemented",
+      "verification": "documented-review",
+      "evidence": [
+        "governance/evidence-standard.md",
+        "governance/research-standard.md",
+        "governance/publishing-standard.md"
+      ],
+      "next": "独立复核新增资产是否逐项遵循",
+      "dependency": null,
+      "verification_ref": "既有治理标准与MUSE-006回执",
+      "approval": "deferred"
+    },
+    {
+      "id": "G01-03",
+      "domain": "G01",
+      "title": "逐源许可与资产审核",
+      "criterion": "每条来源有链接使用政策、资产级条款与可复核的许可决定；未知不能自动授权",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "governance/licensing-policy.md",
+        "sources/registry.json",
+        "data/evidence/source-review-queue.json",
+        "scripts/check_license_evidence.py",
+        "data/evidence/linux-doc-license-observations.json"
+      ],
+      "next": "七份Linux文档源文件头部许可补证；仍需逐资产明确适用范围与历史版本，保留link-only，不自动授权。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "G01-04",
+      "domain": "G01",
+      "title": "发布与安全门禁",
+      "criterion": "候审与正式发布分离；不得未经批准操作生产、费用或公开私密材料",
+      "construction": "implemented",
+      "verification": "documented-review",
+      "evidence": [
+        "GOVERNANCE.md",
+        "governance/publishing-standard.md",
+        ".github/workflows/pages.yml"
+      ],
+      "next": "最终核对发布清单，提交所有者统一批准",
+      "dependency": null,
+      "verification_ref": "治理基线与候选PR状态",
+      "approval": "deferred"
+    },
+    {
+      "id": "G01-05",
+      "domain": "G01",
+      "title": "有限建设验收分母",
+      "criterion": "八域逐包列出可检查交付、独立验证、外部依赖、最终批准；有自动校验",
+      "construction": "implemented",
+      "verification": "pending",
+      "evidence": [
+        "data/construction-gates.json",
+        "tools/construction_status.py",
+        "governance/construction-gates.md"
+      ],
+      "next": "复核本矩阵CI及验收语义，最终统一审批",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "P01-01",
+      "domain": "P01",
+      "title": "网站平台与导航",
+      "criterion": "候审站点支持十二学科、学院、工具、产业、研究和方案入口；严格构建",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "mkdocs.yml",
+        "docs/index.md",
+        ".github/workflows/check.yml"
+      ],
+      "next": "最终发布前复验最新完整站点及用户试用",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "P01-02",
+      "domain": "P01",
+      "title": "自动化质量流水线",
+      "criterion": "源数据、浏览器工具、知识交换、严格构建及真实浏览器测试纳入CI",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        ".github/workflows/check.yml",
+        "scripts/browser_smoke.py",
+        "scripts/check_consistency.py"
+      ],
+      "next": "持续修复回归并扩大新增页面的浏览器断言",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "P01-03",
+      "domain": "P01",
+      "title": "全球目录检索",
+      "criterion": "计算硬件、模型、基础设施和多模态产品可筛选、追溯来源、区分规格口径",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/tools/browser/catalog.html",
+        "docs/tools/browser/catalog-data.js",
+        "tools/extended_catalog.py",
+        "data/catalog-aliases.json",
+        "scripts/check_catalog_snapshot.py",
+        "scripts/browser_smoke.py"
+      ],
+      "next": "已完成五类浏览器目录、分类及中英文检索，历史CI通过；持续复验新增目录与规格。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48486238718",
+      "approval": "deferred"
+    },
+    {
+      "id": "P01-04",
+      "domain": "P01",
+      "title": "自动发现与维护",
+      "criterion": "公开发布、论文、模型发现有边界、结果待审、错误留痕，并实际运行三渠道",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        ".github/workflows/discovery.yml",
+        "scripts/discover_releases.py",
+        "scripts/discover_research.py",
+        "scripts/maintenance_report.py"
+      ],
+      "next": "本轮本地匿名GitHub API探测失败（curl 6/DNS无法解析api.github.com）；公开模型元数据可经网页渠道读取但不是原程序运行证据。待网络可用环境真实执行三渠道。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "P01-05",
+      "domain": "P01",
+      "title": "AI知识交换与增量同步",
+      "criterion": "固定提交导出、SHA256、查询、JSONL、记录差异、增量传输均支持扩展目录且不自动发布",
+      "construction": "implemented",
+      "verification": "pending",
+      "evidence": [
+        "exchange/README.md",
+        "exchange/allowlist.json",
+        "scripts/knowledge_exchange.py",
+        "scripts/knowledge_interop.py",
+        "scripts/knowledge_audit.py",
+        "scripts/knowledge_sync.py"
+      ],
+      "next": "复验最新完整知识包及跨AI读取，保留原始来源",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "K01-01",
+      "domain": "K01",
+      "title": "十二学科分层知识地图",
+      "criterion": "72项首期有限知识点全部具备可阅读材料或明确的真实实验数据闭环；能力目标和先修关系明确",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "data/knowledge-topics.json",
+        "docs/knowledge/index.md",
+        "docs/knowledge/topics.md",
+        "docs/research/energy-quality-lab.md",
+        "tools/energy_lesson.py",
+        "data/simulation/energy-lesson.json",
+        "docs/research/performance-database.md"
+      ],
+      "next": "72项有限范围全部关联候审阅读；K11新增公开结果复算与合成能耗练习。真实性能、计量及教学效果仍由原外部工作包验证，不等于掌握率。",
+      "dependency": "真实性能和能耗数据需获授权设备及计量",
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48528801911",
+      "approval": "deferred"
+    },
+    {
+      "id": "K01-02",
+      "domain": "K01",
+      "title": "核心教材与深度研究",
+      "criterion": "十二学科具备基础、进阶、工程与研究内容，并逐章独立核对关键公式与来源",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "docs/research/knowledge-gap-ledger.md",
+        "docs/review/MUSE-006-review.md",
+        "docs/academy/specialist-courses.md",
+        "docs/research/attention-blocking.md",
+        "tools/attention_blocking.py"
+      ],
+      "next": "新增RES-0046固定论文分块Attention推导和可执行等价练习；仍需独立复核既有教材及更深学科章节。",
+      "dependency": null,
+      "verification_ref": "20篇已独立审核，其余仍有缺口",
+      "approval": "deferred"
+    },
+    {
+      "id": "K01-03",
+      "domain": "K01",
+      "title": "计算硬件数据库",
+      "criterion": "主流、历史、国产计算产品有唯一身份、规格口径、证据和明确空值",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "data/hardware.json",
+        "data/hardware/catalog.json",
+        "data/catalog-index.json",
+        "docs/research/hardware-database.md",
+        "docs/hardware/index.md",
+        "docs/tools/browser/compare-data.js"
+      ],
+      "next": "58个计算硬件身份、56个含数值，保留历史及国产型号，新增MI350X/MI355X、RTX PRO 6000两版、DGX B300标称单GPU。未知与变体口径保留，持续扩展和逐源复核；不是全球产品穷尽。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48528801911",
+      "approval": "deferred"
+    },
+    {
+      "id": "K01-04",
+      "domain": "K01",
+      "title": "企业基础设施数据库",
+      "criterion": "服务器、交换机、网卡/DPU、SSD、存储、光模块及相关SKU具备可核对规格和兼容边界",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "data/hardware/infrastructure.json",
+        "docs/hardware/infrastructure.md",
+        "tools/extended_catalog.py",
+        "data/catalog-aliases.json",
+        "tools/test_extended_catalog.py"
+      ],
+      "next": "六类基础设施16个代表产品均已接入；继续补充SKU、具体光纤连接器、距离及兼容矩阵，未知保持null。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
+      "approval": "deferred"
+    },
+    {
+      "id": "K01-05",
+      "domain": "K01",
+      "title": "全球模型与版本数据库",
+      "criterion": "文本、代码、推理、MoE、语音、视觉、图像、视频及历史代表模型有身份、固定版本、任务与许可证据",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "data/models.json",
+        "data/models/catalog.json",
+        "data/models/modalities.json",
+        "data/evidence/model-license-observations.json",
+        "docs/research/model-database.md",
+        "docs/models/modalities.md",
+        "tools/extended_catalog.py",
+        "scripts/knowledge_exchange.py",
+        "docs/models/index.md"
+      ],
+      "next": "31个文本/视觉语言身份中30个已定位revision；四个非纯文本身份均定位；Scout本轮公开API不可读，门控配置及固定许可仍待获取。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "A01-01",
+      "domain": "A01",
+      "title": "七类岗位学习路线",
+      "criterion": "七路线各含先修、四单元、练习、综合项目及评分规则",
+      "construction": "implemented",
+      "verification": "documented-review",
+      "evidence": [
+        "docs/academy/index.md",
+        "docs/academy/assessment.md",
+        "docs/review/MUSE-006-review.md"
+      ],
+      "next": "复核新增自测和课程先修逻辑，准备真实学习者试用",
+      "dependency": null,
+      "verification_ref": "MUSE-006-T2独立评估（早期固定基线）",
+      "approval": "deferred"
+    },
+    {
+      "id": "A01-02",
+      "domain": "A01",
+      "title": "专项专业课程",
+      "criterion": "数学、系统、RTL、GPU算子、RAG/Agent、多模态六课具备四单元、作业、评分、离线实验",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/academy/specialist-courses.md",
+        "tools/specialist_labs.py",
+        "tools/test_specialist_labs.py"
+      ],
+      "next": "独立教学审核与真实学员验证；进一步深化源码与工具实验",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "A01-03",
+      "domain": "A01",
+      "title": "客观自测与反馈",
+      "criterion": "数值及概念题覆盖七路线，自动评分、边界输入、答案解释及教材链接齐备",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/academy/practice-data.js",
+        "tools/browser/test_practice.js",
+        "data/academy-assessment.json",
+        "tools/academy_assessment.py"
+      ],
+      "next": "独立复核新增概念题并用真实学习效果调整",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48481017386",
+      "approval": "deferred"
+    },
+    {
+      "id": "A01-04",
+      "domain": "A01",
+      "title": "证据化综合能力考核",
+      "criterion": "岗位差异权重、参考样例、证据字段、硬门禁和人工评审流程可执行",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/academy/capstone-labs.md",
+        "tools/academy_assessment.py",
+        "tools/test_academy_assessment.py"
+      ],
+      "next": "以真实提交验证评审一致性，统一旧模板",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48481017386",
+      "approval": "deferred"
+    },
+    {
+      "id": "A01-05",
+      "domain": "A01",
+      "title": "真实教学试用",
+      "criterion": "有真实学习者样本、前后测、错题原因、评分复核及课程修订证据",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "docs/academy/assessment.md",
+        "docs/academy/learning.html"
+      ],
+      "next": "先准备试用记录模板和匿名反馈流程，完成后集中安排试用",
+      "dependency": "需要真实学员自愿参与及人工评价",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "R01-01",
+      "domain": "R01",
+      "title": "实验协议及证据校验",
+      "criterion": "实验授权、固定环境、原始数据、失败保留、哈希与统计校验器可执行",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/research/experiment-standards.md",
+        "data/experiment-manifest.schema.json",
+        "tools/measurement_acceptance.py",
+        "tools/test_measurement_acceptance.py"
+      ],
+      "next": "真实样本独立复算与仪器/授权核验",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48481017386",
+      "approval": "deferred"
+    },
+    {
+      "id": "R01-02",
+      "domain": "R01",
+      "title": "公开性能与跨设备报告",
+      "criterion": "固定公开报告、场景、精度、版本及可比性边界；外部报告与本地实测分账",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "data/benchmarks/public-results.json",
+        "tools/benchmark_catalog.py",
+        "docs/research/performance-database.md",
+        "docs/tools/browser/benchmarks.html",
+        "tools/test_benchmark_catalog.py"
+      ],
+      "next": "19条固定MLPerf 5.1报告、5个benchmark身份，原始报告与本地实测分账，跨模型/场景/单位不可混比；功耗及实际独立实验继续补证。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48532883928",
+      "approval": "deferred"
+    },
+    {
+      "id": "R01-03",
+      "domain": "R01",
+      "title": "可复现离线实验",
+      "criterion": "排队、RAG权限、数值、访存、RTL行为、算子与多模态指标有确定性输入、参考输出及测试",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/research/experiment-portfolio.md",
+        "tools/sim_service.py",
+        "tools/rag_eval.py",
+        "tools/specialist_labs.py",
+        "tools/decode_sweep.py",
+        "tools/test_decode_sweep.py"
+      ],
+      "next": "新增EXP-007合成证伪，待本轮CI确认；继续扩展论文/源码最小复现，明确模拟与实测",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "R01-04",
+      "domain": "R01",
+      "title": "真实推理与集群实测",
+      "criterion": "至少一份获授权的EXP-001真实原始证据，并逐步验证NUMA、网络及量化",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "docs/research/experiment-dgx-spark-001.md",
+        "scripts/experiments/dgx-spark-001/run_bench_v2.py",
+        "docs/research/experiment-portfolio.md"
+      ],
+      "next": "准备可执行测试包、清单和验收指令；最终取得真实日志",
+      "dependency": "现有设备访问权限、独立执行授权及真实负载",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "R01-05",
+      "domain": "R01",
+      "title": "能耗与模型质量实测",
+      "criterion": "相同工作负载下实际计量能耗、质量、性能，完整原始证据可复算",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "tools/measurement_acceptance.py",
+        "docs/research/performance-database.md"
+      ],
+      "next": "准备计量仪器边界、校准及样本转换模板；不得用TDP估算冒充",
+      "dependency": "需要获授权真实设备、计量装置和评测数据",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "T01-01",
+      "domain": "T01",
+      "title": "容量和适配计算",
+      "criterion": "权重/KV/运行时、内存归属、未知项、可行性与理论性能界限可核算",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "tools/capacity.py",
+        "tools/selector.py",
+        "docs/tools/browser/fit.html"
+      ],
+      "next": "继续扩大适用模型架构和独立口径复核",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "T01-02",
+      "domain": "T01",
+      "title": "集群、部署与成本规划",
+      "criterion": "网络、训练、TCO、能耗、兼容、部署规划支持假设输入和负面测试",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/tools/browser/planning.html",
+        "docs/tools/browser/deployment.html",
+        "tools/browser/test_planning.js",
+        "tools/browser/test_deployment.js"
+      ],
+      "next": "补充更多真实场景输入模板及边界测试",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
+      "approval": "deferred"
+    },
+    {
+      "id": "T01-03",
+      "domain": "T01",
+      "title": "可执行BOM与验收工具",
+      "criterion": "基础设施产品、数量、端口、链路、配件、冗余、约束、预算和验收可生成结构化清单",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/research/server-ha-bom.md",
+        "docs/industry/procurement.md",
+        "data/hardware/infrastructure.json",
+        "tools/bom_review.py",
+        "tools/test_bom_review.py",
+        "data/examples/bom-dual-fabric.json"
+      ],
+      "next": "复验本轮CI、CLI输出及人工采购证据；具体SKU、真实报价、协议和整机兼容性仍待实际项目确认",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48484000099",
+      "approval": "deferred"
+    },
+    {
+      "id": "T01-04",
+      "domain": "T01",
+      "title": "企业方案产品化",
+      "criterion": "六类方案有需求、架构、预算、SLO、安全、验收、回滚和可执行实施样例",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/solutions/index.md",
+        "docs/solutions/sol-0004-private-rag.md",
+        "docs/solutions/sol-0005-platform-migration.md",
+        "docs/solutions/sol-0006-ai-operations.md",
+        "data/enterprise-playbooks.json",
+        "tools/enterprise_playbooks.py",
+        "tools/test_enterprise_playbooks.py"
+      ],
+      "next": "六套场景实施、BOM分类、30个硬门禁和证据检查程序已交付；待本轮CI及真实业务方复核。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
+      "approval": "deferred"
+    },
+    {
+      "id": "T01-05",
+      "domain": "T01",
+      "title": "真实业务试点验收",
+      "criterion": "有业务方确认的基线、质量、安全、收益、回滚与验收记录",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "docs/industry/service-delivery-kit.md",
+        "docs/solutions/index.md"
+      ],
+      "next": "准备合成端到端试点模板；真实试点另列集中审批",
+      "dependency": "需要实际业务负责人、合法数据及执行授权",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "I01-01",
+      "domain": "I01",
+      "title": "全球产业与供应链",
+      "criterion": "主要厂商、芯片、设备、软件生态与关键供应链环节有来源、版本及历史演进",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "docs/industry/vendors.md",
+        "docs/industry/supply-chain.md",
+        "docs/industry/software-ecosystem.md"
+      ],
+      "next": "补入ASML一手设备演进及ZEISS光学链路；继续核对全球代工、国产、封装、存储和供应商份额范围。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "I01-02",
+      "domain": "I01",
+      "title": "价格与采购证据",
+      "criterion": "公开价格按地区、币种、配置、日期、有效期及条款记录，未知报价不填",
+      "construction": "implemented",
+      "verification": "ci-pass",
+      "evidence": [
+        "docs/industry/pricing.md",
+        "docs/industry/procurement.md",
+        "data/industry-observations.json",
+        "tools/industry_observations.py",
+        "tools/test_industry_observations.py"
+      ],
+      "next": "9条发布者费率和新鲜度/过期检查已交付；报价地域、税费、有效期未知时不得推定，后续扩充厂商。",
+      "dependency": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
+      "approval": "deferred"
+    },
+    {
+      "id": "I01-03",
+      "domain": "I01",
+      "title": "专业服务交付体系",
+      "criterion": "咨询、评审、PoC、验收、培训等服务有明确交付物、范围、工时和边界",
+      "construction": "implemented",
+      "verification": "pending",
+      "evidence": [
+        "docs/industry/professional-services.md",
+        "docs/industry/service-delivery-kit.md"
+      ],
+      "next": "独立演练交付清单及样例，完善验收表",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "I01-04",
+      "domain": "I01",
+      "title": "生命周期和商业风险",
+      "criterion": "产品EOL、软件支持、配件、维护、迁移与退出风险有可维护数据和决策模板",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "docs/industry/lifecycle.md",
+        "docs/industry/procurement.md",
+        "data/industry-observations.json",
+        "tools/industry_observations.py",
+        "tools/test_industry_observations.py"
+      ],
+      "next": "已新增5条可维护支持范围与生命周期观察及决策模板；仍需扩展跨厂商硬件停产、配件供应、维保及迁移证据。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "I01-05",
+      "domain": "I01",
+      "title": "真实服务效果验证",
+      "criterion": "实际业务案例含经批准的交付、成本、效果、问题、复盘及披露边界",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "docs/industry/service-delivery-kit.md"
+      ],
+      "next": "准备匿名案例模板，不虚构客户或收益",
+      "dependency": "需真实客户/业务数据与披露同意",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "C01-01",
+      "domain": "C01",
+      "title": "贡献与知识纠错",
+      "criterion": "公开贡献、证据要求、纠错分级、反馈流程和Issue模板齐备",
+      "construction": "implemented",
+      "verification": "pending",
+      "evidence": [
+        "docs/community/contribution.md",
+        "docs/community/correction.md",
+        ".github/ISSUE_TEMPLATE/knowledge-gap.md",
+        "tools/community_drill.py",
+        "data/examples/community-correction-drill.json"
+      ],
+      "next": "五类合成纠错工单演练已交付，待CI及独立流程复核。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "C01-02",
+      "domain": "C01",
+      "title": "技术创新研究",
+      "criterion": "有可证伪假设、反例、对照协议、负结果和退出条件；至少一项离线独立复现",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "docs/community/innovation-admission.md",
+        "docs/research/innovation-measurement-gap.md",
+        "docs/research/innovation-unified-memory-scheduling.md",
+        "tools/decode_sweep.py",
+        "tools/test_decode_sweep.py",
+        "data/simulation/decode-affine.json",
+        "data/simulation/decode-counterexample.json",
+        "tools/admission_probe.py",
+        "tools/test_admission_probe.py",
+        "data/simulation/admission-probe.json"
+      ],
+      "next": "新增EXP-008静态与探针准入对照及过期探针反例；与EXP-007形成离线可复现候选，独立复现尚未发生，不预判真实设备收益。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "C01-03",
+      "domain": "C01",
+      "title": "跨AI独立复核",
+      "criterion": "AI间可交换固定证据，独立创新、审查意见与修复可追溯",
+      "construction": "partial",
+      "verification": "pending",
+      "evidence": [
+        "governance/ai-collaboration.md",
+        "docs/review/MUSE-006-review.md",
+        "exchange/README.md"
+      ],
+      "next": "生成后续完整候选独立复核包及人工交接卡；不擅自恢复Gemini",
+      "dependency": "需要独立复核者实际完成余下审核",
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "C01-04",
+      "domain": "C01",
+      "title": "开放知识运营机制",
+      "criterion": "知识更新、争议处理、版本维护、社区入门、角色和责任可执行",
+      "construction": "implemented",
+      "verification": "pending",
+      "evidence": [
+        "docs/community/index.md",
+        "docs/community/contribution.md",
+        "docs/community/correction.md",
+        "tools/community_drill.py",
+        "tools/test_community_drill.py",
+        "data/examples/community-correction-drill.json"
+      ],
+      "next": "五类合成纠错工单的维护状态、响应时限、角色分离、敏感证据隔离与升级规则已开发；待本轮CI及实际运营试用。",
+      "dependency": null,
+      "verification_ref": null,
+      "approval": "deferred"
+    },
+    {
+      "id": "C01-05",
+      "domain": "C01",
+      "title": "正式社区与发布验收",
+      "criterion": "所有者批准公开版本后才开放运营，有真实反馈和持续维护记录",
+      "construction": "external-blocked",
+      "verification": "external",
+      "evidence": [
+        "GOVERNANCE.md",
+        "governance/publishing-standard.md",
+        "docs/community/index.md"
+      ],
+      "next": "先完成发布候选、风险清单、回退与运营预案",
+      "dependency": "正式发布审批、真实社区用户参与",
+      "verification_ref": null,
+      "approval": "deferred"
+    }
+  ]
+}

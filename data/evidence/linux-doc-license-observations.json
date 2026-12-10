@@ -1,0 +1,77 @@
+{
+  "observed_on": "2026-12-10",
+  "scope": "Related upstream source file header observations; not full asset license assessment. master is rolling; blob hash identifies observed content, not a commit. Published HTML assets and included material not assessed.",
+  "publisher_policy": "https://docs.kernel.org/process/license-rules.html",
+  "records": [
+    {
+      "source_id": "SRC-0362",
+      "ref": "v6.12",
+      "path": "Documentation/virt/kvm/api.rst",
+      "blob_sha": "edc070c6e19b210f11755d9e675a697eb5eab49c",
+      "evidence_url": "https://github.com/torvalds/linux/blob/v6.12/Documentation/virt/kvm/api.rst",
+      "spdx_header": "GPL-2.0",
+      "observation": "file-header-observed",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0363",
+      "ref": "v6.12",
+      "path": "Documentation/driver-api/vfio.rst",
+      "blob_sha": "2a21a42c938682d69734b30cff8da12e165c3507",
+      "evidence_url": "https://github.com/torvalds/linux/blob/v6.12/Documentation/driver-api/vfio.rst",
+      "spdx_header": null,
+      "observation": "no-explicit-tag-in-inspected-header",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0356",
+      "ref": "v6.15",
+      "path": "Documentation/driver-api/cxl/memory-devices.rst",
+      "blob_sha": "d732c42526dfd43887e7176922cb606b15144fcf",
+      "evidence_url": "https://github.com/torvalds/linux/blob/v6.15/Documentation/driver-api/cxl/memory-devices.rst",
+      "spdx_header": "GPL-2.0",
+      "observation": "file-header-observed",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0344",
+      "ref": "master",
+      "path": "Documentation/admin-guide/cgroup-v2.rst",
+      "blob_sha": "9e3c67b02ae2e16a377568436f09395c15e60e23",
+      "evidence_url": "https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/cgroup-v2.rst",
+      "spdx_header": null,
+      "observation": "no-explicit-tag-in-inspected-header",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0345",
+      "ref": "master",
+      "path": "Documentation/admin-guide/iostats.rst",
+      "blob_sha": "9453196ade51b8065563d8e76989f274098f0fe8",
+      "evidence_url": "https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/iostats.rst",
+      "spdx_header": null,
+      "observation": "no-explicit-tag-in-inspected-header",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0346",
+      "ref": "master",
+      "path": "Documentation/filesystems/ext4/journal.rst",
+      "blob_sha": "6e8fb2d4b46fed52ef8986d782ed7fc35dc10b8c",
+      "evidence_url": "https://github.com/torvalds/linux/blob/master/Documentation/filesystems/ext4/journal.rst",
+      "spdx_header": "GPL-2.0",
+      "observation": "file-header-observed",
+      "project_reuse": "link-only"
+    },
+    {
+      "source_id": "SRC-0355",
+      "ref": "master",
+      "path": "Documentation/driver-api/cxl/devices/device-types.rst",
+      "blob_sha": "7f69dfa4509b7793619bb1c6fb308d4cb55b3429",
+      "evidence_url": "https://github.com/torvalds/linux/blob/master/Documentation/driver-api/cxl/devices/device-types.rst",
+      "spdx_header": "GPL-2.0",
+      "observation": "file-header-observed",
+      "project_reuse": "link-only"
+    }
+  ]
+}

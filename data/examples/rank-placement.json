@@ -1,0 +1,66 @@
+{
+  "mode": "synthetic",
+  "min_surviving_replicas": 1,
+  "devices": [
+    {
+      "id": "a0",
+      "failure_domain": "a",
+      "available_mib": 80000
+    },
+    {
+      "id": "a1",
+      "failure_domain": "a",
+      "available_mib": 80000
+    },
+    {
+      "id": "b0",
+      "failure_domain": "b",
+      "available_mib": 80000
+    },
+    {
+      "id": "b1",
+      "failure_domain": "b",
+      "available_mib": 80000
+    }
+  ],
+  "replicas": [
+    {
+      "id": "replica-a",
+      "ranks": [
+        {
+          "device": "a0",
+          "weights_mib": 60000,
+          "kv_mib": 18000,
+          "activations_mib": 2000,
+          "runtime_mib": 2000
+        },
+        {
+          "device": "a1",
+          "weights_mib": 50000,
+          "kv_mib": 10000,
+          "activations_mib": 2000,
+          "runtime_mib": 2000
+        }
+      ]
+    },
+    {
+      "id": "replica-b",
+      "ranks": [
+        {
+          "device": "b0",
+          "weights_mib": 55000,
+          "kv_mib": 14000,
+          "activations_mib": 2000,
+          "runtime_mib": 2000
+        },
+        {
+          "device": "b1",
+          "weights_mib": 55000,
+          "kv_mib": 14000,
+          "activations_mib": 2000,
+          "runtime_mib": 2000
+        }
+      ]
+    }
+  ]
+}

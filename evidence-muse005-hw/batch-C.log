@@ -1,0 +1,97 @@
+# MUSE-005 任务一 C 批核实日志
+核实日期：2026-12-08
+核实人：MUSE-005 C 批研究代理（内部研究，仅研究与文件写入，未提交、未推送、未碰 GitHub）
+规则：只认厂商原始资料（Google Cloud cloud.google.com/tpu/docs、AWS aws.amazon.com 及 AWS Neuron 官方架构文档、Meta ai.meta.com / about.fb.com 官方博客）；博客（非厂商官方）、百科、二手汇编、AI 摘要一律不算来源、不填数字。无法确认的字段记 null，绝不推测填充。算力为稠密峰值；带宽为十进制 GB/s。
+去重检查：6 款待核实产品与已有 28 款（DGX Spark (GB10)、H100 SXM、H200 SXM、B200 SXM、MI300X、RX 7900 XTX、Gaudi 3、A100 80GB、L40S、RTX 4090、T4、V100 SXM 32GB、Grace CPU (GH200)、MI325X、MI250X、MI210、EPYC 9965、Gaudi 2、Max 1550、Xeon 6 6980P、M4 Max、M4、Altra Q80-30、Ascend 910B、MLU370-S4、BR100、MTT S4000、3A6000）均无重复。
+
+## 成功入库：6 款
+
+### 1. Google TPU v5p（accelerator）— 已入库
+- memory：HBM / 95 GB / 2765 GB/s
+  来源：https://cloud.google.com/tpu/docs/v5p（TPU v5p | Google Cloud Documentation，表：HBM capacity per chip 95 GiB；HBM bandwidth per chip 2765 GBps）
+- compute：bf16 459 TFLOPS；fp8 459 TFLOPS；fp16 null；int8 null
+  来源：同上（表：Peak compute per chip (BF16) 459 TFLOPs；(FP8) 459 TFLOPs）
+- interconnect：ICI
+  来源：同上（Bidirectional inter-chip interconnect (ICI) bandwidth per chip 1200 GBps；拓扑 3D torus）
+- tdp_w：null（官方文档未公布 TDP）
+- process_nm：null（官方文档未公布）
+- architecture：null
+- launch：""（官方文档页未给发布日期，未填）
+- 注意：官方文档页未单独列出 INT8 峰值，int8_tops 记 null，不按 2x BF16（918）推导；二手媒体称 Google 发布时称 918 INT8 TOPS，但按铁律不采用。
+
+### 2. Google TPU v4（accelerator）— 已入库
+- memory：HBM2 / 32 GB / 1200 GB/s
+  来源：https://docs.cloud.google.com/tpu/docs/v4（TPU v4 | Google Cloud Documentation，表：HBM2 capacity and bandwidth 32 GiB, 1200 GBps）
+- compute：bf16 275 TFLOPS；int8 275 TOPS；fp16 null；fp8 null
+  来源：同上（表原文：Peak compute per chip 275 teraflops (bf16 or int8)，BF16 与 INT8 共用同一峰值数字 275）
+- interconnect：ICI
+  来源：同上（互连拓扑 3D mesh，可配为 3D torus；每芯片 6 条互连链路）
+- tdp_w：null（官方给的是实测功耗 min/mean/max 90/170/192 W，不是 TDP，不代入）
+- process_nm：null（官方文档未公布；7nm 只见于非官方报道，不采用）
+- architecture：null
+- launch：""（未填）
+
+### 3. AWS Trainium2（accelerator）— 已入库
+- architecture：NeuronCore-v3
+  来源：https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/about-neuron/arch/neuron-hardware/trainium2.html（AWS Neuron Documentation v2.32.0 - Trainium2 Architecture：每芯片 8 个 NeuronCore-v3）
+- memory：HBM / 96 GB / 2900 GB/s
+  来源：同上（96 GiB device memory，2.9 TB/sec bandwidth）；交叉核对 https://aws.amazon.com/ai/machine-learning/trainium/（AWS Trainium 产品页 Trainium2 节：667 FP16 TFLOPs and 96GB of HBM with 2.9 TB/s of bandwidth）
+- compute：fp16 667 TFLOPS；bf16 667 TFLOPS；fp8 1299 TFLOPS；int8 null
+  来源：Neuron 文档同上（1,299 FP8 TFLOPS；667 BF16/FP16/TF32 TFLOPS；稀疏 2,563 TFLOPS 不入本表）；交叉核对 https://aws.amazon.com/blogs/aws/amazon-ec2-trn2-instances-and-trn2-ultraservers-for-aiml-training-and-inference-is-now-available/（AWS News Blog：单芯片 up to 1.3 PFLOPS 稠密 FP8、96 GiB HBM、2.9 TB/s，与 1299 一致，取精确值 1299）
+- interconnect：NeuronLink
+  来源：Neuron 文档同上（NeuronLink-v3，单芯片 1.28 TB/sec）
+- tdp_w：null；process_nm：null（官方未公布）
+- launch：""（未填）
+
+### 4. AWS Inferentia2（accelerator）— 已入库
+- architecture：NeuronCore-v2
+  来源：https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/（AWS Machine Learning Blog：每芯片 2 个 NeuronCore-v2）
+- memory：HBM / 32 GB / 820 GB/s
+  来源：同上（32 GB of HBM；对照表：Inferentia 2，HBM，32GB，820GB/S）
+- compute：fp16 190 TFLOPS；bf16 190 TFLOPS；fp8 190 TFLOPS（口径为可配置 FP8 cFP8）；int8 380 TOPS
+  来源：同上（单芯片：380 INT8 TOPS，190 FP16/BF16/cFP8/TF32 TFLOPS，47.5 FP32 TFLOPS；FP32 不入本 schema）
+- interconnect：NeuronLink
+  来源：同上（NeuronLink，单设备 384 GB/sec）
+- tdp_w：null；process_nm：null（官方未公布）
+- launch：""（未填）
+
+### 5. Meta MTIA v2（accelerator）— 已入库（稀疏记录，仅官方正文可核实字段）
+- memory：类型 LPDDR5；size_gb null；bandwidth_gb_s null
+  来源：https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/（Meta 官方博客，2024-04-10：LPDDR5 容量相对 v1 翻倍、片上 SRAM 翻倍；未给容量 GB 数与带宽 GB/s）
+- compute：bf16 / fp16 / fp8 / int8 全部 null
+  来源：同上（官方正文只给相对倍数：稠密算力为 v1 的 3.5 倍、稀疏 7 倍，未给 TFLOPS/TOPS 数值）
+- tdp_w：90
+  来源：同上（正文：run it at 90 watts，v1 为 25 watts）
+- interconnect：PCIe Gen5
+  来源：同上（正文：upgraded the fabric … to PCIe Gen5）
+- process_nm：null；architecture：null
+  来源：同上（正文未给制程节点；8x8 PE 网格、1.35 GHz 主频、72 加速器机架系统见 notes）
+- 注意：二手媒体转载的规格表（354 INT8 TOPS / 177 FP16 TFLOPS / 128 GB LPDDR5 / 204.8 GB/s / TSMC 5nm / 90W）按铁律不采用、不填数；ISCA'25 论文（MTIA-2i）亦不在任务允许的来源范围（engineering.fb.com / meta.com 官方博客、新闻稿）内，未采用。Meta 后期将该代命名为 MTIA 2i / MTIA 200（见 ai.meta.com MTIA 路线图博客），本条仍按任务指定名称 MTIA v2 入库。
+- 交叉核对：https://about.fb.com/news/2024/04/introducing-our-next-generation-infrastructure-for-ai/（Meta 官方新闻稿，同日同文，无数字规格表）
+
+### 6. AWS Graviton4（cpu）— 已入库
+- architecture：Arm Neoverse V2
+  来源：https://aws.amazon.com/blogs/aws/join-the-preview-for-new-memory-optimized-aws-graviton4-powered-amazon-ec2-instances-r8g/（AWS News Blog：96 Neoverse V2 cores，2 MB L2 per core）
+- memory：类型 DDR5；size_gb null；bandwidth_gb_s null
+  来源：同上（12 DDR5-5600 channels）
+- compute：全部 null（CPU，无 AI 加速器算力口径；官方未公布 TFLOPS）
+- interconnect：null；tdp_w：null；process_nm：null（官方未公布）
+- launch：""（未填）
+- 注意：AWS 未公布单路（单芯片）内存容量上限，size_gb 按任务要求记 null，不推导；实例级 1.5 TiB / 1536 GiB（R8g 最大实例）为整机实例内存，不是单芯片容量。内存带宽官方仅有相对表述（较 Graviton3 高 75%），未给精确 GB/s，记 null。
+
+## 跳过清单：0 款
+6 款待核实产品全部成功入库，无跳过。
+
+## 已知缺口（按产品）
+- TPU v5p：INT8 峰值、FP16 峰值、TDP、制程、launch 均无官方文档数字，记 null。INT8 918 只见于二手媒体，不采用。
+- TPU v4：FP16、FP8、TDP、制程、launch 无官方文档数字，记 null；tdp_w 不以实测功耗 90/170/192 W 代入。
+- AWS Trainium2：INT8 峰值、TDP、制程、launch 无官方数字，记 null。
+- AWS Inferentia2：TDP、制程、launch 无官方数字，记 null。
+- Meta MTIA v2：算力数值、内存容量/带宽、制程均无官方博客正文数字，记 null；本条为稀疏记录，仅 TDP 90W、PCIe Gen5、LPDDR5 类型三项可核实规格。官方博客正文的规格表未以可提取文本形式出现（browser.open 提取的正文无数字表），未做猜测。
+- AWS Graviton4：单芯片内存容量上限、精确内存带宽、TDP、制程、互连、算力均无官方数字，记 null；launch 未填。
+- 通用：全部 6 条 launch 字段均留 ""，因各官方源页面未给出可直接引用的发布日期字段，未做推测；id 留空由组装方编号；license 固定为 NOASSERTION / pending / link-only。
+- 工具限制：browser.find 两次调用失败（服务退出），未重复调用；不影响结论，上述数字均来自 browser.open 直接打开官方页面逐项核对（及 Trainium 产品页的 browser.search 官方结果片段交叉核对）。
+
+## 交付文件
+- /home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-hw/evidence-muse005-hw/batch-C.json（JSON 数组，6 条记录）
+- /home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-hw/evidence-muse005-hw/batch-C.log（本文件）

@@ -1,0 +1,40 @@
+{
+  "mode": "synthetic",
+  "boundary": "whole-system-ac",
+  "runs": [
+    {
+      "id": "demo-a",
+      "completed_output_tokens": 1000,
+      "quality_pass": true,
+      "samples": [
+        [
+          0,
+          100
+        ],
+        [
+          2,
+          120
+        ],
+        [
+          10,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "demo-b",
+      "completed_output_tokens": 500,
+      "quality_pass": false,
+      "samples": [
+        [
+          0,
+          200
+        ],
+        [
+          5,
+          200
+        ]
+      ]
+    }
+  ]
+}
