@@ -58,3 +58,9 @@
 - [SOL-0004 私有知识问答与权限验证](sol-0004-private-rag.md)
 - [SOL-0005 异构平台迁移与替代](sol-0005-platform-migration.md)
 - [SOL-0006 AI平台运维与故障治理](sol-0006-ai-operations.md)
+
+## 企业实施交付手册（候审）
+
+六套方案的机器可读实施手册位于 `data/enterprise-playbooks.json`，逐案定义实施前预检、隔离执行流程、回滚、至少四类BOM和五项硬性验收。运行 `python tools/enterprise_playbooks.py SOL-0004` 获取私有知识问答手册；更换为SOL-0001至SOL-0006可查询其他方案。每个门禁的提交格式为 `{"status":"pass|fail|unknown","evidence":["证据引用"]}`，整体包含 `case_id`、`mode`（synthetic或candidate）、`gates`（键G1至G5）；使用 `--submission <文件>` 检查。任何失败拒绝，未知或空证据待完善；引用齐全仅进入候审，非真实证据核实或生产授权。真实项目按业务签核的具体SLO和设备、价格等证据执行，禁止把教学样例冒充真实交付。
+
+物理链路BOM详见[企业采购工作表](../industry/procurement.md)。真实验收须单独完成业务方和安全负责人复核，不随工具自动授权。
