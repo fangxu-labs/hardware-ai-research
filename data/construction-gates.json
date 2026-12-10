@@ -244,7 +244,7 @@
       "title": "企业基础设施数据库",
       "criterion": "服务器、交换机、网卡/DPU、SSD、存储、光模块及相关SKU具备可核对规格和兼容边界",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "data/hardware/infrastructure.json",
         "docs/hardware/infrastructure.md",
@@ -254,7 +254,7 @@
       ],
       "next": "六类基础设施16个代表产品均已接入；继续补充SKU、具体光纤连接器、距离及兼容矩阵，未知保持null。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
       "approval": "deferred"
     },
     {
@@ -269,9 +269,12 @@
         "data/models/catalog.json",
         "data/models/modalities.json",
         "data/evidence/model-license-observations.json",
-        "docs/research/model-database.md"
+        "docs/research/model-database.md",
+        "docs/models/modalities.md",
+        "tools/extended_catalog.py",
+        "scripts/knowledge_exchange.py"
       ],
-      "next": "冻结新模态配置和许可；补足现有未知字段及代表性历史/新模型",
+      "next": "非文本4个revision全部定位、两份固定配置实际读取、Wan固定LICENSE文本可见，已接入目录与交换；仍需其余模型配置、权重与组件许可、历史代表性及独立审核。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -510,7 +513,7 @@
       "title": "企业方案产品化",
       "criterion": "六类方案有需求、架构、预算、SLO、安全、验收、回滚和可执行实施样例",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "docs/solutions/index.md",
         "docs/solutions/sol-0004-private-rag.md",
@@ -522,7 +525,7 @@
       ],
       "next": "六套场景实施、BOM分类、30个硬门禁和证据检查程序已交付；待本轮CI及真实业务方复核。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
       "approval": "deferred"
     },
     {
@@ -564,7 +567,7 @@
       "title": "价格与采购证据",
       "criterion": "公开价格按地区、币种、配置、日期、有效期及条款记录，未知报价不填",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "docs/industry/pricing.md",
         "docs/industry/procurement.md",
@@ -574,7 +577,7 @@
       ],
       "next": "9条发布者费率和新鲜度/过期检查已交付；报价地域、税费、有效期未知时不得推定，后续扩充厂商。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48487261813",
       "approval": "deferred"
     },
     {
@@ -637,9 +640,11 @@
       "evidence": [
         "docs/community/contribution.md",
         "docs/community/correction.md",
-        ".github/ISSUE_TEMPLATE/knowledge-gap.md"
+        ".github/ISSUE_TEMPLATE/knowledge-gap.md",
+        "tools/community_drill.py",
+        "data/examples/community-correction-drill.json"
       ],
-      "next": "做合成纠错工单演练，独立复核流程",
+      "next": "五类合成纠错工单演练已交付，待CI及独立流程复核。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -687,14 +692,17 @@
       "domain": "C01",
       "title": "开放知识运营机制",
       "criterion": "知识更新、争议处理、版本维护、社区入门、角色和责任可执行",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "docs/community/index.md",
         "docs/community/contribution.md",
-        "docs/community/correction.md"
+        "docs/community/correction.md",
+        "tools/community_drill.py",
+        "tools/test_community_drill.py",
+        "data/examples/community-correction-drill.json"
       ],
-      "next": "编制维护演练、贡献者入门与响应记录",
+      "next": "五类合成纠错工单的维护状态、响应时限、角色分离、敏感证据隔离与升级规则已开发；待本轮CI及实际运营试用。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
