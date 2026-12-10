@@ -13,11 +13,15 @@ def positive(x):
 def integer(x):
     return type(x) is int and x>0
 def validate(hardware, models, sources):
-    source_ids={x["id"] for x in sources}
+    source_map={x["id"]:x for x in sources}
+    source_ids=set(source_map)
     ids=set()
     for item in hardware+models:
         if item["id"] in ids or item["source_id"] not in source_ids or item["status"]!="candidate":
             raise ValueError("duplicate, missing source or unsupported status")
+        extra=item.get("additional_source_ids",[])
+        if not isinstance(extra,list) or any(not isinstance(v,str) or v not in source_ids for v in extra) or len(set(extra))!=len(extra) or item["source_id"] in extra:
+            raise ValueError("invalid additional sources")
         ids.add(item["id"])
     for row in hardware:
         if not re.fullmatch(r"INF-[0-9]{4}",row["id"]) or row["evidence"]!="publisher-reported":
@@ -46,7 +50,24 @@ def validate(hardware, models, sources):
     for row in models:
         if not re.fullmatch(r"MOD-[0-9]{4}",row["id"]) or row["reuse"]!="link-only" or row["commercial_clearance"]!="not-assessed":
             raise ValueError("model identity or clearance")
-        if row["config_status"]!="unfrozen-model-card" or row["revision"] is not None:
+        state,revision=row["config_status"],row["revision"]
+        if state=="unfrozen-model-card":
+            if revision is not None:raise ValueError("unfrozen revision assertion")
+        elif state in ("revision-located","pinned-config-observed"):
+            if not isinstance(revision,str) or not re.fullmatch(r"[a-f0-9]{40}",revision):raise ValueError("invalid revision")
+            ref=row["revision_source_id"];license_ref=row["license_evidence_id"]
+            if row["additional_source_ids"]!=([ref]+([license_ref] if license_ref else [])):
+                raise ValueError("revision evidence missing")
+            if source_map[ref]["version"]!=revision:raise ValueError("revision mismatch")
+            base="https://huggingface.co/"+row["name"]
+            if state=="pinned-config-observed":
+                if source_map[ref]["url"]!=base+"/blob/"+revision+"/config.json" or not isinstance(row["config_observation"],dict) or not row["config_observation"]:
+                    raise ValueError("pinned config evidence required")
+            elif source_map[ref]["url"]!="https://huggingface.co/api/models/"+row["name"] or row["config_observation"] is not None:
+                raise ValueError("metadata is not fixed config")
+            if license_ref and (source_map[license_ref]["version"]!=revision or source_map[license_ref]["url"]!=base+"/blob/"+revision+"/LICENSE.txt"):
+                raise ValueError("license revision mismatch")
+        else:
             raise ValueError("unsupported revision assertion")
         if not all(isinstance(row[k],str) and row[k].strip() for k in ("task","input","output","evaluation","license_label_observation")):
             raise ValueError("missing modality fields")
