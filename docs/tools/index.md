@@ -27,3 +27,6 @@
 
 - 企业采购BOM预检：`python tools/bom_review.py data/examples/bom-dual-fabric.json`，见[采购工作表](../industry/procurement.md)。检查原生端口、链路速率、交换故障域、SKU和报价完整性；不采购、不自动授权。
 - 解码时延离线证伪：`python tools/decode_sweep.py data/simulation/decode-affine.json`，见[研究协议](../research/innovation-measurement-gap.md)，训练与留出分离，保留非线性反例。
+
+- 能耗与质量练习：`python tools/energy_lesson.py data/simulation/energy-lesson.json`，见[测量工程教材](../research/energy-quality-lab.md)。
+- 带宽感知准入对照：`python tools/admission_probe.py data/simulation/admission-probe.json`，见[研究课题](../research/innovation-unified-memory-scheduling.md)。
