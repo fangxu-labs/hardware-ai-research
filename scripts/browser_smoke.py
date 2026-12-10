@@ -56,6 +56,18 @@ def checks(page,base):
     layout("planning")
     open_page(prefix+"catalog.html");page.locator("#q").fill("英伟达")
     assert page.locator("#results article").count()>0
+    page.locator("#kind").select_option("infrastructure")
+    page.locator("#q").fill("400G")
+    page.locator("#category").select_option("switch")
+    assert page.locator("#results article").count()==3
+    assert "CRS812" in text("results") and "400" in text("results")
+    assert page.locator("#results a[href^='https://']").count()>=3
+    page.locator("#kind").select_option("modalities")
+    page.locator("#q").fill("语音识别")
+    assert page.locator("#results article").count()==1
+    assert "whisper-large-v3" in text("results") and "非商业许可审查" in text("results")
+    page.locator("#q").fill("不存在的型号XYZ")
+    assert page.locator("#results article").count()==0
     layout("catalog")
     open_page(prefix+"resources.html")
     for b in page.locator("#forms button").all():b.click()
