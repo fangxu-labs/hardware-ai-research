@@ -32,6 +32,12 @@ def validate(hardware, models, sources):
         elif k=="server":
             if not integer(s["socket_count"]) or not integer(s["dimm_slots"]):
                 raise ValueError("server configuration")
+        elif k=="storage":
+            if not all(integer(s[k]) for k in ("rack_u","controllers","drive_slots")) or not positive(s["max_raw_pb"]) or not s["min_ontap"]:
+                raise ValueError("storage HA specification")
+        elif k=="optics":
+            if not positive(s["rate_gbps"]) or not isinstance(s["sku"],str) or not s["sku"] or not s["reference_role"] or (s["reach_m"] is not None and not positive(s["reach_m"])):
+                raise ValueError("optical component specification")
         elif k=="ssd":
             if not s["interface"] or any(v is not None and not positive(v) for v in (s["capacity_tb"],s["sequential_read_gb_s"],s["sequential_write_gb_s"])):
                 raise ValueError("SSD specification")
