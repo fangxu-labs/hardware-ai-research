@@ -30,3 +30,5 @@
 
 - 能耗与质量练习：`python tools/energy_lesson.py data/simulation/energy-lesson.json`，见[测量工程教材](../research/energy-quality-lab.md)。
 - 带宽感知准入对照：`python tools/admission_probe.py data/simulation/admission-probe.json`，见[研究课题](../research/innovation-unified-memory-scheduling.md)。
+
+- 分块Attention练习：`python tools/attention_blocking.py`，见[算法教材](../research/attention-blocking.md)。

@@ -84,6 +84,12 @@ def checks(page,base):
     assert page.locator("#results article").count()==3
     page.locator("#scenario").select_option("Offline")
     assert "101,527" in page.locator("#results").inner_text()
+    page.locator("#count").select_option("")
+    page.locator("#benchmark").select_option("deepseek-r1")
+    page.locator("#scenario").select_option("Server")
+    assert page.locator("#results article").count()==1 and "18,592.2" in text("results")
+    page.locator("#scenario").select_option("Interactive")
+    assert page.locator("#results article").count()==0
     layout("benchmarks")
     open_page("/academy/practice.html");page.locator("#track").select_option("L01")
     page.locator("#Q01").fill("14");click("submit");assert "正确 1/6" in text("score")

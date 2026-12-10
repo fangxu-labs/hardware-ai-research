@@ -102,6 +102,7 @@ nav:
   - RDMA拥塞、InfiniBand、DPU与光互联: research/fabric-congestion-optics.md
   - 数据中心高可用与服务器整机BOM验收: research/server-ha-bom.md
   - 虚拟化、设备直通与算子编译优化: research/virtualization-compiler-optimization.md
+  - 分块Attention与在线Softmax: research/attention-blocking.md
   - 生成采样、多模态表征与评估统计: research/generation-multimodal.md
   - 多智能体状态、知识交换与产业数据解读: research/agent-state-market.md
   - 公开性能数据库: research/performance-database.md

@@ -1705,9 +1705,9 @@ window.HarCatalog = {
       "id": "MDL-0018",
       "name": "Llama-3.2-1B-Instruct",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "restricted-config",
       "scope": "gqa",
-      "revision": null,
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
       "source_ids": [
         "SRC-0094",
         "SRC-0192",
@@ -1724,9 +1724,9 @@ window.HarCatalog = {
       "id": "MDL-0019",
       "name": "Llama-3.2-3B-Instruct",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "restricted-config",
       "scope": "gqa",
-      "revision": null,
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
       "source_ids": [
         "SRC-0094",
         "SRC-0196",
@@ -1743,9 +1743,9 @@ window.HarCatalog = {
       "id": "MDL-0020",
       "name": "Llama-3.2-11B-Vision-Instruct",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "restricted-config",
       "scope": "gqa",
-      "revision": null,
+      "revision": "9eb2daaa8597bf192a8b0e73f848f3a102794df5",
       "source_ids": [
         "SRC-0094",
         "SRC-0199",
@@ -1780,9 +1780,9 @@ window.HarCatalog = {
       "id": "MDL-0022",
       "name": "Llama-4-Maverick-17B-128E-Instruct",
       "category": "moe",
-      "status": "revision-pending",
+      "status": "restricted-config",
       "scope": null,
-      "revision": null,
+      "revision": "73d14711bcc77c16df3470856949c3764056b617",
       "source_ids": [
         "SRC-0208",
         "SRC-0204",
@@ -5210,6 +5210,30 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "publisher web observation 2026-12-10",
       "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
+    },
+    {
+      "id": "SRC-0405",
+      "name": "FlashAttention-2 version 1 full paper",
+      "category": "K07",
+      "status": "pending",
+      "scope": "arXiv:2307.08691v1",
+      "url": "https://arxiv.org/html/2307.08691v1"
+    },
+    {
+      "id": "SRC-0406",
+      "name": "ASML EUV lithography systems and history",
+      "category": "K02",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10",
+      "url": "https://www.asml.com/en/products/euv-lithography-systems"
+    },
+    {
+      "id": "SRC-0407",
+      "name": "ASML TWINSCAN EXE:5200B",
+      "category": "K02",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10",
+      "url": "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b"
     }
   ]
 };

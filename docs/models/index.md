@@ -1,6 +1,6 @@
 # 模型统一目录（M3 候审）
 
-31个发布名称，26个已定位 revision；取得提交号不代表读取对应配置。版本证据保留分级，未知不填充。主模型参数、张量计数、文件字节必须分开。
+31个发布名称，30个已定位 revision；取得提交号不代表读取对应配置。版本证据保留分级，未知不填充。主模型参数、张量计数、文件字节必须分开。
 
 | ID | 模型 | 架构 | 注意力 | 配置证据状态 | 来源 |
 |---|---|---|---|---|---|
@@ -21,11 +21,11 @@
 | MDL-0015 | Qwen3-8B | dense | gqa | reported-config-observation | SRC-0179、SRC-0176、SRC-0178、SRC-0177、SRC-0093 |
 | MDL-0016 | Qwen2.5-Coder-32B-Instruct | dense | gqa | reported-config-observation | SRC-0184、SRC-0181、SRC-0183、SRC-0182、SRC-0180 |
 | MDL-0017 | Qwen2.5-VL-72B-Instruct | dense | gqa | reported-config-observation | SRC-0189、SRC-0186、SRC-0188、SRC-0187、SRC-0185 |
-| MDL-0018 | Llama-3.2-1B-Instruct | dense | gqa | revision-pending | SRC-0094、SRC-0192、SRC-0190、SRC-0193、SRC-0191 |
-| MDL-0019 | Llama-3.2-3B-Instruct | dense | gqa | revision-pending | SRC-0094、SRC-0196、SRC-0194、SRC-0193、SRC-0195 |
-| MDL-0020 | Llama-3.2-11B-Vision-Instruct | dense | gqa | revision-pending | SRC-0094、SRC-0199、SRC-0197、SRC-0200、SRC-0198 |
+| MDL-0018 | Llama-3.2-1B-Instruct | dense | gqa | restricted-config | SRC-0094、SRC-0192、SRC-0190、SRC-0193、SRC-0191 |
+| MDL-0019 | Llama-3.2-3B-Instruct | dense | gqa | restricted-config | SRC-0094、SRC-0196、SRC-0194、SRC-0193、SRC-0195 |
+| MDL-0020 | Llama-3.2-11B-Vision-Instruct | dense | gqa | restricted-config | SRC-0094、SRC-0199、SRC-0197、SRC-0200、SRC-0198 |
 | MDL-0021 | Llama-4-Scout-17B-16E-Instruct | moe | 未知 | revision-pending | SRC-0203、SRC-0204、SRC-0201、SRC-0205、SRC-0202 |
-| MDL-0022 | Llama-4-Maverick-17B-128E-Instruct | moe | 未知 | revision-pending | SRC-0208、SRC-0204、SRC-0206、SRC-0205、SRC-0207 |
+| MDL-0022 | Llama-4-Maverick-17B-128E-Instruct | moe | 未知 | restricted-config | SRC-0208、SRC-0204、SRC-0206、SRC-0205、SRC-0207 |
 | MDL-0023 | DeepSeek-V3.1 | moe | mla | reported-config-observation | SRC-0213、SRC-0210、SRC-0209、SRC-0212、SRC-0214、SRC-0211、SRC-0103 |
 | MDL-0024 | DeepSeek-V3.2 | moe | mla | reported-config-observation | SRC-0219、SRC-0217、SRC-0216、SRC-0215、SRC-0220、SRC-0218 |
 | MDL-0025 | Kimi-K2-Instruct | moe | mla | reported-config-observation | SRC-0225、SRC-0223、SRC-0222、SRC-0221、SRC-0226、SRC-0224 |
@@ -42,3 +42,5 @@ DeepSeek-V3/R1官方主模型671B与发布权重口径不同；精确张量差�
 MDL-0031补证固定配置及LICENSE：850026973460d40368212eb5cc8ac84695bdcd18，实际张量计数仍未知，不称最新版本。
 
 - [非纯文本模型目录](modalities.md)：首批4个语音、视觉表征、图像与视频模型；4个已定位revision、2个已读取固定配置，单独统计；并非许可或部署批准。
+
+2026-12-10：4个Meta模型公开API返回完整revision（SRC-0190/0194/0197/0206）；Scout本轮API不可读，历史观察不升级为本轮复核。仍未读门控完整配置与固定许可证；商业许可未评估。

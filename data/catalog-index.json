@@ -1492,8 +1492,8 @@
       "id": "MDL-0018",
       "name": "Llama-3.2-1B-Instruct",
       "organization": "Meta",
-      "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "revision_status": "public metadata revision verified 2026-12-10; gated full config not read",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
@@ -1514,14 +1514,14 @@
       "reported_checkpoint_or_other_count_b": 1.24,
       "parameter_count_scope": "Original Muse observations retained; tensor count, main parameters and file bytes are distinct.",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "restricted-config"
     },
     {
       "id": "MDL-0019",
       "name": "Llama-3.2-3B-Instruct",
       "organization": "Meta",
-      "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "revision_status": "public metadata revision verified 2026-12-10; gated full config not read",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
@@ -1542,14 +1542,14 @@
       "reported_checkpoint_or_other_count_b": 3.21,
       "parameter_count_scope": "Original Muse observations retained; tensor count, main parameters and file bytes are distinct.",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "restricted-config"
     },
     {
       "id": "MDL-0020",
       "name": "Llama-3.2-11B-Vision-Instruct",
       "organization": "Meta",
-      "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision": "9eb2daaa8597bf192a8b0e73f848f3a102794df5",
+      "revision_status": "public metadata revision verified 2026-12-10; gated full config not read",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
@@ -1570,7 +1570,7 @@
       "reported_checkpoint_or_other_count_b": 10.67,
       "parameter_count_scope": "Original Muse observations retained; tensor count, main parameters and file bytes are distinct.",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "restricted-config"
     },
     {
       "id": "MDL-0021",
@@ -1604,8 +1604,8 @@
       "id": "MDL-0022",
       "name": "Llama-4-Maverick-17B-128E-Instruct",
       "organization": "Meta",
-      "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision": "73d14711bcc77c16df3470856949c3764056b617",
+      "revision_status": "public metadata revision verified 2026-12-10; gated full config not read",
       "architecture": "moe",
       "attention": null,
       "source_ids": [
@@ -1626,7 +1626,7 @@
       "reported_checkpoint_or_other_count_b": 401.58,
       "parameter_count_scope": "Original Muse observations retained; tensor count, main parameters and file bytes are distinct.",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "restricted-config"
     },
     {
       "id": "MDL-0023",

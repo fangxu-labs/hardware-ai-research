@@ -192,7 +192,7 @@
       "title": "十二学科分层知识地图",
       "criterion": "72项首期有限知识点全部具备可阅读材料或明确的真实实验数据闭环；能力目标和先修关系明确",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "data/knowledge-topics.json",
         "docs/knowledge/index.md",
@@ -204,7 +204,7 @@
       ],
       "next": "72项有限范围全部关联候审阅读；K11新增公开结果复算与合成能耗练习。真实性能、计量及教学效果仍由原外部工作包验证，不等于掌握率。",
       "dependency": "真实性能和能耗数据需获授权设备及计量",
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48528801911",
       "approval": "deferred"
     },
     {
@@ -217,9 +217,11 @@
       "evidence": [
         "docs/research/knowledge-gap-ledger.md",
         "docs/review/MUSE-006-review.md",
-        "docs/academy/specialist-courses.md"
+        "docs/academy/specialist-courses.md",
+        "docs/research/attention-blocking.md",
+        "tools/attention_blocking.py"
       ],
-      "next": "复核新增教材，扩展芯片/算子/理论的源码、论文和工程例",
+      "next": "新增RES-0046固定论文分块Attention推导和可执行等价练习；仍需独立复核既有教材及更深学科章节。",
       "dependency": null,
       "verification_ref": "20篇已独立审核，其余仍有缺口",
       "approval": "deferred"
@@ -230,7 +232,7 @@
       "title": "计算硬件数据库",
       "criterion": "主流、历史、国产计算产品有唯一身份、规格口径、证据和明确空值",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "data/hardware.json",
         "data/hardware/catalog.json",
@@ -241,7 +243,7 @@
       ],
       "next": "58个计算硬件身份、56个含数值，保留历史及国产型号，新增MI350X/MI355X、RTX PRO 6000两版、DGX B300标称单GPU。未知与变体口径保留，持续扩展和逐源复核；不是全球产品穷尽。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48528801911",
       "approval": "deferred"
     },
     {
@@ -278,9 +280,10 @@
         "docs/research/model-database.md",
         "docs/models/modalities.md",
         "tools/extended_catalog.py",
-        "scripts/knowledge_exchange.py"
+        "scripts/knowledge_exchange.py",
+        "docs/models/index.md"
       ],
-      "next": "非文本4个revision全部定位、两份固定配置实际读取、Wan固定LICENSE文本可见，已接入目录与交换；仍需其余模型配置、权重与组件许可、历史代表性及独立审核。",
+      "next": "31个文本/视觉语言身份中30个已定位revision；四个非纯文本身份均定位；Scout本轮公开API不可读，门控配置及固定许可仍待获取。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -393,14 +396,16 @@
       "domain": "R01",
       "title": "公开性能与跨设备报告",
       "criterion": "固定公开报告、场景、精度、版本及可比性边界；外部报告与本地实测分账",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "data/benchmarks/public-results.json",
         "tools/benchmark_catalog.py",
-        "docs/research/performance-database.md"
+        "docs/research/performance-database.md",
+        "docs/tools/browser/benchmarks.html",
+        "tools/test_benchmark_catalog.py"
       ],
-      "next": "扩充真实公开工作负载/设备/能耗报告，逐条核对原始证据",
+      "next": "19条固定MLPerf 5.1报告、5个benchmark身份，原始报告与本地实测分账，跨模型/场景/单位不可混比；功耗及实际独立实验继续补证。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -562,7 +567,7 @@
         "docs/industry/supply-chain.md",
         "docs/industry/software-ecosystem.md"
       ],
-      "next": "扩充全球厂商和产业链证据、国产及历史产品演进",
+      "next": "补入ASML一手设备演进及ZEISS光学链路；继续核对全球代工、国产、封装、存储和供应商份额范围。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"

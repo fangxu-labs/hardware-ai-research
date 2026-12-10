@@ -7,10 +7,11 @@ class BenchmarkCatalogTests(unittest.TestCase):
     def setUp(self):
         self.rows=json.loads((ROOT/"data/benchmarks/public-results.json").read_text())["records"]
         self.sources={x["id"]:x["url"] for x in json.loads((ROOT/"sources/registry.json").read_text())}
-    def test_catalog(self):self.assertEqual(m.validate(self.rows,self.sources),8)
+    def test_catalog(self):self.assertEqual(m.validate(self.rows,self.sources),19)
     def test_scope(self):
         self.assertTrue(m.comparable(self.rows[2],self.rows[4]))
         self.assertFalse(m.comparable(self.rows[2],self.rows[3]))
+        self.assertFalse(m.comparable(self.rows[6],next(x for x in self.rows if x["benchmark"]=="deepseek-r1" and x["scenario"]=="Server")))
         self.assertFalse(m.compare(self.rows[0],self.rows[2])["same_accelerator_count"])
         with self.assertRaises(ValueError):m.compare(self.rows[0],self.rows[1])
     def test_integrity(self):

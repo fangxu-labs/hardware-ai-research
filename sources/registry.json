@@ -8482,5 +8482,68 @@
       "scope": "仅链接及必要事实；不授权资产再分发",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0405",
+    "domain": "K07",
+    "title": "FlashAttention-2 version 1 full paper",
+    "url": "https://arxiv.org/html/2307.08691v1",
+    "type": "paper",
+    "version": "arXiv:2307.08691v1",
+    "focus": "算法分块、在线归一化、GPU并行及warp划分；不引入论文原文",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取发布者公开原始页面相关正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立解释；未授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0406",
+    "domain": "K02",
+    "title": "ASML EUV lithography systems and history",
+    "url": "https://www.asml.com/en/products/euv-lithography-systems",
+    "type": "official",
+    "version": "dated web observation 2026-12-10",
+    "focus": "EUV 2013生产系统、2023 High NA交付、NA变化",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取发布者公开原始页面相关正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立解释；未授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0407",
+    "domain": "K02",
+    "title": "ASML TWINSCAN EXE:5200B",
+    "url": "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b",
+    "type": "official",
+    "version": "dated web observation 2026-12-10",
+    "focus": "0.55 NA、8 nm标称分辨率、ZEISS SMT合作；非良率及制程节点",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取发布者公开原始页面相关正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立解释；未授权原始资产再分发",
+      "reuse": "link-only"
+    }
   }
 ]

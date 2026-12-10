@@ -17,3 +17,7 @@ KVM向用户态VMM提供内核虚拟化接口，虚拟机的vCPU、guest内存�
 - SRC-0362：[Linux KVM API](https://docs.kernel.org/6.12/virt/kvm/api.html)（6.12）
 - SRC-0363：[Linux VFIO](https://docs.kernel.org/6.12/driver-api/vfio.html)（6.12）
 - SRC-0364：[TensorRT Layer Fusion Catalog](https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/performance/fusion-catalog.html)（11.5.0）
+
+## 算子深度练习
+
+[分块Attention与在线Softmax](attention-blocking.md)提供论文固定版本、完整推导、参考代码及数值等价验证；只验证算法，不声称CPU教学程序等于GPU优化内核。

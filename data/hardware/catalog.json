@@ -11,10 +11,10 @@
     "memory_scope": "shared-system",
     "bandwidth_basis": "vendor-rated nominal or maximum; decimal GB/s",
     "source_id": "SRC-0028",
-    "checked_on": "2026-12-08",
+    "checked_on": "2026-12-10",
     "evidence": "E2",
     "status": "M3-candidate",
-    "note": "统一内存为整机共享，不是专用 GPU 显存"
+    "note": "统一内存为整机共享，不是专用GPU显存；官方硬件指南2026-11-25修订：GB10 SoC TDP 140W，整机配240W电源；不能当作实测功耗。两QSFP ConnectX-7与10GbE RJ45用途不同。"
   },
   {
     "id": "HW-NVIDIA-H100-SXM",

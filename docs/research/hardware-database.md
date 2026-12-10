@@ -101,3 +101,7 @@
 | B300 (DGX B300 nominal GPU) | 288 | 未知 | 未知 / 未知 | 未知 | [SRC-0404](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html) |
 
 MI350X与MI355X容量、带宽相同，矩阵峰值及板功率不同；两款RTX 96GB并不代表带宽相同。B300只记录DGX手册单GPU标称容量，不把整机总吞吐或供电除以卡数当成单卡测量。具体未知字段见原始JSON notes。
+
+## DGX Spark 复核（2026-12-10）
+
+SRC-0028 [原厂硬件指南](https://docs.nvidia.com/dgx/dgx-spark/hardware.html) 2026-11-25修订明确128GB整机LPDDR5X共享内存、273GB/s标称带宽、GB10 SoC 140W TDP、240W配套电源，以及两个ConnectX-7 QSFP接口和一个10GbE RJ45口。240W为电源额定值，不是整机功耗；140W为SoC设计功率，不是GPU独占功耗。不能把四台整机的512GB总内存视为单一GPU共享地址空间，跨节点依赖具体引擎、通信与分片。原厂页面未在此次规格表中给出每端口有效RDMA吞吐，必须另核链路、拓扑及实测。
