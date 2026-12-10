@@ -120,8 +120,8 @@
 | K11-02 | 容量预算 | 分账权重、缓存及运行时 | [候审阅读](../research/model-fit-baseline.md) |
 | K11-03 | 实验可复现性 | 冻结协议与原始证据 | [候审阅读](../research/experiment-standards.md) |
 | K11-04 | 排队模拟 | 区分模拟与实际测量 | [候审阅读](../research/experiment-portfolio.md) |
-| K11-05 | 性能数据库 | 建立可比较的跨设备实测数据 | 待补研究 |
-| K11-06 | 能耗与质量实测 | 控制温度、质量、功耗及不确定性 | 待补研究 |
+| K11-05 | 性能数据库 | 建立可比较的跨设备实测数据 | [候审阅读](../research/performance-database.md)；真实设备验证仍待完成 |
+| K11-06 | 能耗与质量实测 | 控制温度、质量、功耗及不确定性 | [候审阅读及合成练习](../research/energy-quality-lab.md)；真实设备验证仍待完成 |
 
 ## K12 产业与商业
 
