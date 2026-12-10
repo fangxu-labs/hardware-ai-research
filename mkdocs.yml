@@ -25,6 +25,7 @@ nav:
       - 研究人员: academy/researcher.md
       - 企业管理: academy/management.md
       - 学习学院验收评估: academy/assessment.md
+      - 综合考核项目: academy/capstone-labs.md
   - 企业方案:
       - 方案总纲: solutions/index.md
       - SOL-0001 内部知识问答: solutions/sol-0001-internal-qa.md

@@ -66,8 +66,15 @@ def checks(page,base):
     click("net-run");assert json.loads(text("net-out"))["linkGbps"]==200
     click("plan-run");assert json.loads(text("plan-out"))["rankGB"]==48
     layout("deployment")
+    open_page(prefix+"benchmarks.html")
+    assert page.locator("#results article").count()==4
+    page.locator("#count").select_option("8")
+    assert page.locator("#results article").count()==3
+    page.locator("#scenario").select_option("Offline")
+    assert "101,527" in page.locator("#results").inner_text()
+    layout("benchmarks")
     open_page("/academy/practice.html");page.locator("#track").select_option("L01")
-    page.locator("#Q01").fill("14");click("submit");assert "正确 1/3" in text("score")
+    page.locator("#Q01").fill("14");click("submit");assert "正确 1/6" in text("score")
     layout("practice")
     open_page("/academy/learning.html")
     page.get_by_label("K01-01 学习状态").select_option("practiced")
@@ -80,7 +87,7 @@ def checks(page,base):
     expect(page.locator(".arithmatex .katex").first).to_be_visible()
     assert page.locator(".katex-error").count()==0
     layout("math")
-    return 10
+    return 11
 def main():
     if not (ROOT/"site/index.html").exists():raise SystemExit("Build site first.")
     with serve() as base,sync_playwright() as pw:

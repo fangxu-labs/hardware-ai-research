@@ -208,5 +208,215 @@ window.HarPractice = [
     "tolerance": 0.001,
     "explanation": "80000/(60000−20000)=2；不含不确定性。",
     "reading": "research/enterprise-selection-tco.md"
+  },
+  {
+    "id": "Q22",
+    "track": "L01",
+    "prompt": "一百万条记录有序且可随机访问，二分搜索最坏比较次数的数量级（取ceil(log2(N+1))）？",
+    "answer": 20,
+    "unit": "次",
+    "tolerance": 0,
+    "explanation": "ceil(log2(1000001))=20。",
+    "reading": "research/algorithms-compiler.md"
+  },
+  {
+    "id": "Q23",
+    "track": "L01",
+    "prompt": "256GiB本地内存、128GiB扩展内存、32GiB保留，名义系统预算？",
+    "answer": 352,
+    "unit": "GiB",
+    "tolerance": 0,
+    "explanation": "256+128−32=352；不是独立显存。",
+    "reading": "research/cxl-distributed-storage.md"
+  },
+  {
+    "id": "Q24",
+    "track": "L01",
+    "prompt": "224×224图像按16×16非重叠patch切分，不计特殊token，patch数量？",
+    "answer": 196,
+    "unit": "个",
+    "tolerance": 0,
+    "explanation": "14×14=196。",
+    "reading": "research/generation-multimodal.md"
+  },
+  {
+    "id": "Q25",
+    "track": "L02",
+    "prompt": "cpu.max为150000 100000，相当于多少逻辑CPU的平均时间额度？",
+    "answer": 1.5,
+    "unit": "CPU",
+    "tolerance": 0.001,
+    "explanation": "150000/100000=1.5；不代表绑核。",
+    "reading": "research/container-resource-governance.md"
+  },
+  {
+    "id": "Q26",
+    "track": "L02",
+    "prompt": "10秒内完成40000次I/O，平均IOPS？",
+    "answer": 4000,
+    "unit": "IOPS",
+    "tolerance": 0,
+    "explanation": "40000/10=4000。",
+    "reading": "research/storage-observability.md"
+  },
+  {
+    "id": "Q27",
+    "track": "L02",
+    "prompt": "2000W负载、两只1600W电源按1+1设计，损失一只后功率预算缺口？",
+    "answer": 400,
+    "unit": "W",
+    "tolerance": 0,
+    "explanation": "2000−1600=400；须核对原厂降额。",
+    "reading": "research/server-ha-bom.md"
+  },
+  {
+    "id": "Q28",
+    "track": "L03",
+    "prompt": "四个候选概率0.5、0.3、0.15、0.05，理想top-p=0.8截断后首候选概率？",
+    "answer": 0.625,
+    "unit": "概率",
+    "tolerance": 0.0001,
+    "explanation": "0.5/(0.5+0.3)=0.625。",
+    "reading": "research/generation-multimodal.md"
+  },
+  {
+    "id": "Q29",
+    "track": "L03",
+    "prompt": "94层、4KV头、128维、BF16，全量GQA每Token理想KV字节？",
+    "answer": 192512,
+    "unit": "B",
+    "tolerance": 0,
+    "explanation": "2×94×4×128×2=192512。",
+    "reading": "research/attention-kv.md"
+  },
+  {
+    "id": "Q30",
+    "track": "L03",
+    "prompt": "相关文档4项，检索结果5项中3项相关，Recall百分比？",
+    "answer": 75,
+    "unit": "%",
+    "tolerance": 0.01,
+    "explanation": "3/4×100=75%。",
+    "reading": "research/rag-evaluation.md"
+  },
+  {
+    "id": "Q31",
+    "track": "L04",
+    "prompt": "250MHz流水线、II=2，理想稳态吞吐为多少百万项/s？",
+    "answer": 125,
+    "unit": "M项/s",
+    "tolerance": 0.001,
+    "explanation": "250/2=125，不计带宽瓶颈。",
+    "reading": "research/programmable-accelerators.md"
+  },
+  {
+    "id": "Q32",
+    "track": "L04",
+    "prompt": "8×200G下行、3×400G上行，聚合超售比（下/上）？",
+    "answer": 1.3333333333333333,
+    "unit": "倍",
+    "tolerance": 0.01,
+    "explanation": "1600/1200≈1.333；非单流带宽。",
+    "reading": "research/server-ha-bom.md"
+  },
+  {
+    "id": "Q33",
+    "track": "L04",
+    "prompt": "200Gb/s成功协商、80%有效率，单链路传输8GB所需秒数？",
+    "answer": 0.4,
+    "unit": "s",
+    "tolerance": 0.001,
+    "explanation": "8/(200/8×0.8)=0.4。",
+    "reading": "research/fabric-congestion-optics.md"
+  },
+  {
+    "id": "Q34",
+    "track": "L05",
+    "prompt": "12000币种单位晶圆加工费、600裸片、70%良率，预计单个良裸片加工费？",
+    "answer": 28.571428571428573,
+    "unit": "币种单位",
+    "tolerance": 0.01,
+    "explanation": "12000/(600×0.7)=28.5714；非报价。",
+    "reading": "research/eda-chip-economics.md"
+  },
+  {
+    "id": "Q35",
+    "track": "L05",
+    "prompt": "90TB原始存储容量，3副本的理想逻辑容量？",
+    "answer": 30,
+    "unit": "TB",
+    "tolerance": 0.001,
+    "explanation": "90/3=30，未计水位与元数据。",
+    "reading": "research/cxl-distributed-storage.md"
+  },
+  {
+    "id": "Q36",
+    "track": "L05",
+    "prompt": "服务直接成本17000元，假设目标毛利30%，不含税的情景价格？",
+    "answer": 24285.714285714286,
+    "unit": "元",
+    "tolerance": 0.01,
+    "explanation": "17000/(1−0.30)≈24285.71。",
+    "reading": "industry/service-delivery-kit.md"
+  },
+  {
+    "id": "Q37",
+    "track": "L06",
+    "prompt": "n=5、均值12ms、s=2ms、t=2.776，均值置信区间半宽？",
+    "answer": 2.482929882215766,
+    "unit": "ms",
+    "tolerance": 0.01,
+    "explanation": "t×s/√n≈2.483；不是p95区间。",
+    "reading": "research/generation-multimodal.md"
+  },
+  {
+    "id": "Q38",
+    "track": "L06",
+    "prompt": "两个任务20和30分钟完全并行，随后独立评审15分钟，理想关键路径？",
+    "answer": 45,
+    "unit": "分钟",
+    "tolerance": 0,
+    "explanation": "max(20,30)+15=45。",
+    "reading": "research/agent-state-market.md"
+  },
+  {
+    "id": "Q39",
+    "track": "L06",
+    "prompt": "固定100个合成问题，80个通过；另发现1次越权。问质量通过率百分比（权限硬门禁另判失败）？",
+    "answer": 80,
+    "unit": "%",
+    "tolerance": 0,
+    "explanation": "80/100=80%；不能掩盖越权。",
+    "reading": "research/rag-evaluation.md"
+  },
+  {
+    "id": "Q40",
+    "track": "L07",
+    "prompt": "市场同范围销售额100亿元，A厂商25亿元，金额份额百分比？",
+    "answer": 25,
+    "unit": "%",
+    "tolerance": 0,
+    "explanation": "25/100×100=25%。",
+    "reading": "research/agent-state-market.md"
+  },
+  {
+    "id": "Q41",
+    "track": "L07",
+    "prompt": "IT负载500kW、设施650kW，PUE？",
+    "answer": 1.3,
+    "unit": "倍",
+    "tolerance": 0.001,
+    "explanation": "650/500=1.3，同一统计边界。",
+    "reading": "research/servers-datacenters.md"
+  },
+  {
+    "id": "Q42",
+    "track": "L07",
+    "prompt": "模型项目年度毛收益12万元、年度运维4万元、初始投入20万元，静态回收期？",
+    "answer": 2.5,
+    "unit": "年",
+    "tolerance": 0.001,
+    "explanation": "20/(12−4)=2.5。",
+    "reading": "research/enterprise-selection-tco.md"
   }
 ];
