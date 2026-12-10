@@ -1,6 +1,6 @@
 # 硬件统一目录（M3 候审）
 
-53个产品身份，51个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
+58个产品身份，56个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
 
 | ID | 产品 | 容量归属 | 状态 | 来源 |
 |---|---|---|---|---|
@@ -57,6 +57,12 @@
 | HW-0045 | MetaX C500 | device-or-board; verify variant | candidate | SRC-0172 |
 | HW-0046 | Google TPU v6e | device-or-board; verify variant | candidate | SRC-0173 |
 | HW-0047 | NVIDIA A30 | device-or-board; verify variant | candidate | SRC-0174、SRC-0175 |
+
+| HW-0048 | MI350X | device-or-board; verify variant | candidate | SRC-0400 |
+| HW-0049 | MI355X | device-or-board; verify variant | candidate | SRC-0401 |
+| HW-0050 | RTX PRO 6000 Blackwell Server Edition | device-or-board; verify variant | candidate | SRC-0402 |
+| HW-0051 | RTX PRO 6000 Blackwell Workstation Edition | device-or-board; verify variant | candidate | SRC-0403 |
+| HW-0052 | B300 (DGX B300 nominal GPU) | device-or-board; verify variant | candidate | SRC-0404 |
 
 [原始规格记录](../research/hardware-database.md)；机器索引 data/catalog-index.json。
 
