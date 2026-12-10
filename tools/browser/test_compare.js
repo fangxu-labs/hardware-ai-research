@@ -223,9 +223,9 @@ ok("snapshot: compare-data.js matches data/hardware.json + catalog + models.json
   assert.equal(new Set(mdIds).size, mdIds.length);
 });
 
-ok("lists: listHardware/listModels return 53 / 31 entries", () => {
-  assert.equal(compare.listHardware(data).length, 53);
-  assert.equal(compare.listModels(data).length, 31);
+ok("lists: listHardware/listModels expose every snapshot entry", () => {
+  assert.equal(compare.listHardware(data).length, data.hardware.length);
+  assert.equal(compare.listModels(data).length, data.models.length);
   assert.equal(compare.listModels(data).find((m) => m.id === "MDL-0021").kv_known, false);
   assert.equal(compare.listModels(data).find((m) => m.id === "MDL-0001").kv_known, true);
 });
