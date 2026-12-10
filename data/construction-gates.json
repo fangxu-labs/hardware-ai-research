@@ -53,9 +53,10 @@
         "governance/licensing-policy.md",
         "sources/registry.json",
         "data/evidence/source-review-queue.json",
-        "scripts/check_license_evidence.py"
+        "scripts/check_license_evidence.py",
+        "data/evidence/linux-doc-license-observations.json"
       ],
-      "next": "按来源类别分批核验具体资产条款，保留NOASSERTION与link-only；完善证据状态",
+      "next": "七份Linux文档源文件头部许可补证；仍需逐资产明确适用范围与历史版本，保留link-only，不自动授权。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -397,7 +398,7 @@
       "title": "公开性能与跨设备报告",
       "criterion": "固定公开报告、场景、精度、版本及可比性边界；外部报告与本地实测分账",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "data/benchmarks/public-results.json",
         "tools/benchmark_catalog.py",
@@ -407,7 +408,7 @@
       ],
       "next": "19条固定MLPerf 5.1报告、5个benchmark身份，原始报告与本地实测分账，跨模型/场景/单位不可混比；功耗及实际独立实验继续补证。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48532883928",
       "approval": "deferred"
     },
     {
