@@ -8209,5 +8209,68 @@
       "scope": "具体资产许可待审；仅链接",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0392",
+    "domain": "K06",
+    "title": "Lenovo ThinkSystem SR675 V3 product guide",
+    "url": "https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "3U、双路平台、DIMM槽位与GPU/背板配置约束",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取厂商相关规格或BOM表格；未验证实物与供应",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；具体资产许可待核验",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0393",
+    "domain": "K04",
+    "title": "NetApp AFF A90 key specifications",
+    "url": "https://docs.netapp.com/us-en/ontap-systems/a70-90/a90-key-specifications.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "单机箱HA对、原始容量及扩展口径",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取厂商相关规格或BOM表格；未验证实物与供应",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；具体资产许可待核验",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0394",
+    "domain": "K05",
+    "title": "NVIDIA DGX B300 SuperPOD major components",
+    "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "参考设计物料订货号与光模块应用场景",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取厂商相关规格或BOM表格；未验证实物与供应",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；具体资产许可待核验",
+      "reuse": "link-only"
+    }
   }
 ]
