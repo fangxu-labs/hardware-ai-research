@@ -3151,6 +3151,186 @@
       "next_review": "verify exact asset and terms",
       "project_reuse": "link-only",
       "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0351",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0352",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0353",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0354",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0355",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0356",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0357",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0358",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0359",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0360",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0361",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0362",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0363",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0364",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0365",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0366",
+      "category": "paper",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0367",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0368",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0369",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0370",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
     }
   ]
 }

@@ -108,6 +108,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/industry/service-delivery-kit.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/industry/software-ecosystem.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -128,7 +133,17 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/knowledge/topics.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/models/index.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/agent-state-market.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -139,6 +154,11 @@
     },
     {
       "path": "docs/research/ai-safety.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/algorithms-compiler.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -183,12 +203,22 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/cxl-distributed-storage.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/dense-vs-moe.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
     {
       "path": "docs/research/discovery-proposal.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/eda-chip-economics.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -213,7 +243,17 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/fabric-congestion-optics.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/finetuning-rl.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/generation-multimodal.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -298,6 +338,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/programmable-accelerators.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/quantization.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -328,6 +373,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/server-ha-bom.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/servers-datacenters.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -354,6 +404,11 @@
     },
     {
       "path": "docs/research/unified-memory-inference.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/virtualization-compiler-optimization.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -406,16 +461,6 @@
       "path": "sources/registry.json",
       "kind": "json",
       "maturity": "source-observations-not-independent-approval"
-    },
-    {
-      "path": "docs/knowledge/topics.md",
-      "kind": "markdown",
-      "maturity": "candidate-unreviewed"
-    },
-    {
-      "path": "docs/industry/service-delivery-kit.md",
-      "kind": "markdown",
-      "maturity": "candidate-unreviewed"
     }
   ]
 }

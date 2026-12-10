@@ -4202,6 +4202,166 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling; observed 2026-12-10",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "id": "SRC-0351",
+      "name": "MIT 6.006 Introduction to Algorithms",
+      "category": "K01",
+      "status": "pending",
+      "scope": "2020 spring",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    },
+    {
+      "id": "SRC-0352",
+      "name": "LLVM Language Reference Manual",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://llvm.org/docs/LangRef.html"
+    },
+    {
+      "id": "SRC-0353",
+      "name": "Yosys introduction",
+      "category": "K02",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://github.com/YosysHQ/yosys/blob/main/docs/source/introduction.rst?plain=true"
+    },
+    {
+      "id": "SRC-0354",
+      "name": "AMD Vitis HLS Pipelining Loops",
+      "category": "K03",
+      "status": "pending",
+      "scope": "2024.1",
+      "url": "https://docs.amd.com/r/2024.1-English/ug1399-vitis-hls/Pipelining-Loops"
+    },
+    {
+      "id": "SRC-0355",
+      "name": "Linux CXL device types",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.kernel.org/driver-api/cxl/devices/device-types.html"
+    },
+    {
+      "id": "SRC-0356",
+      "name": "Linux CXL memory devices",
+      "category": "K04",
+      "status": "pending",
+      "scope": "6.15",
+      "url": "https://docs.kernel.org/6.15/driver-api/cxl/memory-devices.html"
+    },
+    {
+      "id": "SRC-0357",
+      "name": "Ceph Reef Architecture",
+      "category": "K04",
+      "status": "pending",
+      "scope": "Reef",
+      "url": "https://docs.ceph.com/en/reef/architecture/"
+    },
+    {
+      "id": "SRC-0358",
+      "name": "NVIDIA Cumulus RoCE",
+      "category": "K05",
+      "status": "pending",
+      "scope": "5.3",
+      "url": "https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-53/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/"
+    },
+    {
+      "id": "SRC-0359",
+      "name": "NVIDIA MLNX-OS Subnet Manager",
+      "category": "K05",
+      "status": "pending",
+      "scope": "3.11.2006",
+      "url": "https://networking-docs.nvidia.com/mlnxosum/3112006/subnet-manager"
+    },
+    {
+      "id": "SRC-0360",
+      "name": "NVIDIA LinkX Cables and Transceivers",
+      "category": "K05",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://www.nvidia.com/en-us/networking/products/interconnect/"
+    },
+    {
+      "id": "SRC-0361",
+      "name": "NVIDIA HGX AI Factory logical network architecture",
+      "category": "K06",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/network-logical-architecture"
+    },
+    {
+      "id": "SRC-0362",
+      "name": "Linux KVM API",
+      "category": "K07",
+      "status": "pending",
+      "scope": "6.12",
+      "url": "https://docs.kernel.org/6.12/virt/kvm/api.html"
+    },
+    {
+      "id": "SRC-0363",
+      "name": "Linux VFIO",
+      "category": "K07",
+      "status": "pending",
+      "scope": "6.12",
+      "url": "https://docs.kernel.org/6.12/driver-api/vfio.html"
+    },
+    {
+      "id": "SRC-0364",
+      "name": "TensorRT Layer Fusion Catalog",
+      "category": "K07",
+      "status": "pending",
+      "scope": "11.5.0",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/performance/fusion-catalog.html"
+    },
+    {
+      "id": "SRC-0365",
+      "name": "Hugging Face Transformers Generation",
+      "category": "K08",
+      "status": "pending",
+      "scope": "4.56.0",
+      "url": "https://huggingface.co/docs/transformers/v4.56.0/en/main_classes/text_generation"
+    },
+    {
+      "id": "SRC-0366",
+      "name": "Learning Transferable Visual Models From Natural Language Supervision",
+      "category": "K08",
+      "status": "pending",
+      "scope": "2021 paper entry",
+      "url": "https://arxiv.org/abs/2103.00020"
+    },
+    {
+      "id": "SRC-0367",
+      "name": "NIST Confidence Limits for the Mean",
+      "category": "K11",
+      "status": "pending",
+      "scope": "handbook; observed 2026-12-10",
+      "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+    },
+    {
+      "id": "SRC-0368",
+      "name": "MLCommons Power Working Group",
+      "category": "K11",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://mlcommons.org/working-groups/benchmarks/power/"
+    },
+    {
+      "id": "SRC-0369",
+      "name": "SIA Semiconductor Market Data",
+      "category": "K12",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://www.semiconductors.org/data-resources/market-data/"
+    },
+    {
+      "id": "SRC-0370",
+      "name": "SIA October semiconductor sales",
+      "category": "K12",
+      "status": "pending",
+      "scope": "October 2026 reporting period",
+      "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/"
     }
   ]
 };

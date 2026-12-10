@@ -1,6 +1,6 @@
 # 全球资料索引
 
-350条来源记录，349个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
+370条来源记录，369个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -354,3 +354,23 @@
 | SRC-0348 | K07 | [ROCm 7.0.0 compatibility matrix](https://rocm.docs.amd.com/en/docs-7.0.0/compatibility/compatibility-matrix.html) · 7.0.0 | GPU/OS/kernel combinations | NOASSERTION（待核验） |
 | SRC-0349 | K07 | [vLLM 0.11.2 GPU installation](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/) · 0.11.2 | GPU backends and ROCm/PyTorch conditions | NOASSERTION（待核验） |
 | SRC-0350 | K10 | [OWASP Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · rolling; observed 2026-12-10 | defense-in-depth, least privilege, untrusted retrieved text | NOASSERTION（待核验） |
+| SRC-0351 | K01 | [MIT 6.006 Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) · 2020 spring | algorithms and data structures | NOASSERTION（待核验） |
+| SRC-0352 | K07 | [LLVM Language Reference Manual](https://llvm.org/docs/LangRef.html) · rolling; observed 2026-12-10 | IR semantics | NOASSERTION（待核验） |
+| SRC-0353 | K02 | [Yosys introduction](https://github.com/YosysHQ/yosys/blob/main/docs/source/introduction.rst?plain=true) · rolling; observed 2026-12-10 | RTL synthesis | NOASSERTION（待核验） |
+| SRC-0354 | K03 | [AMD Vitis HLS Pipelining Loops](https://docs.amd.com/r/2024.1-English/ug1399-vitis-hls/Pipelining-Loops) · 2024.1 | initiation interval | NOASSERTION（待核验） |
+| SRC-0355 | K04 | [Linux CXL device types](https://docs.kernel.org/driver-api/cxl/devices/device-types.html) · rolling; observed 2026-12-10 | device types, switch, memory expander | NOASSERTION（待核验） |
+| SRC-0356 | K04 | [Linux CXL memory devices](https://docs.kernel.org/6.15/driver-api/cxl/memory-devices.html) · 6.15 | regions and memory mapping | NOASSERTION（待核验） |
+| SRC-0357 | K04 | [Ceph Reef Architecture](https://docs.ceph.com/en/reef/architecture/) · Reef | CRUSH, OSD, replication, erasure coding | NOASSERTION（待核验） |
+| SRC-0358 | K05 | [NVIDIA Cumulus RoCE](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-53/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/) · 5.3 | ECN and PFC | NOASSERTION（待核验） |
+| SRC-0359 | K05 | [NVIDIA MLNX-OS Subnet Manager](https://networking-docs.nvidia.com/mlnxosum/3112006/subnet-manager) · 3.11.2006 | IB routing and fabric management | NOASSERTION（待核验） |
+| SRC-0360 | K05 | [NVIDIA LinkX Cables and Transceivers](https://www.nvidia.com/en-us/networking/products/interconnect/) · rolling; observed 2026-12-10 | cables and transceivers | NOASSERTION（待核验） |
+| SRC-0361 | K06 | [NVIDIA HGX AI Factory logical network architecture](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/network-logical-architecture) · rolling; observed 2026-12-10 | leaf-spine, rail optimized | NOASSERTION（待核验） |
+| SRC-0362 | K07 | [Linux KVM API](https://docs.kernel.org/6.12/virt/kvm/api.html) · 6.12 | virtual machines and device API | NOASSERTION（待核验） |
+| SRC-0363 | K07 | [Linux VFIO](https://docs.kernel.org/6.12/driver-api/vfio.html) · 6.12 | IOMMU isolation and group | NOASSERTION（待核验） |
+| SRC-0364 | K07 | [TensorRT Layer Fusion Catalog](https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/performance/fusion-catalog.html) · 11.5.0 | build-time fusion | NOASSERTION（待核验） |
+| SRC-0365 | K08 | [Hugging Face Transformers Generation](https://huggingface.co/docs/transformers/v4.56.0/en/main_classes/text_generation) · 4.56.0 | generation configuration | NOASSERTION（待核验） |
+| SRC-0366 | K08 | [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) · 2021 paper entry | CLIP contrastive image-text learning | NOASSERTION（待核验） |
+| SRC-0367 | K11 | [NIST Confidence Limits for the Mean](https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm) · handbook; observed 2026-12-10 | confidence interval and assumptions | NOASSERTION（待核验） |
+| SRC-0368 | K11 | [MLCommons Power Working Group](https://mlcommons.org/working-groups/benchmarks/power/) · rolling; observed 2026-12-10 | power measurement scope | NOASSERTION（待核验） |
+| SRC-0369 | K12 | [SIA Semiconductor Market Data](https://www.semiconductors.org/data-resources/market-data/) · rolling; observed 2026-12-10 | WSTS shipment value, units, ASP | NOASSERTION（待核验） |
+| SRC-0370 | K12 | [SIA October semiconductor sales](https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/) · October 2026 reporting period | three-month moving average; forecasts separate | NOASSERTION（待核验） |

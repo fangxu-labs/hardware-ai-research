@@ -91,6 +91,15 @@ nav:
   - 存储性能观测: research/storage-observability.md
   - 软硬件兼容矩阵: research/software-compatibility.md
   - RAG验收与质量评估: research/rag-evaluation.md
+  - 算法、数据结构与软件编译路径: research/algorithms-compiler.md
+  - RTL、EDA验证与芯片成本模型: research/eda-chip-economics.md
+  - FPGA、NPU与可编程加速器工程: research/programmable-accelerators.md
+  - CXL内存扩展与分布式存储故障域: research/cxl-distributed-storage.md
+  - RDMA拥塞、InfiniBand、DPU与光互联: research/fabric-congestion-optics.md
+  - 数据中心高可用与服务器整机BOM验收: research/server-ha-bom.md
+  - 虚拟化、设备直通与算子编译优化: research/virtualization-compiler-optimization.md
+  - 生成采样、多模态表征与评估统计: research/generation-multimodal.md
+  - 多智能体状态、知识交换与产业数据解读: research/agent-state-market.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
   - 实验专题组合: research/experiment-portfolio.md
   - 实验标准与数据结构: research/experiment-standards.md

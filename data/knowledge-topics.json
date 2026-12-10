@@ -48,9 +48,9 @@
       "id": "K01-05",
       "domain": "K01",
       "title": "算法与复杂度",
-      "reading": null,
+      "reading": "research/algorithms-compiler.md",
       "outcome": "比较时间、空间复杂度及数据结构",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K01-01"
       ]
@@ -59,9 +59,9 @@
       "id": "K01-06",
       "domain": "K01",
       "title": "编译与数字逻辑",
-      "reading": null,
+      "reading": "research/algorithms-compiler.md",
       "outcome": "从语法、IR到机器指令及组合逻辑",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K01-01"
       ]
@@ -112,9 +112,9 @@
       "id": "K02-05",
       "domain": "K02",
       "title": "EDA与验证",
-      "reading": null,
+      "reading": "research/eda-chip-economics.md",
       "outcome": "理解 RTL、综合、时序与验证",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K02-01"
       ]
@@ -123,9 +123,9 @@
       "id": "K02-06",
       "domain": "K02",
       "title": "设计制造经济性",
-      "reading": null,
+      "reading": "research/eda-chip-economics.md",
       "outcome": "区分裸片面积、良率、封装与成本",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K02-01"
       ]
@@ -187,9 +187,9 @@
       "id": "K03-06",
       "domain": "K03",
       "title": "FPGA/NPU编程",
-      "reading": null,
+      "reading": "research/programmable-accelerators.md",
       "outcome": "比较可编程逻辑、张量算子与编译",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K03-01"
       ]
@@ -240,9 +240,9 @@
       "id": "K04-05",
       "domain": "K04",
       "title": "CXL内存池化",
-      "reading": null,
+      "reading": "research/cxl-distributed-storage.md",
       "outcome": "核对协议、设备类型与一致性域",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K04-01"
       ]
@@ -251,9 +251,9 @@
       "id": "K04-06",
       "domain": "K04",
       "title": "分布式存储",
-      "reading": null,
+      "reading": "research/cxl-distributed-storage.md",
       "outcome": "区分副本、纠删码、一致性与故障域",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K04-01"
       ]
@@ -293,9 +293,9 @@
       "id": "K05-04",
       "domain": "K05",
       "title": "以太网拥塞与无损",
-      "reading": null,
+      "reading": "research/fabric-congestion-optics.md",
       "outcome": "区分PFC、ECN、拥塞与队列",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K05-01"
       ]
@@ -304,9 +304,9 @@
       "id": "K05-05",
       "domain": "K05",
       "title": "InfiniBand与DPU",
-      "reading": null,
+      "reading": "research/fabric-congestion-optics.md",
       "outcome": "掌握适用拓扑与卸载能力",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K05-01"
       ]
@@ -315,9 +315,9 @@
       "id": "K05-06",
       "domain": "K05",
       "title": "光通信与线缆",
-      "reading": null,
+      "reading": "research/fabric-congestion-optics.md",
       "outcome": "核对端口、模块、距离与兼容",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K05-01"
       ]
@@ -368,9 +368,9 @@
       "id": "K06-05",
       "domain": "K06",
       "title": "机房网络与高可用",
-      "reading": null,
+      "reading": "research/server-ha-bom.md",
       "outcome": "制定故障域、冗余与维护策略",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K06-01"
       ]
@@ -379,9 +379,9 @@
       "id": "K06-06",
       "domain": "K06",
       "title": "整机BOM兼容",
-      "reading": null,
+      "reading": "research/server-ha-bom.md",
       "outcome": "核对CPU、DIMM、盘、卡、散热和电源",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K06-01"
       ]
@@ -432,9 +432,9 @@
       "id": "K07-05",
       "domain": "K07",
       "title": "虚拟化与IOMMU",
-      "reading": null,
+      "reading": "research/virtualization-compiler-optimization.md",
       "outcome": "区分虚拟机、直通及隔离边界",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K07-01"
       ]
@@ -443,9 +443,9 @@
       "id": "K07-06",
       "domain": "K07",
       "title": "编译器与算子优化",
-      "reading": null,
+      "reading": "research/virtualization-compiler-optimization.md",
       "outcome": "理解图优化、融合及内核调度",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K07-01"
       ]
@@ -485,9 +485,9 @@
       "id": "K08-04",
       "domain": "K08",
       "title": "生成与采样",
-      "reading": null,
+      "reading": "research/generation-multimodal.md",
       "outcome": "区分temperature、top-k、top-p与停止条件",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K08-01"
       ]
@@ -496,9 +496,9 @@
       "id": "K08-05",
       "domain": "K08",
       "title": "多模态理论",
-      "reading": null,
+      "reading": "research/generation-multimodal.md",
       "outcome": "解释视觉编码及跨模态对齐",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K08-01"
       ]
@@ -507,9 +507,9 @@
       "id": "K08-06",
       "domain": "K08",
       "title": "评估与泛化",
-      "reading": null,
+      "reading": "research/generation-multimodal.md",
       "outcome": "设计留出集、重复实验及统计不确定性",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K08-01"
       ]
@@ -635,9 +635,9 @@
       "id": "K10-06",
       "domain": "K10",
       "title": "多智能体与长期记忆",
-      "reading": null,
+      "reading": "research/agent-state-market.md",
       "outcome": "区分会话、知识与状态，设计控制面",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K10-01"
       ]
@@ -763,9 +763,9 @@
       "id": "K12-06",
       "domain": "K12",
       "title": "市场规模与竞争",
-      "reading": null,
+      "reading": "research/agent-state-market.md",
       "outcome": "核对统计口径、时间与数据来源",
-      "status": "gap",
+      "status": "candidate-reading-mapped",
       "prerequisites": [
         "K12-01"
       ]

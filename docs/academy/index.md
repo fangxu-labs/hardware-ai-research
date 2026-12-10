@@ -36,3 +36,5 @@
 ## 自主学习工作台
 
 [打开个人学习计划](learning.html)，按七类岗位筛选72项首期知识点，逐项记录阅读/练习与缺口；支持手工导出/导入记录，记录不上传。新增阅读：[容器资源治理](../research/container-resource-governance.md)、[存储观测](../research/storage-observability.md)、[软件兼容性](../research/software-compatibility.md)、[RAG质量评估](../research/rag-evaluation.md)。
+
+首期知识点70/72项现已关联候审阅读，余两项真实数据缺口保持开放；新增教材涵盖算法、EDA、可编程加速器、内存池与分布式存储、高速网络、整机BOM、虚拟化、采样与多模态、协作及市场统计。

@@ -7348,5 +7348,425 @@
       "scope": "具体资产许可待核验；仅链接",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0351",
+    "domain": "K01",
+    "title": "MIT 6.006 Introduction to Algorithms",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "type": "official",
+    "version": "2020 spring",
+    "focus": "algorithms and data structures",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0352",
+    "domain": "K07",
+    "title": "LLVM Language Reference Manual",
+    "url": "https://llvm.org/docs/LangRef.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "IR semantics",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0353",
+    "domain": "K02",
+    "title": "Yosys introduction",
+    "url": "https://github.com/YosysHQ/yosys/blob/main/docs/source/introduction.rst?plain=true",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "RTL synthesis",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0354",
+    "domain": "K03",
+    "title": "AMD Vitis HLS Pipelining Loops",
+    "url": "https://docs.amd.com/r/2024.1-English/ug1399-vitis-hls/Pipelining-Loops",
+    "type": "official",
+    "version": "2024.1",
+    "focus": "initiation interval",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0355",
+    "domain": "K04",
+    "title": "Linux CXL device types",
+    "url": "https://docs.kernel.org/driver-api/cxl/devices/device-types.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "device types, switch, memory expander",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0356",
+    "domain": "K04",
+    "title": "Linux CXL memory devices",
+    "url": "https://docs.kernel.org/6.15/driver-api/cxl/memory-devices.html",
+    "type": "official",
+    "version": "6.15",
+    "focus": "regions and memory mapping",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0357",
+    "domain": "K04",
+    "title": "Ceph Reef Architecture",
+    "url": "https://docs.ceph.com/en/reef/architecture/",
+    "type": "official",
+    "version": "Reef",
+    "focus": "CRUSH, OSD, replication, erasure coding",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0358",
+    "domain": "K05",
+    "title": "NVIDIA Cumulus RoCE",
+    "url": "https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-53/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/",
+    "type": "official",
+    "version": "5.3",
+    "focus": "ECN and PFC",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0359",
+    "domain": "K05",
+    "title": "NVIDIA MLNX-OS Subnet Manager",
+    "url": "https://networking-docs.nvidia.com/mlnxosum/3112006/subnet-manager",
+    "type": "official",
+    "version": "3.11.2006",
+    "focus": "IB routing and fabric management",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0360",
+    "domain": "K05",
+    "title": "NVIDIA LinkX Cables and Transceivers",
+    "url": "https://www.nvidia.com/en-us/networking/products/interconnect/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "cables and transceivers",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0361",
+    "domain": "K06",
+    "title": "NVIDIA HGX AI Factory logical network architecture",
+    "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/network-logical-architecture",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "leaf-spine, rail optimized",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0362",
+    "domain": "K07",
+    "title": "Linux KVM API",
+    "url": "https://docs.kernel.org/6.12/virt/kvm/api.html",
+    "type": "official",
+    "version": "6.12",
+    "focus": "virtual machines and device API",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0363",
+    "domain": "K07",
+    "title": "Linux VFIO",
+    "url": "https://docs.kernel.org/6.12/driver-api/vfio.html",
+    "type": "official",
+    "version": "6.12",
+    "focus": "IOMMU isolation and group",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0364",
+    "domain": "K07",
+    "title": "TensorRT Layer Fusion Catalog",
+    "url": "https://docs.nvidia.com/deeplearning/tensorrt/11.5.0/performance/fusion-catalog.html",
+    "type": "official",
+    "version": "11.5.0",
+    "focus": "build-time fusion",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0365",
+    "domain": "K08",
+    "title": "Hugging Face Transformers Generation",
+    "url": "https://huggingface.co/docs/transformers/v4.56.0/en/main_classes/text_generation",
+    "type": "official",
+    "version": "4.56.0",
+    "focus": "generation configuration",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0366",
+    "domain": "K08",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "type": "paper",
+    "version": "2021 paper entry",
+    "focus": "CLIP contrastive image-text learning",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0367",
+    "domain": "K11",
+    "title": "NIST Confidence Limits for the Mean",
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "type": "official",
+    "version": "handbook; observed 2026-12-10",
+    "focus": "confidence interval and assumptions",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0368",
+    "domain": "K11",
+    "title": "MLCommons Power Working Group",
+    "url": "https://mlcommons.org/working-groups/benchmarks/power/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "power measurement scope",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0369",
+    "domain": "K12",
+    "title": "SIA Semiconductor Market Data",
+    "url": "https://www.semiconductors.org/data-resources/market-data/",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "WSTS shipment value, units, ASP",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0370",
+    "domain": "K12",
+    "title": "SIA October semiconductor sales",
+    "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+    "type": "official",
+    "version": "October 2026 reporting period",
+    "focus": "three-month moving average; forecasts separate",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验公开发布者入口及检索结果相关摘录；未逐章或逐条复核原文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
   }
 ]
