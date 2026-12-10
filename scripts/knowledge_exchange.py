@@ -172,6 +172,15 @@ def query_pack(path, text, limit=5, max_chars=12000):
 EXTENDED = (("infrastructure","data/hardware/infrastructure.json","INF-"),
             ("modality","data/models/modalities.json","MOD-"))
 
+def extended_source_ids(item):
+    extra=item.get("additional_source_ids",[])
+    if not isinstance(extra,list) or any(not isinstance(x,str) for x in extra):
+        raise ValueError("invalid additional source ids")
+    refs=[item.get("source_id"),*extra]
+    if any(not isinstance(x,str) or not x for x in refs) or len(set(refs))!=len(refs):
+        raise ValueError("missing or duplicate extended sources")
+    return refs
+
 def extended_records(files, source_ids):
     """Yield explicitly admitted extension records; old packs remain readable."""
     seen=set()
@@ -187,7 +196,7 @@ def extended_records(files, source_ids):
             ident=item.get("id")
             if not isinstance(ident,str) or not re.fullmatch(prefix+r"[0-9]{4}",ident) or ident in seen:
                 raise ValueError("invalid or duplicate extended identity")
-            if item.get("source_id") not in source_ids or item.get("status")!="candidate":
+            if not set(extended_source_ids(item))<=source_ids or item.get("status")!="candidate":
                 raise ValueError("extended source or maturity mismatch")
             if kind=="modality" and (item.get("reuse")!="link-only" or item.get("commercial_clearance")!="not-assessed"):
                 raise ValueError("extended model clearance mismatch")
@@ -213,7 +222,7 @@ def lookup_pack(path, identifier):
         kind,name,record=hit
         return {"commit":m["commit"],"status":STATUS,"kind":kind,"record":record,
                 "observations":[{"path":name,"sha256":sha(files[name]),"record":record}],
-                "sources":[source_map[record["source_id"]]],
+                "sources":[source_map[x] for x in extended_source_ids(record)],
                 "note":"Candidate extension; published specification or model-card observation, not deployment approval."}
     group="hardware" if identifier.startswith("HW-") else "models"
     record=next((x for x in index[group] if x["id"]==identifier),None)
