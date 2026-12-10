@@ -8272,5 +8272,110 @@
       "scope": "仅链接及必要事实；具体资产许可待核验",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0395",
+    "domain": "K09",
+    "title": "Whisper large-v3 public model metadata",
+    "url": "https://huggingface.co/api/models/openai/whisper-large-v3",
+    "type": "official",
+    "version": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+    "focus": "API返回revision、模型架构标记及许可标签；固定配置请求未成功",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "实际读取发布者元数据或固定版本文件；仅记录事实字段",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；模型资产及再分发许可不自动授权",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0396",
+    "domain": "K09",
+    "title": "SigLIP base patch16 224 pinned configuration",
+    "url": "https://huggingface.co/google/siglip-base-patch16-224/blob/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json",
+    "type": "official",
+    "version": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+    "focus": "固定配置中可见文本隐藏维度768、12个头、视觉patch 16；未读取全部权重",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "实际读取发布者元数据或固定版本文件；仅记录事实字段",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；模型资产及再分发许可不自动授权",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0397",
+    "domain": "K09",
+    "title": "FLUX.1 schnell public model metadata",
+    "url": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell",
+    "type": "official",
+    "version": "169573f54945f633efbe126a40a5676b4228363c",
+    "focus": "API返回revision、FluxPipeline、gated=auto；未成功读取固定model_index",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "实际读取发布者元数据或固定版本文件；仅记录事实字段",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；模型资产及再分发许可不自动授权",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0398",
+    "domain": "K09",
+    "title": "Wan2.1 T2V 1.3B pinned configuration",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/config.json",
+    "type": "official",
+    "version": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "focus": "固定配置中可见1536维、12头、30层、16输入输出通道；不套LLM KV公式",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "实际读取发布者元数据或固定版本文件；仅记录事实字段",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；模型资产及再分发许可不自动授权",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0399",
+    "domain": "K09",
+    "title": "Wan2.1 T2V 1.3B pinned license",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/LICENSE.txt",
+    "type": "official",
+    "version": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "focus": "固定LICENSE可见Apache-2.0文本；未审全部组件及权重再分发义务",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "实际读取发布者元数据或固定版本文件；仅记录事实字段",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；模型资产及再分发许可不自动授权",
+      "reuse": "link-only"
+    }
   }
 ]
