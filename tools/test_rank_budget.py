@@ -25,7 +25,10 @@ class RankBudgetTests(unittest.TestCase):
         self.assertFalse(r["approved"])
 
     def test_cross_domain_replica_and_duplicate_device(self):
+        self.plan["replicas"][0]["ranks"][0]["weights_mib"]-=5000
+        self.plan["replicas"][0]["ranks"][1]["weights_mib"]+=5000
         self.plan["devices"][1]["failure_domain"]="b"
+        self.assertTrue(evaluate(self.plan)["all_ranks_within_budget"])
         self.assertFalse(evaluate(self.plan)["all_failure_targets_met"])
         self.plan["replicas"][1]["ranks"][0]["device"]="a0"
         with self.assertRaises(ValueError):
