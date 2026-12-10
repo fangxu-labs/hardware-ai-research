@@ -32,3 +32,6 @@
 - 带宽感知准入对照：`python tools/admission_probe.py data/simulation/admission-probe.json`，见[研究课题](../research/innovation-unified-memory-scheduling.md)。
 
 - 分块Attention练习：`python tools/attention_blocking.py`，见[算法教材](../research/attention-blocking.md)。
+
+- [逐rank容量和副本故障域工作表](../solutions/rank-placement-workbook.md)：`python tools/rank_budget.py data/examples/rank-placement.json`。
+- 公开基准CSV导出及同协议系统比较：`python tools/benchmark_export.py --benchmark llama2-70b-99 --scenario Server`；`python tools/benchmark_export.py --compare BENCH-0003 BENCH-0005`。导出保留全部原始证据字段，比较复用现有协议约束，非单卡性能排名。
