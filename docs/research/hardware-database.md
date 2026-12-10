@@ -87,3 +87,17 @@
 9. **MUSE-005 新增薄记录**：HW-0034 Arc A770（仅 16GB + 发布日期，ARK 规格表 JS 渲染未抓到）、HW-0041 MTIA v2（仅 TDP 90W / PCIe Gen5 / LPDDR5）、HW-0042 Graviton4（仅架构与内存类型等非数值证据，不计入有效规格目标）。
 10. **H100 PCIe 数据表来源**：引自 Cisco 托管的 NVIDIA 文档逐字副本，未找到 NVIDIA 自家托管副本；2026-12-09 T1 复核：NVIDIA 产品页已确认不再列 PCIe 变体（只列 SXM 与 NVL），PNY 托管的 Mar24 修订版数据表可作第二镜像，但非 nvidia.com 托管，仍不满足原厂托管要求，Cisco 副本保留。RTX 6000 Ada 与 M3 Max 当时因 429/浏览器异常以官网检索文本核对，建议直读复核。
 11. **MUSE-005 跳过 4 款（均只有存在性证据，不入库）**：寒武纪 MLU590（官网无数字，二手口径冲突）、天数智芯 天垓100（产品详情页本轮未打开）、燧原 邃思2.0（检索不到官网规格页）、百度昆仑芯 P800（官网无此产品）。
+
+## 2026-12-10 计算产品扩展
+
+新增五个明确变体，统一计算硬件档案由53增至58（56个含数值规格）；加16个基础设施档案共74个身份。以下为厂商标称规格，不是项目实测。功率字段沿用既有schema，AMD为TBP，NVIDIA RTX为最大功耗，不可当作实测能效。
+
+| 产品 | 容量 GB | 带宽 GB/s | FP16/BF16 稠密矩阵 TFLOPS | 板功率 W | 来源 |
+|---|---:|---:|---:|---:|---|
+| MI350X | 288 | 8000 | 2300 / 2300 | 1000 | [SRC-0400](https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html) |
+| MI355X | 288 | 8000 | 2500 / 2500 | 1400 | [SRC-0401](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html) |
+| RTX PRO 6000 Blackwell Server Edition | 96 | 1597 | 未知 / 未知 | 600 | [SRC-0402](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) |
+| RTX PRO 6000 Blackwell Workstation Edition | 96 | 1792 | 未知 / 未知 | 600 | [SRC-0403](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) |
+| B300 (DGX B300 nominal GPU) | 288 | 未知 | 未知 / 未知 | 未知 | [SRC-0404](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html) |
+
+MI350X与MI355X容量、带宽相同，矩阵峰值及板功率不同；两款RTX 96GB并不代表带宽相同。B300只记录DGX手册单GPU标称容量，不把整机总吞吐或供电除以卡数当成单卡测量。具体未知字段见原始JSON notes。
