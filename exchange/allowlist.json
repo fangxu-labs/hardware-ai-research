@@ -471,6 +471,31 @@
       "path": "docs/academy/capstone-labs.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "data/hardware/infrastructure.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "data/models/modalities.json",
+      "kind": "json",
+      "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "docs/hardware/infrastructure.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/models/modalities.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/specialist-courses.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
     }
   ]
 }

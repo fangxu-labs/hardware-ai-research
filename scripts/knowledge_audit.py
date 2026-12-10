@@ -35,6 +35,10 @@ def records(files):
                 if raw is None:raise ValueError("missing observation")
                 observations.append({"path":path,"record":raw})
             out[key]={"kind":category,"identity":row,"observations":observations}
+    for kind,path,row in ex.extended_records(files,{x["id"] for x in sources}):
+        key=row["id"]
+        if key in out:raise ValueError("duplicate extended identity: "+key)
+        out[key]={"kind":kind,"record":row}
     for row in sources:
         key=row["id"]
         if key in out:raise ValueError("duplicate source identity")

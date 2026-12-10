@@ -49,3 +49,19 @@ class AuditTests(unittest.TestCase):
         a=self.fixture(20,"pending")
         a["data/hardware.json"]=ex.encoded([])
         with self.assertRaises(ValueError):audit.records(a)
+    def test_extended_record_diff_and_old_pack(self):
+        a=self.fixture(20,"pending")
+        b=self.fixture(20,"pending")
+        path="data/hardware/infrastructure.json"
+        def record(rate):
+            return ex.encoded({"version":1,"records":[{"id":"INF-0001","source_id":"SRC-1","status":"candidate","specs":{"rate":rate}}]})
+        b[path]=record(200)
+        x=self.pack("old.zip","a"*40,a)
+        y=self.pack("new.zip","b"*40,b)
+        result=audit.record_diff(x,y)
+        self.assertEqual([(r["id"],r["action"]) for r in result["records"]],[("INF-0001","added")])
+        b[path]=record(400)
+        z=self.pack("update.zip","c"*40,b)
+        changes=audit.record_diff(y,z)["records"]
+        self.assertEqual(changes[0]["id"],"INF-0001")
+        self.assertIn("record.specs",changes[0]["changed_fields"])

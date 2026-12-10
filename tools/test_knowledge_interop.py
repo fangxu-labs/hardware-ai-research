@@ -39,6 +39,11 @@ class InteropTests(unittest.TestCase):
             self.assertEqual(summary["by_kind"]["hardware"],len(idx["hardware"]))
             self.assertEqual(summary["by_kind"]["models"],len(idx["models"]))
             self.assertEqual(summary["by_kind"]["source"],len(s))
+            self.assertEqual(summary["by_kind"]["infrastructure"],len(json.loads(files["data/hardware/infrastructure.json"])["records"]))
+            self.assertEqual(summary["by_kind"]["modality"],len(json.loads(files["data/models/modalities.json"])["records"]))
+            for row in rows:
+                if row["kind"] in ("infrastructure","modality"):
+                    self.assertEqual(len(row["source_ids"]),1)
             self.assertEqual(summary["sha256"],ex.sha(out.read_bytes()))
             with self.assertRaises(FileExistsError):inter.export_jsonl(pack,out)
     def test_cross_language_retrieval(self):

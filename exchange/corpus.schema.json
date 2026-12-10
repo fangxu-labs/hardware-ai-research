@@ -28,7 +28,9 @@
         "passage",
         "hardware",
         "models",
-        "source"
+        "source",
+        "infrastructure",
+        "modality"
       ]
     },
     "status": {

@@ -14,7 +14,7 @@ MAX_TOTAL = 32 * 1024 * 1024
 MAX_ENTRIES = 1000
 MAX_QUERY = 300
 MAX_CHARS = 30000
-ALLOWED = re.compile(r"(?:docs/(?:academy|research|hardware|models|knowledge|industry|solutions)/[a-zA-Z0-9_-]+\.md|data/(?:domains|catalog-index|hardware|models)\.json|data/(?:hardware|models)/catalog\.json|sources/registry\.json|LICENSE-(?:CODE|DOCS))\Z")
+ALLOWED = re.compile(r"(?:docs/(?:academy|research|hardware|models|knowledge|industry|solutions)/[a-zA-Z0-9_-]+\.md|data/(?:domains|catalog-index|hardware|models)\.json|data/(?:hardware|models)/catalog\.json|data/hardware/infrastructure\.json|data/models/modalities\.json|sources/registry\.json|LICENSE-(?:CODE|DOCS))\Z")
 HEX = re.compile(r"[0-9a-f]{40}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 STATUS = "candidate-unreviewed"
@@ -169,9 +169,34 @@ def query_pack(path, text, limit=5, max_chars=12000):
     return {"commit":m["commit"],"status":STATUS,"query":text,"matches":len(rows),"passages":rows,
             "note":"Keyword retrieval only; candidate evidence, no factual or commercial clearance. Check original sources."}
 
+EXTENDED = (("infrastructure","data/hardware/infrastructure.json","INF-"),
+            ("modality","data/models/modalities.json","MOD-"))
+
+def extended_records(files, source_ids):
+    """Yield explicitly admitted extension records; old packs remain readable."""
+    seen=set()
+    for kind,path,prefix in EXTENDED:
+        if path not in files:
+            continue
+        data=json.loads(files[path])
+        if data.get("version")!=1 or not isinstance(data.get("records"),list):
+            raise ValueError("invalid extended catalog: "+path)
+        for item in data["records"]:
+            if not isinstance(item,dict):
+                raise ValueError("invalid extended observation")
+            ident=item.get("id")
+            if not isinstance(ident,str) or not re.fullmatch(prefix+r"[0-9]{4}",ident) or ident in seen:
+                raise ValueError("invalid or duplicate extended identity")
+            if item.get("source_id") not in source_ids or item.get("status")!="candidate":
+                raise ValueError("extended source or maturity mismatch")
+            if kind=="modality" and (item.get("reuse")!="link-only" or item.get("commercial_clearance")!="not-assessed"):
+                raise ValueError("extended model clearance mismatch")
+            seen.add(ident)
+            yield kind,path,item
+
 def lookup_pack(path, identifier):
     """Resolve canonical identities to original observations and source records without inference."""
-    if not isinstance(identifier,str) or not re.fullmatch(r"(?:HW|MDL|SRC)-[A-Z0-9._-]{1,100}",identifier):
+    if not isinstance(identifier,str) or not re.fullmatch(r"(?:HW|MDL|SRC|INF|MOD)-[A-Z0-9._-]{1,100}",identifier):
         raise ValueError("invalid identifier")
     m,files=read_pack(path)
     sources=json.loads(files["sources/registry.json"])
@@ -180,6 +205,16 @@ def lookup_pack(path, identifier):
     if identifier.startswith("SRC-"):
         record=source_map.get(identifier)
         return {"commit":m["commit"],"status":STATUS,"record":record,"note":"Original source record; access does not imply permission."}
+    if identifier.startswith(("INF-","MOD-")):
+        observations=list(extended_records(files,set(source_map)))
+        hit=next((x for x in observations if x[2]["id"]==identifier),None)
+        if hit is None:
+            return {"commit":m["commit"],"status":STATUS,"record":None}
+        kind,name,record=hit
+        return {"commit":m["commit"],"status":STATUS,"kind":kind,"record":record,
+                "observations":[{"path":name,"sha256":sha(files[name]),"record":record}],
+                "sources":[source_map[record["source_id"]]],
+                "note":"Candidate extension; published specification or model-card observation, not deployment approval."}
     group="hardware" if identifier.startswith("HW-") else "models"
     record=next((x for x in index[group] if x["id"]==identifier),None)
     if record is None:

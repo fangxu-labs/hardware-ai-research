@@ -81,3 +81,26 @@ class ExchangeTests(unittest.TestCase):
         self.assertIsNone(m.lookup_pack(a,"HW-DOES-NOT-EXIST")["record"])
         self.assertTrue(m.query_pack(a,"KV Cache")["passages"])
         self.assertEqual(meta["commit"],result["commit"])
+    def test_real_extended_catalog_lookup(self):
+        p=self.root/"extended.zip"
+        m.export_pack("HEAD",p)
+        meta,files=m.read_pack(p)
+        for kind,path,ident in (("infrastructure","data/hardware/infrastructure.json","INF-0001"),
+                                ("modality","data/models/modalities.json","MOD-0001")):
+            hit=m.lookup_pack(p,ident)
+            self.assertEqual(hit["kind"],kind)
+            self.assertEqual(hit["record"]["id"],ident)
+            self.assertEqual(hit["observations"][0]["sha256"],m.sha(files[path]))
+            self.assertEqual(hit["sources"][0]["id"],hit["record"]["source_id"])
+        self.assertIsNone(m.lookup_pack(p,"INF-9999")["record"])
+        self.assertIn("docs/academy/specialist-courses.md",files)
+        self.assertFalse(meta["publication_authorized"])
+
+    def test_extended_reject_unknown_source_and_paths(self):
+        data={"version":1,"records":[{"id":"INF-0001","source_id":"SRC-1","status":"candidate"}]}
+        f={"data/hardware/infrastructure.json":m.encoded(data)}
+        with self.assertRaises(ValueError):list(m.extended_records(f,set()))
+        self.assertEqual(len(list(m.extended_records(f,{"SRC-1"}))),1)
+        with self.assertRaises(ValueError):m.validate_path("data/hardware/private.json")
+        with self.assertRaises(ValueError):m.validate_path("data/models/private.json")
+        self.assertEqual(list(m.extended_records({},set())),[])
