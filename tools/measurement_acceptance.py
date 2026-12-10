@@ -95,7 +95,8 @@ def validate(root):
                 "ttft_ms","tpot_ms","energy_j","quality_pass"}, "sample fields")
         require(row["quality_pass"] is True, "quality gate")
         require(number(row["elapsed_s"], True) and type(row["completed_output_tokens"]) is int
-                and row["completed_output_tokens"] > 0, "invalid throughput inputs")
+                and row["completed_output_tokens"] == c["output_tokens"] * c["concurrency"],
+                "invalid throughput inputs or incomplete fixed workload")
         values["output_tokens_per_s"].append(row["completed_output_tokens"] / row["elapsed_s"])
         for k in ("ttft_ms","tpot_ms","energy_j"):
             require(number(row[k], True), "invalid metric: " + k)
