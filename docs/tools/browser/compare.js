@@ -88,7 +88,7 @@
     { key: "bf16_tflops", label: "BF16 算力（稠密）", unit: "TFLOPS", higherIsBetter: true },
     { key: "fp8_tflops", label: "FP8 算力（稠密）", unit: "TFLOPS", higherIsBetter: true },
     { key: "int8_tops", label: "INT8 算力（稠密）", unit: "TOPS", higherIsBetter: true },
-    { key: "tdp_w", label: "TDP", unit: "W", higherIsBetter: false },
+    { key: "tdp_w", label: "标称设计/板功率", unit: "W", higherIsBetter: null },
     { key: "memory_type", label: "内存类型", unit: "", higherIsBetter: null },
     { key: "architecture", label: "架构", unit: "", higherIsBetter: null },
     { key: "process_nm", label: "制程", unit: "nm", higherIsBetter: null },
@@ -104,13 +104,13 @@
       return (isNum(h.bandwidth_gb_s) && isNum(h.tdp_w) && h.tdp_w > 0)
         ? h.bandwidth_gb_s / h.tdp_w : null;
     });
-    rows.push({ key: "bandwidth_per_watt", label: "带宽 / TDP",
+    rows.push({ key: "bandwidth_per_watt", label: "带宽 / 标称功率",
       unit: "GB/s/W", higherIsBetter: true, values: bw, derived: "bandwidth_gb_s / tdp_w" });
     var bp = hw.map(function (h) {
       return (isNum(h.bf16_tflops) && isNum(h.tdp_w) && h.tdp_w > 0)
         ? h.bf16_tflops / h.tdp_w : null;
     });
-    rows.push({ key: "bf16_per_watt", label: "BF16 算力 / TDP",
+    rows.push({ key: "bf16_per_watt", label: "BF16 算力 / 标称功率",
       unit: "TFLOPS/W", higherIsBetter: true, values: bp, derived: "bf16_tflops / tdp_w" });
     return rows;
   }
@@ -142,7 +142,7 @@
     if (mixedScope) rows.forEach(function(row){if (row.key === "memory_gb" || row.key === "bandwidth_gb_s") row.best = null;});
     var extra = derivedRows(hw);
     for (var i = 0; i < extra.length; i++)
-      extra[i].best = mixedScope ? null : bestIndex(extra[i].values, extra[i].higherIsBetter);
+      extra[i].best = null;
     rows = rows.concat(extra);
     return {
       columns: hw.map(function (h) {
@@ -151,7 +151,7 @@
           sources: h.sources || [] };
       }),
       rows: rows,
-      missing_note: "— 表示原始数据无此值，不参与最高/最低比较；不以缺失值判断优劣。混合内存口径不评出容量、带宽或派生比值优胜；其余为标称数值比较，不代表实测排名。"
+      missing_note: "— 表示原始数据无此值，不参与最高/最低比较；不以缺失值判断优劣。混合内存口径不评出容量或带宽优胜；TDP/TBP/最大功率口径不同，标称功率及其派生比值仅展示、不排名，不代表实测能效。其余为标称数值比较。"
     };
   }
 

@@ -1,16 +1,22 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方序｜硬件对比</title><style>body{max-width:1050px;margin:28px auto;padding:0 16px;font:16px system-ui,sans-serif;color:#192836;line-height:1.6}h1{font-size:1.4rem}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1rem}label{display:block;padding:.3rem .2rem;border:1px solid #dbe4ec;border-radius:6px;cursor:pointer}label input{margin-right:.4rem}button{padding:.6rem 1.2rem;font-size:1rem;margin-top:1rem;cursor:pointer}table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.95rem}th,td{border:1px solid #cbd5df;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#edf2f6}td.num{text-align:right;font-variant-numeric:tabular-nums}.best{font-weight:700}.best::after{content:" ▲";color:#0b6e3f}.miss{color:#8a97a3}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;white-space:pre-wrap}.err{color:#b00020;font-weight:600}.note{color:#555;font-size:.9rem}@media (max-width:560px){.grid{grid-template-columns:1fr}table{font-size:.85rem}th,td{padding:.35rem .4rem}}body{overflow-wrap:anywhere}pre{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}input,select,button{max-width:100%;box-sizing:border-box}#out{overflow-x:auto}table{max-width:100%} @media(max-width:480px){label{min-width:0}input,select{min-width:0}}</style></head><body><h1>硬件对比</h1><p class="note">离线工具，无网络请求。数据为 <code>compare-data.js</code> 快照（53 个硬件身份，来自 data/hardware.json 与 data/hardware/catalog.json；空值表示原始数据无此值，显示为“—”，不参与比较）。“▲”表示该行在有数值的参选硬件中最高（TDP 为最低）。派生行给出可复算公式。对比不是选型排名：只看峰值数字不能判定实际性能。</p><div class="grid" id="pick"></div><button id="run" type="button">对比所选硬件</button><p id="err" class="err" aria-live="polite"></p><div id="out"></div><pre id="raw">—</pre><script src="capacity.js"></script><script src="compare-data.js"></script><script src="compare.js"></script><script>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方序｜硬件对比</title><style>body{max-width:1050px;margin:28px auto;padding:0 16px;font:16px system-ui,sans-serif;color:#192836;line-height:1.6}h1{font-size:1.4rem}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1rem}label{display:block;padding:.3rem .2rem;border:1px solid #dbe4ec;border-radius:6px;cursor:pointer}label[hidden]{display:none}label input{margin-right:.4rem}button{padding:.6rem 1.2rem;font-size:1rem;margin-top:1rem;cursor:pointer}table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.95rem}th,td{border:1px solid #cbd5df;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#edf2f6}td.num{text-align:right;font-variant-numeric:tabular-nums}.best{font-weight:700}.best::after{content:" ▲";color:#0b6e3f}.miss{color:#8a97a3}pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;white-space:pre-wrap}.err{color:#b00020;font-weight:600}.note{color:#555;font-size:.9rem}@media (max-width:560px){.grid{grid-template-columns:1fr}table{font-size:.85rem}th,td{padding:.35rem .4rem}}body{overflow-wrap:anywhere}pre{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}input,select,button{max-width:100%;box-sizing:border-box}#out{overflow-x:auto}table{max-width:100%} @media(max-width:480px){label{min-width:0}input,select{min-width:0}}</style></head><body><h1>硬件对比</h1><p class="note">离线工具，无网络请求。数据为 <code>compare-data.js</code> 快照（<span id="hardwareCount"></span> 个硬件身份，来自 data/hardware.json 与 data/hardware/catalog.json；空值表示原始数据无此值，显示为“—”，不参与比较）。“▲”表示该行在有数值的参选硬件中最高（标称功率不排名）。派生行给出可复算公式。对比不是选型排名：只看峰值数字不能判定实际性能。</p><label for="hardwareSearch">检索硬件（名称 / 厂商 / ID）</label><input id="hardwareSearch" placeholder="例如 MI350X" style="width:100%;padding:8px;margin:8px 0"><p id="searchSummary" aria-live="polite"></p><div class="grid" id="pick"></div><button id="run" type="button">对比所选硬件</button><p id="err" class="err" aria-live="polite"></p><div id="out"></div><pre id="raw">—</pre><script src="capacity.js"></script><script src="compare-data.js"></script><script src="compare.js"></script><script>
 (function () {
   var D = window.HarCompareData, H = window.HarCompare;
   var host = document.getElementById("pick");
+  document.getElementById("hardwareCount").textContent=D.hardware.length;
   H.listHardware(D).forEach(function (h) {
     var lab = document.createElement("label");
     var cb = document.createElement("input");
     cb.type = "checkbox"; cb.value = h.id;
+    lab.dataset.search=[h.id,h.vendor,h.product,h.category].join(" ").toLowerCase();
     lab.appendChild(cb);
     lab.appendChild(document.createTextNode(" " + (h.vendor ? h.vendor + " " : "") + h.product
       + (h.memory_gb ? "（" + h.memory_gb + " GB）" : "（内存未知）")));
     host.appendChild(lab);
   });
+  function filterHardware(){const q=document.getElementById("hardwareSearch").value.trim().toLowerCase();let count=0;for(const lab of host.children){lab.hidden=!lab.dataset.search.includes(q);if(!lab.hidden)count++;}document.getElementById("searchSummary").textContent="匹配 "+count+" 项，已选 "+host.querySelectorAll("input:checked").length+" 项（包含被筛选隐藏的选择）。";}
+  document.getElementById("hardwareSearch").oninput=filterHardware;
+  host.onchange=filterHardware;
+  filterHardware();
   function fmt(v, unit) {
     if (v === null || v === undefined) return '—';
     if (typeof v === "number") {
@@ -56,6 +62,7 @@
       var note = document.createElement("p");
       note.className = "note"; note.textContent = r.missing_note;
       out.appendChild(note);
+      for(const c of r.columns){const p=document.createElement("p");p.textContent=c.product+" · 来源：";for(const s of c.sources){if(s.startsWith("https://")){const a=document.createElement("a");a.href=s;a.textContent=" 原始资料 ";p.appendChild(a);}else p.appendChild(document.createTextNode(" "+s+" "));}out.appendChild(p);}
       raw.textContent = JSON.stringify(r, null, 2);
     } catch (e) { err.textContent = "错误：" + e.message; }
   });

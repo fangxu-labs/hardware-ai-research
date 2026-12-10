@@ -23,7 +23,7 @@
 
 - [软硬件兼容、集群网络及部署规划](browser/deployment.html)：三个版本化必要条件规则、端口与链路预算、候审JSON配置记录；不声称全面兼容或生成生产命令。
 
-- [公开性能数据库](browser/benchmarks.html)：MLPerf 5.1固定版本8条外部报告，按场景和设备数筛选。
+- [公开性能数据库](browser/benchmarks.html)：MLPerf 5.1固定外部报告，按模型、场景和设备数筛选；支持同协议系统吞吐比及CSV导出。
 
 - 企业采购BOM预检：`python tools/bom_review.py data/examples/bom-dual-fabric.json`，见[采购工作表](../industry/procurement.md)。检查原生端口、链路速率、交换故障域、SKU和报价完整性；不采购、不自动授权。
 - 解码时延离线证伪：`python tools/decode_sweep.py data/simulation/decode-affine.json`，见[研究协议](../research/innovation-measurement-gap.md)，训练与留出分离，保留非线性反例。
@@ -35,3 +35,5 @@
 
 - [逐rank容量和副本故障域工作表](../solutions/rank-placement-workbook.md)：`python tools/rank_budget.py data/examples/rank-placement.json`。
 - 公开基准CSV导出及同协议系统比较：`python tools/benchmark_export.py --benchmark llama2-70b-99 --scenario Server`；`python tools/benchmark_export.py --compare BENCH-0003 BENCH-0005`。导出保留全部原始证据字段，比较复用现有协议约束，非单卡性能排名。
+
+2026-12-10：硬件对比支持关键词筛选、保留已选项、动态数量及原始来源。TDP、TBP和最大功率不是统一测量口径，显示标称数字与派生比值但取消功率优胜排名。

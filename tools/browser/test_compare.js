@@ -25,13 +25,13 @@ function near(a, b, tol) { assert.ok(Math.abs(a - b) <= tol, a + " vs " + b); }
 
 /* ---------- hardware comparison ---------- */
 
-ok("compare: A100/L40S/4090 bandwidth best is A100, TDP best is L40S", () => {
+ok("compare: A100/L40S/4090 bandwidth best is A100; design power is not ranked", () => {
   const r = compare.compareHardware(data, ["HW-0001", "HW-0002", "HW-0003"]);
   assert.equal(r.columns.length, 3);
   const row = (k) => r.rows.find((x) => x.key === k);
   assert.equal(row("bandwidth_gb_s").best, 0); // 2039 > 1008 > 864
   assert.deepEqual(row("bandwidth_gb_s").values, [2039, 864, 1008]);
-  assert.equal(row("tdp_w").best, 1); // 350 < 400 < 450
+  assert.equal(row("tdp_w").best, null); // different power definitions
   assert.equal(row("bf16_tflops").best, 1); // 362 > 330 > 312
   assert.equal(row("fp8_tflops").best, 1); // 733 > 661, A100 null excluded
   assert.deepEqual(row("fp8_tflops").values, [null, 733, 661]);
@@ -44,14 +44,14 @@ ok("compare: derived rows are recomputable (bandwidth/TDP, BF16/TDP)", () => {
   near(row("bandwidth_per_watt").values[1], 864 / 350, 1e-9);
   assert.equal(row("bandwidth_per_watt").derived, "bandwidth_gb_s / tdp_w");
   near(row("bf16_per_watt").values[0], 312 / 400, 1e-9);
-  assert.equal(row("bandwidth_per_watt").best, 0);
+  assert.equal(row("bandwidth_per_watt").best, null);
 });
 
 ok("compare: all-null record (Ascend 910B) never wins, values stay null", () => {
   const r = compare.compareHardware(data, ["HW-0001", "HW-0017"]);
   for (const row of r.rows) {
     if (row.key === "memory_gb" || row.key === "bandwidth_gb_s"
-        || row.key === "bf16_tflops" || row.key === "tdp_w") {
+        || row.key === "bf16_tflops") {
       assert.equal(row.values[1], null);
       assert.equal(row.best, 0);
     }
@@ -245,5 +245,10 @@ ok("fit: precision-specific peak cannot use a different dtype", () => {
   const d=JSON.parse(JSON.stringify(data));
   const h=d.hardware.find(x=>x.id==="HW-0001");h.bf16_tflops=null;
   assert.equal(compare.fitModel(d,"MDL-0001","HW-0001",{dtype:"bf16"}).tpot_bound,null);
+});
+ok("compare: AMD TBP and NVIDIA maximum power visible but unranked", () => {
+  const r=compare.compareHardware(data,["HW-0048","HW-0050"]);
+  assert.deepEqual(r.rows.find(x=>x.key==="tdp_w").values,[1000,600]);
+  for(const key of ["tdp_w","bandwidth_per_watt","bf16_per_watt"])assert.equal(r.rows.find(x=>x.key===key).best,null);
 });
 console.log("PASS: compare tests (" + passed + " cases)");

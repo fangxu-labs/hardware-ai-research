@@ -41,6 +41,10 @@ def checks(page,base):
     assert "至少选择 2 个硬件" in text("err")
     page.locator('input[value="HW-0002"]').check();click("run")
     assert page.locator("#out table").count()==1 and not text("err")
+    page.locator("#hardwareSearch").fill("MI350X")
+    assert "匹配 1 项" in text("searchSummary") and "已选 2 项" in text("searchSummary")
+    assert page.locator("#pick label:visible").count()==1
+    assert int(text("hardwareCount"))==page.locator("#pick input").count()
     layout("compare")
     open_page(prefix+"fit.html")
     assert page.locator("#model option").count()>=31
@@ -80,6 +84,10 @@ def checks(page,base):
     layout("deployment")
     open_page(prefix+"benchmarks.html")
     assert page.locator("#results article").count()==4
+    page.locator("#reportA").select_option("BENCH-0003")
+    page.locator("#reportB").select_option("BENCH-0005")
+    click("compareReports");assert "0.7679" in text("comparison") and "设备数量相同" in text("comparison")
+    click("exportCsv");assert "source_revision" in page.locator("#csv").input_value() and "BENCH-0003" in page.locator("#csv").input_value()
     page.locator("#count").select_option("8")
     assert page.locator("#results article").count()==3
     page.locator("#scenario").select_option("Offline")
@@ -90,6 +98,8 @@ def checks(page,base):
     assert page.locator("#results article").count()==1 and "18,592.2" in text("results")
     page.locator("#scenario").select_option("Interactive")
     assert page.locator("#results article").count()==0
+    assert page.locator("#compareReports").is_disabled()
+    assert page.locator("#csv").input_value()==""
     layout("benchmarks")
     open_page("/academy/practice.html");page.locator("#track").select_option("L01")
     page.locator("#Q01").fill("14");click("submit");assert "正确 1/6" in text("score")
