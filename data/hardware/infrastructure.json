@@ -227,6 +227,82 @@
       "evidence": "publisher-reported",
       "status": "candidate",
       "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0013",
+      "vendor": "Lenovo",
+      "name": "ThinkSystem SR675 V3",
+      "kind": "server",
+      "source_id": "SRC-0392",
+      "specs": {
+        "rack_u": 3,
+        "socket_count": 2,
+        "dimm_slots": 24,
+        "machine_types": [
+          "7D9Q",
+          "7D9R"
+        ],
+        "max_gpu_pcie": 8,
+        "max_gpu_sxm5": 4
+      },
+      "note": "双CPU配置24 DIMM；8 PCIe GPU与4 SXM5为不同机型配置，不能相加；7D9Q/7D9R是机型编号，非完整订货BOM。",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0014",
+      "vendor": "NetApp",
+      "name": "AFF A90 single chassis HA pair",
+      "kind": "storage",
+      "source_id": "SRC-0393",
+      "specs": {
+        "rack_u": 4,
+        "controllers": 2,
+        "drive_slots": 48,
+        "max_raw_pb": 6.6096,
+        "min_ontap": "9.15.1RC2"
+      },
+      "note": "原厂HA对最大原始容量（含扩展），非48槽单机箱净容量；具体盘柜、协议、许可证与兼容矩阵须核对。",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0015",
+      "vendor": "NVIDIA",
+      "name": "400G transceiver 980-9I693-F4NS00",
+      "kind": "optics",
+      "source_id": "SRC-0394",
+      "specs": {
+        "sku": "980-9I693-F4NS00",
+        "rate_gbps": 400,
+        "connector": null,
+        "reach_m": null,
+        "reference_role": "DGX B300 reference design Ethernet storage fabric"
+      },
+      "note": "仅原厂参考架构的订货号和400G角色；连接器、波长、光纤距离、与其他端口兼容性未知。",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0016",
+      "vendor": "NVIDIA",
+      "name": "100G DR1 transceiver 980-9I042-00C000",
+      "kind": "optics",
+      "source_id": "SRC-0394",
+      "specs": {
+        "sku": "980-9I042-00C000",
+        "rate_gbps": 100,
+        "connector": null,
+        "reach_m": null,
+        "reference_role": "DGX B300 reference design SN2201 OOB"
+      },
+      "note": "参考架构标注100G DR1；连接器、距离及具体支持组合未核对，不推断任意100G设备可用。",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
     }
   ]
 }
