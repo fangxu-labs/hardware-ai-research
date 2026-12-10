@@ -8167,5 +8167,47 @@
       "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0390",
+    "domain": "K12",
+    "title": "Google Cloud TPU regional prices",
+    "url": "https://cloud.google.com/tpu/pricing",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "地区、芯片小时与按需费率",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取发布者网页相关表格；仅核验本轮引用事实",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0391",
+    "domain": "K12",
+    "title": "NVIDIA data center driver support matrix",
+    "url": "https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "R580/R595/R620支持截止月份与CUDA主版本",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取发布者网页相关表格；仅核验本轮引用事实",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待审；仅链接",
+      "reuse": "link-only"
+    }
   }
 ]
