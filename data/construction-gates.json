@@ -402,9 +402,11 @@
         "docs/research/experiment-portfolio.md",
         "tools/sim_service.py",
         "tools/rag_eval.py",
-        "tools/specialist_labs.py"
+        "tools/specialist_labs.py",
+        "tools/decode_sweep.py",
+        "tools/test_decode_sweep.py"
       ],
-      "next": "扩展论文/源码最小复现，明确模拟与实测",
+      "next": "新增EXP-007合成证伪，待本轮CI确认；继续扩展论文/源码最小复现，明确模拟与实测",
       "dependency": null,
       "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48482425700",
       "approval": "deferred"
@@ -482,14 +484,17 @@
       "domain": "T01",
       "title": "可执行BOM与验收工具",
       "criterion": "基础设施产品、数量、端口、链路、配件、冗余、约束、预算和验收可生成结构化清单",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "docs/research/server-ha-bom.md",
         "docs/industry/procurement.md",
-        "data/hardware/infrastructure.json"
+        "data/hardware/infrastructure.json",
+        "tools/bom_review.py",
+        "tools/test_bom_review.py",
+        "data/examples/bom-dual-fabric.json"
       ],
-      "next": "建立可执行BOM检查、未知SKU与兼容门禁及合成验收样例",
+      "next": "复验本轮CI、CLI输出及人工采购证据；具体SKU、真实报价、协议和整机兼容性仍待实际项目确认",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -635,9 +640,13 @@
       "evidence": [
         "docs/community/innovation-admission.md",
         "docs/research/innovation-measurement-gap.md",
-        "docs/research/innovation-unified-memory-scheduling.md"
+        "docs/research/innovation-unified-memory-scheduling.md",
+        "tools/decode_sweep.py",
+        "tools/test_decode_sweep.py",
+        "data/simulation/decode-affine.json",
+        "data/simulation/decode-counterexample.json"
       ],
-      "next": "建设候选创新的对照模拟与反例，保留未验证真实收益",
+      "next": "已建离线合成证伪与留出反例；待CI、独立复核及其余创新课题对照设计，不推定真实收益",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
