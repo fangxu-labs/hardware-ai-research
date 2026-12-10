@@ -3331,6 +3331,42 @@
       "next_review": "verify exact asset and terms",
       "project_reuse": "link-only",
       "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0371",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0372",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0373",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0374",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
     }
   ]
 }

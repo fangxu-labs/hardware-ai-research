@@ -461,6 +461,11 @@
       "path": "sources/registry.json",
       "kind": "json",
       "maturity": "source-observations-not-independent-approval"
+    },
+    {
+      "path": "docs/research/performance-database.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
     }
   ]
 }

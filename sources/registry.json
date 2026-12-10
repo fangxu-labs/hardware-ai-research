@@ -7768,5 +7768,89 @@
       "scope": "具体资产许可待核验；仅链接",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0371",
+    "domain": "K11",
+    "title": "MLPerf Inference v5.1 Cisco HGX-H100_H100-SXM-80GBx32_TRT",
+    "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/Cisco/results/HGX-H100_H100-SXM-80GBx32_TRT/README.md",
+    "type": "industry",
+    "version": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+    "focus": "Llama2-70B-99 Server/Offline system throughput",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取固定提交报告的结果表与配置；未独立复核全部原始日志",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实数值，不转载报告",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0372",
+    "domain": "K11",
+    "title": "MLPerf Inference v5.1 AMD 8xMI300X_2xEPYC_9575F",
+    "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI300X_2xEPYC_9575F/README.md",
+    "type": "industry",
+    "version": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+    "focus": "Llama2-70B-99 Server/Offline system throughput",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取固定提交报告的结果表与配置；未独立复核全部原始日志",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实数值，不转载报告",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0373",
+    "domain": "K11",
+    "title": "MLPerf Inference v5.1 AMD 8xMI325X_2xEPYC_9575F_1",
+    "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI325X_2xEPYC_9575F_1/README.md",
+    "type": "industry",
+    "version": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+    "focus": "Llama2-70B-99 Server/Offline system throughput",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取固定提交报告的结果表与配置；未独立复核全部原始日志",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实数值，不转载报告",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0374",
+    "domain": "K11",
+    "title": "MLPerf Inference v5.1 NVIDIA B200-SXM-180GBx8_TRT",
+    "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md",
+    "type": "industry",
+    "version": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+    "focus": "Llama2-70B-99 Server/Offline system throughput",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取固定提交报告的结果表与配置；未独立复核全部原始日志",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实数值，不转载报告",
+      "reuse": "link-only"
+    }
   }
 ]

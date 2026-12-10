@@ -1,6 +1,6 @@
 # 全球资料索引
 
-370条来源记录，369个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
+374条来源记录，373个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -374,3 +374,7 @@
 | SRC-0368 | K11 | [MLCommons Power Working Group](https://mlcommons.org/working-groups/benchmarks/power/) · rolling; observed 2026-12-10 | power measurement scope | NOASSERTION（待核验） |
 | SRC-0369 | K12 | [SIA Semiconductor Market Data](https://www.semiconductors.org/data-resources/market-data/) · rolling; observed 2026-12-10 | WSTS shipment value, units, ASP | NOASSERTION（待核验） |
 | SRC-0370 | K12 | [SIA October semiconductor sales](https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/) · October 2026 reporting period | three-month moving average; forecasts separate | NOASSERTION（待核验） |
+| SRC-0371 | K11 | [MLPerf Inference v5.1 Cisco HGX-H100_H100-SXM-80GBx32_TRT](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/Cisco/results/HGX-H100_H100-SXM-80GBx32_TRT/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
+| SRC-0372 | K11 | [MLPerf Inference v5.1 AMD 8xMI300X_2xEPYC_9575F](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI300X_2xEPYC_9575F/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
+| SRC-0373 | K11 | [MLPerf Inference v5.1 AMD 8xMI325X_2xEPYC_9575F_1](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI325X_2xEPYC_9575F_1/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
+| SRC-0374 | K11 | [MLPerf Inference v5.1 NVIDIA B200-SXM-180GBx8_TRT](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |

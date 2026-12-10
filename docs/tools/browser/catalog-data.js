@@ -4362,6 +4362,38 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "October 2026 reporting period",
       "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/"
+    },
+    {
+      "id": "SRC-0371",
+      "name": "MLPerf Inference v5.1 Cisco HGX-H100_H100-SXM-80GBx32_TRT",
+      "category": "K11",
+      "status": "pending",
+      "scope": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+      "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/Cisco/results/HGX-H100_H100-SXM-80GBx32_TRT/README.md"
+    },
+    {
+      "id": "SRC-0372",
+      "name": "MLPerf Inference v5.1 AMD 8xMI300X_2xEPYC_9575F",
+      "category": "K11",
+      "status": "pending",
+      "scope": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+      "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI300X_2xEPYC_9575F/README.md"
+    },
+    {
+      "id": "SRC-0373",
+      "name": "MLPerf Inference v5.1 AMD 8xMI325X_2xEPYC_9575F_1",
+      "category": "K11",
+      "status": "pending",
+      "scope": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+      "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI325X_2xEPYC_9575F_1/README.md"
+    },
+    {
+      "id": "SRC-0374",
+      "name": "MLPerf Inference v5.1 NVIDIA B200-SXM-180GBx8_TRT",
+      "category": "K11",
+      "status": "pending",
+      "scope": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+      "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md"
     }
   ]
 };
