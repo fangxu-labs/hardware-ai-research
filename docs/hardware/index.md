@@ -60,4 +60,4 @@
 
 [原始规格记录](../research/hardware-database.md)；机器索引 data/catalog-index.json。
 
-- [企业基础设施目录](infrastructure.md)：首批12个非GPU产品身份；单独统计，不参与显存比较。
+- [企业基础设施目录](infrastructure.md)：16个非GPU产品身份；单独统计，不参与显存比较。
