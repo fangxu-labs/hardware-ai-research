@@ -51,3 +51,7 @@ python tools/rag_eval.py data/simulation/rag-permission.json
 ## EXP-007 解码流量分解的合成证伪
 
 [解码时延流量分解协议与离线原型](innovation-measurement-gap.md)：固定仿射正例及留出非线性反例；区分拟合参数与独立探针输入。未执行真实硬件。
+
+## EXP-008 带宽感知准入对照
+
+[准入课题与合成原型](innovation-unified-memory-scheduling.md)。固定SLO下比较静态与逐工况探针策略，保留探针过期的负例，同时统计误拒与违规。只使用合成数据，不执行硬件。
