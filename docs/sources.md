@@ -393,3 +393,8 @@
 | SRC-0387 | K09 | [Google SigLIP base patch16 224 model card](https://huggingface.co/google/siglip-base-patch16-224) · dated web observation 2026-12-10; content not frozen | 图文表征和零样本分类，模型卡许可标签 | NOASSERTION（待核验） |
 | SRC-0388 | K09 | [Black Forest Labs FLUX.1 schnell model card](https://huggingface.co/black-forest-labs/FLUX.1-schnell) · dated web observation 2026-12-10; content not frozen | 文本生成图像，模型卡许可标签 | NOASSERTION（待核验） |
 | SRC-0389 | K09 | [Wan-AI Wan2.1 T2V 1.3B model card](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) · dated web observation 2026-12-10; content not frozen | 文本生成视频，模型卡许可线索 | NOASSERTION（待核验） |
+| SRC-0390 | K12 | [Google Cloud TPU regional prices](https://cloud.google.com/tpu/pricing) · rolling; observed 2026-12-10 | 地区、芯片小时与按需费率 | NOASSERTION（待核验） |
+| SRC-0391 | K12 | [NVIDIA data center driver support matrix](https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html) · rolling; observed 2026-12-10 | R580/R595/R620支持截止月份与CUDA主版本 | NOASSERTION（待核验） |
+| SRC-0392 | K06 | [Lenovo ThinkSystem SR675 V3 product guide](https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server) · rolling; observed 2026-12-10 | 3U、双路平台、DIMM槽位与GPU/背板配置约束 | NOASSERTION（待核验） |
+| SRC-0393 | K04 | [NetApp AFF A90 key specifications](https://docs.netapp.com/us-en/ontap-systems/a70-90/a90-key-specifications.html) · rolling; observed 2026-12-10 | 单机箱HA对、原始容量及扩展口径 | NOASSERTION（待核验） |
+| SRC-0394 | K05 | [NVIDIA DGX B300 SuperPOD major components](https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html) · rolling; observed 2026-12-10 | 参考设计物料订货号与光模块应用场景 | NOASSERTION（待核验） |
