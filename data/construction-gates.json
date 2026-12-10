@@ -133,16 +133,19 @@
       "domain": "P01",
       "title": "全球目录检索",
       "criterion": "计算硬件、模型、基础设施和多模态产品可筛选、追溯来源、区分规格口径",
-      "construction": "partial",
-      "verification": "pending",
+      "construction": "implemented",
+      "verification": "ci-pass",
       "evidence": [
         "docs/tools/browser/catalog.html",
         "docs/tools/browser/catalog-data.js",
-        "tools/extended_catalog.py"
+        "tools/extended_catalog.py",
+        "data/catalog-aliases.json",
+        "scripts/check_catalog_snapshot.py",
+        "scripts/browser_smoke.py"
       ],
-      "next": "扩展浏览器分类筛选和多语言别名，真实浏览器验证新目录",
+      "next": "已完成五类浏览器目录、分类及中英文检索，历史CI通过；持续复验新增目录与规格。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48486238718",
       "approval": "deferred"
     },
     {
@@ -158,7 +161,7 @@
         "scripts/discover_research.py",
         "scripts/maintenance_report.py"
       ],
-      "next": "取得实际公开匿名发现运行证据；限流与失败按协议保留",
+      "next": "本轮本地匿名GitHub API探测失败（curl 6/DNS无法解析api.github.com）；公开模型元数据可经网页渠道读取但不是原程序运行证据。待网络可用环境真实执行三渠道。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -240,14 +243,16 @@
       "domain": "K01",
       "title": "企业基础设施数据库",
       "criterion": "服务器、交换机、网卡/DPU、SSD、存储、光模块及相关SKU具备可核对规格和兼容边界",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "data/hardware/infrastructure.json",
         "docs/hardware/infrastructure.md",
-        "tools/extended_catalog.py"
+        "tools/extended_catalog.py",
+        "data/catalog-aliases.json",
+        "tools/test_extended_catalog.py"
       ],
-      "next": "扩充厂商、存储系统、光互联、具体订货SKU及支持矩阵",
+      "next": "六类基础设施16个代表产品均已接入；继续补充SKU、具体光纤连接器、距离及兼容矩阵，未知保持null。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -485,7 +490,7 @@
       "title": "可执行BOM与验收工具",
       "criterion": "基础设施产品、数量、端口、链路、配件、冗余、约束、预算和验收可生成结构化清单",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "docs/research/server-ha-bom.md",
         "docs/industry/procurement.md",
@@ -496,7 +501,7 @@
       ],
       "next": "复验本轮CI、CLI输出及人工采购证据；具体SKU、真实报价、协议和整机兼容性仍待实际项目确认",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/48484000099",
       "approval": "deferred"
     },
     {
@@ -504,15 +509,18 @@
       "domain": "T01",
       "title": "企业方案产品化",
       "criterion": "六类方案有需求、架构、预算、SLO、安全、验收、回滚和可执行实施样例",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "docs/solutions/index.md",
         "docs/solutions/sol-0004-private-rag.md",
         "docs/solutions/sol-0005-platform-migration.md",
-        "docs/solutions/sol-0006-ai-operations.md"
+        "docs/solutions/sol-0006-ai-operations.md",
+        "data/enterprise-playbooks.json",
+        "tools/enterprise_playbooks.py",
+        "tools/test_enterprise_playbooks.py"
       ],
-      "next": "补齐实施手册、验收矩阵、行业场景与示例BOM",
+      "next": "六套场景实施、BOM分类、30个硬门禁和证据检查程序已交付；待本轮CI及真实业务方复核。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -555,13 +563,16 @@
       "domain": "I01",
       "title": "价格与采购证据",
       "criterion": "公开价格按地区、币种、配置、日期、有效期及条款记录，未知报价不填",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "docs/industry/pricing.md",
-        "docs/industry/procurement.md"
+        "docs/industry/procurement.md",
+        "data/industry-observations.json",
+        "tools/industry_observations.py",
+        "tools/test_industry_observations.py"
       ],
-      "next": "建立机器可读价格观察与过期检查；重核厂商原始报价入口",
+      "next": "9条发布者费率和新鲜度/过期检查已交付；报价地域、税费、有效期未知时不得推定，后续扩充厂商。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -591,9 +602,12 @@
       "verification": "pending",
       "evidence": [
         "docs/industry/lifecycle.md",
-        "docs/industry/procurement.md"
+        "docs/industry/procurement.md",
+        "data/industry-observations.json",
+        "tools/industry_observations.py",
+        "tools/test_industry_observations.py"
       ],
-      "next": "补充可核对生命周期和支持证据，建立状态与更新时间字段",
+      "next": "已新增5条可维护支持范围与生命周期观察及决策模板；仍需扩展跨厂商硬件停产、配件供应、维保及迁移证据。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
