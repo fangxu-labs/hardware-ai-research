@@ -45,7 +45,7 @@ def records(archive):
             body=json.dumps({"identity":item,"observations":observations},ensure_ascii=False,sort_keys=True)
             yield row(item["id"],category,"data/catalog-index.json",body,source_ids=refs)
     for kind,path,item in ex.extended_records(files,source_ids):
-        yield row(item["id"],kind,path,json.dumps(item,ensure_ascii=False,sort_keys=True),source_ids=[item["source_id"]])
+        yield row(item["id"],kind,path,json.dumps(item,ensure_ascii=False,sort_keys=True),source_ids=ex.extended_source_ids(item))
     for item in sources:
         yield row(item["id"],"source","sources/registry.json",json.dumps(item,ensure_ascii=False,sort_keys=True),source_ids=[item["id"]])
 
