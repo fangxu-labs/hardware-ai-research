@@ -84,6 +84,10 @@ nav:
   - Agent 智能体: research/ai-agents.md
   - 计算技术历史与演进: research/computing-evolution.md
   - 网络传输与集群通信: research/network-transport.md
+  - 容器资源治理: research/container-resource-governance.md
+  - 存储性能观测: research/storage-observability.md
+  - 软硬件兼容矩阵: research/software-compatibility.md
+  - RAG验收与质量评估: research/rag-evaluation.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
   - 实验专题组合: research/experiment-portfolio.md
   - 实验标准与数据结构: research/experiment-standards.md

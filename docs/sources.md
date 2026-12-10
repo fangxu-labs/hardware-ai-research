@@ -1,6 +1,6 @@
 # 全球资料索引
 
-343条来源记录（342个不同URL；同一论文的两个历史编号保留独立观察，不能重复计算覆盖），包含ChatGPT在线核验与Muse报告核验，具体见access；不代表逐页独立审核。所有来源仅链接，NOASSERTION不代表转载许可。
+350条来源记录，349个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -311,7 +311,7 @@
 | SRC-0305 | K10 | [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) · arXiv:2210.03629v3 | ReAct：推理轨迹与动作交错 | NOASSERTION（待核验） |
 | SRC-0306 | K10 | [OWASP Top 10 for Large Language Model Applications](https://genai.owasp.org/llm-top-10/) · 2025 list (archive page) | LLM 应用十大风险：提示注入、数据投毒、过度代理等 | NOASSERTION（待核验） |
 | SRC-0307 | K06 | [DMTF Redfish Standard](https://www.dmtf.org/standards/redfish) · DSP0266 v1.25.0 (2026-09-14) | 服务器带外管理：REST/JSON over HTTPS，BMC | NOASSERTION（待核验） |
-| SRC-0308 | K06 | [Power Usage Effectiveness (IEEE Technology Navigator)](https://technav.ieee.org/topic/power-usage-effectiveness/) · ISO/IEC 30134-2:2016 | PUE = 总设施能耗 / IT 设备能耗，2006 年 The Green Grid 提出 | NOASSERTION（待核验） |
+| SRC-0308 | K06 | [Power Usage Effectiveness (IEEE Technology Navigator)](https://technav.ieee.org/topic/power-usage-effectiveness/) · PUE 定义与计算；ISO/IEC 30134-2:2016 | PUE = 总设施能耗 / IT 设备能耗，2006 年 The Green Grid 提出 | NOASSERTION（待核验） |
 | SRC-0309 | K09 | [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388) · arXiv:2505.09388 | Qwen3 系列：0.6–235B，Dense + MoE，思考/非思考双模式，Apache 2.0 | NOASSERTION（待核验） |
 | SRC-0310 | K09 | [Qwen3-235B-A22B-Instruct-2507 config](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/resolve/main/config.json) · config.json / config_1m.json (search-index cached text) | 94 层、4096、64/4 头、128 专家、262144 上下文 | NOASSERTION（待核验） |
 | SRC-0311 | K12 | [Lambda GPU Cloud Pricing](https://lambda.ai/pricing) · 定价页快照 | HGX B200 7.69、HGX H100 4.59、A100 80GB 3.19、A100 40GB 1.99、V100 0.79 美元/GPU 小时；1-Click Clusters B200 16/64/256+ 卡 9.86/9.36/8.87 | NOASSERTION（待核验） |
@@ -347,3 +347,10 @@
 | SRC-0341 | K05 | [RFC 9000 QUIC](https://www.rfc-editor.org/info/rfc9000/) · RFC 9000 (2021) | UDP上安全复用传输 | NOASSERTION（待核验） |
 | SRC-0342 | K05 | [NVIDIA MLNX_OFED RoCE](https://networking-docs.nvidia.com/mlnxofedswum/24.10-5.1.6.1lts/rdma-over-converged-ethernet-roce) · 24.10-5.1.6.1 LTS | RoCEv1/v2、以太网与IP路由 | NOASSERTION（待核验） |
 | SRC-0343 | K05 | [Ethernet Alliance 2025 roadmap](https://ethernetalliance.org/2025-ethernet-alliance-roadmap/) · 2025 roadmap | 以太网演进路线；预测非已交付产品 | NOASSERTION（待核验） |
+| SRC-0344 | K07 | [Linux kernel Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · rolling; observed 2026-12-10 | CPU quota, memory.max, memory.events | NOASSERTION（待核验） |
+| SRC-0345 | K04 | [Linux kernel I/O statistics fields](https://docs.kernel.org/admin-guide/iostats.html) · rolling; observed 2026-12-10 | block I/O counters, units, in-flight | NOASSERTION（待核验） |
+| SRC-0346 | K04 | [Linux kernel ext4 journal](https://docs.kernel.org/filesystems/ext4/journal.html) · rolling; observed 2026-12-10 | journal transaction and crash recovery | NOASSERTION（待核验） |
+| SRC-0347 | K07 | [CUDA Toolkit 12.9 Release Notes](https://docs.nvidia.com/cuda/archive/12.9.0/cuda-toolkit-release-notes/index.html) · 12.9.0 | minimum Linux driver for minor version compatibility | NOASSERTION（待核验） |
+| SRC-0348 | K07 | [ROCm 7.0.0 compatibility matrix](https://rocm.docs.amd.com/en/docs-7.0.0/compatibility/compatibility-matrix.html) · 7.0.0 | GPU/OS/kernel combinations | NOASSERTION（待核验） |
+| SRC-0349 | K07 | [vLLM 0.11.2 GPU installation](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/) · 0.11.2 | GPU backends and ROCm/PyTorch conditions | NOASSERTION（待核验） |
+| SRC-0350 | K10 | [OWASP Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · rolling; observed 2026-12-10 | defense-in-depth, least privilege, untrusted retrieved text | NOASSERTION（待核验） |

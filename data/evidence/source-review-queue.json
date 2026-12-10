@@ -3088,6 +3088,69 @@
       "next_review": "review exact asset and terms; retain link-only",
       "project_reuse": "link-only",
       "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0344",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0345",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0346",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0347",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0348",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0349",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0350",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
     }
   ]
 }

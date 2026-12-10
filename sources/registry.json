@@ -7201,5 +7201,152 @@
       "scope": "具体资产许可待核验；仅链接",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0344",
+    "domain": "K07",
+    "title": "Linux kernel Control Group v2",
+    "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "CPU quota, memory.max, memory.events",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0345",
+    "domain": "K04",
+    "title": "Linux kernel I/O statistics fields",
+    "url": "https://docs.kernel.org/admin-guide/iostats.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "block I/O counters, units, in-flight",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0346",
+    "domain": "K04",
+    "title": "Linux kernel ext4 journal",
+    "url": "https://docs.kernel.org/filesystems/ext4/journal.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "journal transaction and crash recovery",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0347",
+    "domain": "K07",
+    "title": "CUDA Toolkit 12.9 Release Notes",
+    "url": "https://docs.nvidia.com/cuda/archive/12.9.0/cuda-toolkit-release-notes/index.html",
+    "type": "official",
+    "version": "12.9.0",
+    "focus": "minimum Linux driver for minor version compatibility",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0348",
+    "domain": "K07",
+    "title": "ROCm 7.0.0 compatibility matrix",
+    "url": "https://rocm.docs.amd.com/en/docs-7.0.0/compatibility/compatibility-matrix.html",
+    "type": "official",
+    "version": "7.0.0",
+    "focus": "GPU/OS/kernel combinations",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0349",
+    "domain": "K07",
+    "title": "vLLM 0.11.2 GPU installation",
+    "url": "https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/",
+    "type": "official",
+    "version": "0.11.2",
+    "focus": "GPU backends and ROCm/PyTorch conditions",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0350",
+    "domain": "K10",
+    "title": "OWASP Prompt Injection Prevention Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "type": "official",
+    "version": "rolling; observed 2026-12-10",
+    "focus": "defense-in-depth, least privilege, untrusted retrieved text",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "ChatGPT 核验发布者公开文档入口及相关条目；未逐条审查全部正文",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "具体资产许可待核验；仅链接",
+      "reuse": "link-only"
+    }
   }
 ]

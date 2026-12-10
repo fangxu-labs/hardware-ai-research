@@ -4146,6 +4146,62 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "2025 roadmap",
       "url": "https://ethernetalliance.org/2025-ethernet-alliance-roadmap/"
+    },
+    {
+      "id": "SRC-0344",
+      "name": "Linux kernel Control Group v2",
+      "category": "K07",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    },
+    {
+      "id": "SRC-0345",
+      "name": "Linux kernel I/O statistics fields",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.kernel.org/admin-guide/iostats.html"
+    },
+    {
+      "id": "SRC-0346",
+      "name": "Linux kernel ext4 journal",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.kernel.org/filesystems/ext4/journal.html"
+    },
+    {
+      "id": "SRC-0347",
+      "name": "CUDA Toolkit 12.9 Release Notes",
+      "category": "K07",
+      "status": "pending",
+      "scope": "12.9.0",
+      "url": "https://docs.nvidia.com/cuda/archive/12.9.0/cuda-toolkit-release-notes/index.html"
+    },
+    {
+      "id": "SRC-0348",
+      "name": "ROCm 7.0.0 compatibility matrix",
+      "category": "K07",
+      "status": "pending",
+      "scope": "7.0.0",
+      "url": "https://rocm.docs.amd.com/en/docs-7.0.0/compatibility/compatibility-matrix.html"
+    },
+    {
+      "id": "SRC-0349",
+      "name": "vLLM 0.11.2 GPU installation",
+      "category": "K07",
+      "status": "pending",
+      "scope": "0.11.2",
+      "url": "https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu/"
+    },
+    {
+      "id": "SRC-0350",
+      "name": "OWASP Prompt Injection Prevention Cheat Sheet",
+      "category": "K10",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
     }
   ]
 };

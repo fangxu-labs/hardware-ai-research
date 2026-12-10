@@ -3,16 +3,6 @@
   "status": "candidate-only; not release authorization",
   "files": [
     {
-      "path": "LICENSE-CODE",
-      "kind": "license",
-      "maturity": "project-license-text"
-    },
-    {
-      "path": "LICENSE-DOCS",
-      "kind": "license",
-      "maturity": "project-license-text"
-    },
-    {
       "path": "data/catalog-index.json",
       "kind": "json",
       "maturity": "source-observations-not-independent-approval"
@@ -173,6 +163,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/container-resource-governance.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/counterexample-decode.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -308,6 +303,11 @@
       "maturity": "candidate-unreviewed"
     },
     {
+      "path": "docs/research/rag-evaluation.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
       "path": "docs/research/reproducibility-guide.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
@@ -329,6 +329,16 @@
     },
     {
       "path": "docs/research/servers-datacenters.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/software-compatibility.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/storage-observability.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
     },
@@ -381,6 +391,16 @@
       "path": "docs/solutions/sol-0006-ai-operations.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "LICENSE-CODE",
+      "kind": "license",
+      "maturity": "project-license-text"
+    },
+    {
+      "path": "LICENSE-DOCS",
+      "kind": "license",
+      "maturity": "project-license-text"
     },
     {
       "path": "sources/registry.json",
