@@ -8377,5 +8377,110 @@
       "scope": "仅链接；模型资产及再分发许可不自动授权",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0400",
+    "domain": "K03",
+    "title": "AMD MI350X official specifications",
+    "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+    "type": "official",
+    "version": "publisher web observation 2026-12-10",
+    "focus": "明确变体、单设备容量、带宽及原厂功率口径；未核对字段留空",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取原厂相关产品规格表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；不授权资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0401",
+    "domain": "K03",
+    "title": "AMD MI355X official specifications",
+    "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+    "type": "official",
+    "version": "publisher web observation 2026-12-10",
+    "focus": "明确变体、单设备容量、带宽及原厂功率口径；未核对字段留空",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取原厂相关产品规格表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；不授权资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0402",
+    "domain": "K03",
+    "title": "NVIDIA RTX PRO 6000 Blackwell Server Edition official specifications",
+    "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+    "type": "official",
+    "version": "publisher web observation 2026-12-10",
+    "focus": "明确变体、单设备容量、带宽及原厂功率口径；未核对字段留空",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取原厂相关产品规格表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；不授权资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0403",
+    "domain": "K03",
+    "title": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition official specifications",
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+    "type": "official",
+    "version": "publisher web observation 2026-12-10",
+    "focus": "明确变体、单设备容量、带宽及原厂功率口径；未核对字段留空",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取原厂相关产品规格表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；不授权资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0404",
+    "domain": "K03",
+    "title": "NVIDIA B300 (DGX B300 nominal GPU) official specifications",
+    "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+    "type": "official",
+    "version": "publisher web observation 2026-12-10",
+    "focus": "明确变体、单设备容量、带宽及原厂功率口径；未核对字段留空",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接读取原厂相关产品规格表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实；不授权资产再分发",
+      "reuse": "link-only"
+    }
   }
 ]
