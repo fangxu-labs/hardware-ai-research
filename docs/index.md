@@ -17,3 +17,5 @@ P1已阶段收口；当前P2及后续能力并行候审。尚未完成 V0.1.0 �
 - [产业与商业研究](industry/index.md) · [创新与社区](community/index.md)
 
 - [整体建设与缺口](progress.md)
+
+- [72项分层知识地图](knowledge/topics.md) · [个人学习计划](academy/learning.html)

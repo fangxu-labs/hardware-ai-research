@@ -31,3 +31,8 @@
 ## 浏览器数值自测
 
 [开始七类路线的数值自测](practice.html)：21道独立计算题，自动评分，给出参考值、推导及教材入口。不保存学习者数据；不是职业认证，实际工程能力仍须综合项目与独立审核。
+
+
+## 自主学习工作台
+
+[打开个人学习计划](learning.html)，按七类岗位筛选72项首期知识点，逐项记录阅读/练习与缺口；支持手工导出/导入记录，记录不上传。新增阅读：[容器资源治理](../research/container-resource-governance.md)、[存储观测](../research/storage-observability.md)、[软件兼容性](../research/software-compatibility.md)、[RAG质量评估](../research/rag-evaluation.md)。

@@ -12,7 +12,9 @@ plugins:
       lang: [zh, en]
 nav:
   - 首页: index.md
-  - 知识体系: knowledge/index.md
+  - 知识体系:
+      - 知识总图: knowledge/index.md
+      - 分层知识点: knowledge/topics.md
   - 学习学院:
       - 学习路线: academy/index.md
       - 零基础: academy/foundation.md
