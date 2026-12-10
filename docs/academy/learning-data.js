@@ -685,9 +685,9 @@ window.HarLearningTopics = [
     "id": "K11-05",
     "domain": "K11",
     "title": "性能数据库",
-    "reading": null,
+    "reading": "research/performance-database.md",
     "outcome": "建立可比较的跨设备实测数据",
-    "status": "gap",
+    "status": "candidate-reading-mapped",
     "prerequisites": [
       "K11-01"
     ]
@@ -696,9 +696,9 @@ window.HarLearningTopics = [
     "id": "K11-06",
     "domain": "K11",
     "title": "能耗与质量实测",
-    "reading": null,
+    "reading": "research/energy-quality-lab.md",
     "outcome": "控制温度、质量、功耗及不确定性",
-    "status": "gap",
+    "status": "candidate-reading-mapped",
     "prerequisites": [
       "K11-01"
     ]
