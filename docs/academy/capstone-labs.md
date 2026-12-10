@@ -79,3 +79,29 @@
 - [部署规划](../tools/browser/deployment.html)：候审配置预算。
 - [公开基准查询](../tools/browser/benchmarks.html)：外部报告，不是自测。
 - [合成实验专题](../research/experiment-portfolio.md)：可运行固定模拟程序；真实设备保持锁定。
+
+
+## 可执行考核与评审记录 V1
+
+除42道浏览器计算题外，新增21道概念判断题（每路线3题）及七套机器可读综合项目评分标准。题库为 `data/academy-assessment.json`，本地执行：
+
+```bash
+python tools/academy_assessment.py L04 questions
+python tools/academy_assessment.py L04 theory answers.json
+python tools/academy_assessment.py L04 rubric
+python tools/academy_assessment.py L04 project review.json
+```
+
+理论答案是题号到选项序号（0/1/2）的 JSON 对象，例如 `{"L04-T1":1}`；缺答计错，未知题号拒绝。理论自测仅用于反馈，不是认证。
+
+综合项目 review.json 必须含 track、submission_ref、reviewer、gates、ratings。gates 的四项为 fabricated_evidence、unauthorized_operation、permission_violation、material_unit_error；各取 clear、fail 或 unknown。任一 fail 即失败；无 fail 但存在 unknown 则待核验。ratings 以 rubric 命令输出的四项中文维度为键，每项包含 level（0–4整数）、evidence（提交物位置及版本）、rationale（评分说明）。
+
+| 等级 | 判定 |
+|---|---|
+| 0 | 无有效完成证据；说明缺失或错误 |
+| 1 | 有尝试，但关键假设或证据缺失 |
+| 2 | 部分正确，仍有实质缺漏 |
+| 3 | 主要交付正确且可追溯，存在有限缺漏 |
+| 4 | 该维度要求完整达成并有充分可复核证据 |
+
+综合得分为各维度 weight × level/4 之和；所有硬门禁 clear 且至少80分，才返回 candidate-pass。工具不能验证评审人身份、证据真实性或判断正确性；真实独立评审与学习迁移效果仍待验证。教学练习和评审记录默认本地保存，不上传公开仓库。原课程考核模板继续保留，待教学复核统一口径。
