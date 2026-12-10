@@ -36,6 +36,17 @@ class ExtendedCatalogTests(unittest.TestCase):
         row=search(self.h,"980-9I693-F4NS00","optics")[0]
         self.assertIsNone(row["specs"]["connector"])
         self.assertIsNone(row["specs"]["reach_m"])
+    def test_revision_scope(self):
+        self.assertEqual(sum(x["config_status"]=="pinned-config-observed" for x in self.m),2)
+        self.assertEqual(sum(x["config_status"]=="revision-located" for x in self.m),2)
+        self.assertIsNone(self.m[0]["config_observation"])
+        self.assertEqual(self.m[3]["config_observation"]["num_layers"],30)
+    def test_missing_additional_evidence(self):
+        self.m[1]["additional_source_ids"]=[]
+        with self.assertRaises(ValueError):validate(self.h,self.m,self.s)
+    def test_metadata_not_config(self):
+        self.m[0]["config_observation"]={"invented":1}
+        with self.assertRaises(ValueError):validate(self.h,self.m,self.s)
     def test_unknown_ssd(self):
         self.assertIsNone(search(self.h,"P5336")[0]["specs"]["capacity_tb"])
 
