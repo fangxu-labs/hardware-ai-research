@@ -1388,7 +1388,7 @@ window.HarCatalog = {
       "id": "MDL-0031",
       "name": "Qwen3-235B-A22B-Instruct-2507",
       "category": "moe",
-      "status": "revision-pending",
+      "status": "pinned-config-fields-verified",
       "scope": "gqa",
       "revision": "850026973460d40368212eb5cc8ac84695bdcd18",
       "source_ids": [

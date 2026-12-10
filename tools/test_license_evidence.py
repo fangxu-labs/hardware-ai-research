@@ -16,3 +16,9 @@ class LicenseEvidenceTests(unittest.TestCase):
             m.validate([],[],[{"source_id":"s"}],[])
         with self.assertRaises(ValueError):
             m.validate([{"id":"s"}],[],[{"source_id":"s"},{"source_id":"s"}],[])
+
+    def test_pinned_revision_must_match_canonical(self):
+        rev="a"*40
+        obs={"model_id":"m","project_reuse":"link-only","commercial_clearance":"not-assessed","evidence_url":"https://huggingface.co/Example/model/blob/"+rev+"/LICENSE","catalog_revision":rev,"evidence_revision":rev}
+        self.assertEqual(m.validate([], [{"id":"m","revision":rev}],[],[obs])["model_observed"],1)
+        with self.assertRaises(ValueError):m.validate([], [{"id":"m","revision":"b"*40}],[],[obs])
