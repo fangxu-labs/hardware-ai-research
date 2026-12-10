@@ -1,0 +1,62 @@
+{
+  "mode": "synthetic",
+  "weight_bytes": 15230000000,
+  "kv_bytes_per_token": 57344,
+  "peak_gb_s": 273,
+  "static_fraction": 0.7,
+  "slo_ms": 100,
+  "scenarios": [
+    {
+      "id": "matched-probe",
+      "cases": [
+        {
+          "id": "idle-b1",
+          "batch": 1,
+          "context": 512,
+          "probe_gb_s": 250,
+          "observed_ms": 62
+        },
+        {
+          "id": "idle-b8",
+          "batch": 8,
+          "context": 4096,
+          "probe_gb_s": 250,
+          "observed_ms": 70
+        },
+        {
+          "id": "busy-b1",
+          "batch": 1,
+          "context": 512,
+          "probe_gb_s": 100,
+          "observed_ms": 155
+        },
+        {
+          "id": "busy-b8",
+          "batch": 8,
+          "context": 4096,
+          "probe_gb_s": 100,
+          "observed_ms": 173
+        }
+      ]
+    },
+    {
+      "id": "stale-probe-counterexample",
+      "cases": [
+        {
+          "id": "idle-b1",
+          "batch": 1,
+          "context": 512,
+          "probe_gb_s": 100,
+          "observed_ms": 62
+        },
+        {
+          "id": "busy-b8",
+          "batch": 8,
+          "context": 4096,
+          "probe_gb_s": 250,
+          "observed_ms": 173
+        }
+      ]
+    }
+  ]
+}
