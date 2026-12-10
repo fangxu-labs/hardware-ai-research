@@ -1,6 +1,6 @@
 # 企业基础设施产品目录
 
-首批 12 个身份，覆盖交换机、网卡/DPU、服务器和企业SSD。与 GPU/CPU 容量选择器隔离，不把存储容量、端口带宽或主机DIMM当作GPU显存；厂商规格并非本项目实测。型号家族与具体订货SKU区别保留。
+16 个身份，覆盖交换机、网卡/DPU、服务器、企业SSD、存储系统和光模块。与 GPU/CPU 容量选择器隔离，不把存储容量、端口带宽或主机DIMM当作GPU显存；厂商规格并非本项目实测。型号家族与具体订货SKU区别保留。
 
 | ID | 产品 | 类型 | 核对字段 | 来源 | 边界 |
 |---|---|---|---|---|---|
@@ -24,3 +24,15 @@
 - SSD：以具体SKU、容量、读写比例、块大小、队列深度、稳态、耐久和掉电保护评价，顺序峰值不等价于数据库随机I/O。
 
 离线检索：`python tools/extended_catalog.py hardware --kind switch`；该目录不改变既有53个计算硬件身份计数，不进入GPU适配工具。许可证仍待资产级核验。
+
+
+## 扩展：服务器、存储及光互联（2026-12-10）
+
+| ID | 原厂观察 | 已核对字段 | 关键限制 |
+|---|---|---|---|
+| INF-0013 | [Lenovo ThinkSystem SR675 V3](https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server) | 3U、双CPU配置24 DIMM；不同配置支持最多8 PCIe GPU或4 SXM5 GPU；机型7D9Q/7D9R | 不能相加GPU数，背板、散热、电源和实际订货配置必须逐项确认 |
+| INF-0014 | [NetApp AFF A90](https://docs.netapp.com/us-en/ontap-systems/a70-90/a90-key-specifications.html) | 单机箱HA对、4U、2控制器、48盘位；平台最大原始容量6.6096 PB | 最大原始容量含扩展，不等于净可用容量或单机箱盘位乘积；完整支持以HWU为准 |
+| INF-0015 | [NVIDIA B300参考设计](https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html) | 400G光模块料号980-9I693-F4NS00 | 仅该设计的用途和料号，连接器、距离及其他端口兼容性未知 |
+| INF-0016 | [NVIDIA B300参考设计](https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html) | 100G DR1光模块料号980-9I042-00C000 | 不推断任意100G设备兼容；仍须核对具体线缆与固件 |
+
+共16个基础设施档案、六类产品；候审原厂观察并非交付确认。光模块的未知字段保留null。网页目录支持按类别筛选和中英文关键词检索。
