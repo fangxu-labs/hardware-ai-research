@@ -903,6 +903,86 @@
         }
       ],
       "status": "candidate"
+    },
+    {
+      "id": "HW-0048",
+      "product": "MI350X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0400"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0048"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0049",
+      "product": "MI355X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0401"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0049"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0050",
+      "product": "RTX PRO 6000 Blackwell Server Edition",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0402"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0050"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0051",
+      "product": "RTX PRO 6000 Blackwell Workstation Edition",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0403"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0051"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0052",
+      "product": "B300 (DGX B300 nominal GPU)",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0404"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0052"
+        }
+      ],
+      "status": "candidate"
     }
   ],
   "models": [
