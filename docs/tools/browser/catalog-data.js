@@ -296,6 +296,107 @@ window.HarCatalog = {
       },
       "note": "产品家族标称顺序值，具体SKU、队列深度和稳态另审",
       "vendor": "Micron"
+    },
+    {
+      "id": "INF-0013",
+      "name": "ThinkSystem SR675 V3",
+      "category": "server",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0392"
+      ],
+      "aliases": [
+        "联想",
+        "GPU服务器",
+        "SR675"
+      ],
+      "specs": {
+        "rack_u": 3,
+        "socket_count": 2,
+        "dimm_slots": 24,
+        "machine_types": [
+          "7D9Q",
+          "7D9R"
+        ],
+        "max_gpu_pcie": 8,
+        "max_gpu_sxm5": 4
+      },
+      "note": "双CPU配置24 DIMM；8 PCIe GPU与4 SXM5为不同机型配置，不能相加；7D9Q/7D9R是机型编号，非完整订货BOM。",
+      "vendor": "Lenovo"
+    },
+    {
+      "id": "INF-0014",
+      "name": "AFF A90 single chassis HA pair",
+      "category": "storage",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0393"
+      ],
+      "aliases": [
+        "存储阵列",
+        "全闪存",
+        "HA",
+        "NetApp"
+      ],
+      "specs": {
+        "rack_u": 4,
+        "controllers": 2,
+        "drive_slots": 48,
+        "max_raw_pb": 6.6096,
+        "min_ontap": "9.15.1RC2"
+      },
+      "note": "原厂HA对最大原始容量（含扩展），非48槽单机箱净容量；具体盘柜、协议、许可证与兼容矩阵须核对。",
+      "vendor": "NetApp"
+    },
+    {
+      "id": "INF-0015",
+      "name": "400G transceiver 980-9I693-F4NS00",
+      "category": "optics",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0394"
+      ],
+      "aliases": [
+        "英伟达",
+        "光模块",
+        "400G"
+      ],
+      "specs": {
+        "sku": "980-9I693-F4NS00",
+        "rate_gbps": 400,
+        "connector": null,
+        "reach_m": null,
+        "reference_role": "DGX B300 reference design Ethernet storage fabric"
+      },
+      "note": "仅原厂参考架构的订货号和400G角色；连接器、波长、光纤距离、与其他端口兼容性未知。",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0016",
+      "name": "100G DR1 transceiver 980-9I042-00C000",
+      "category": "optics",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0394"
+      ],
+      "aliases": [
+        "英伟达",
+        "光模块",
+        "100G"
+      ],
+      "specs": {
+        "sku": "980-9I042-00C000",
+        "rate_gbps": 100,
+        "connector": null,
+        "reach_m": null,
+        "reference_role": "DGX B300 reference design SN2201 OOB"
+      },
+      "note": "参考架构标注100G DR1；连接器、距离及具体支持组合未核对，不推断任意100G设备可用。",
+      "vendor": "NVIDIA"
     }
   ],
   "modalities": [
@@ -4904,6 +5005,30 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling; observed 2026-12-10",
       "url": "https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html"
+    },
+    {
+      "id": "SRC-0392",
+      "name": "Lenovo ThinkSystem SR675 V3 product guide",
+      "category": "K06",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server"
+    },
+    {
+      "id": "SRC-0393",
+      "name": "NetApp AFF A90 key specifications",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.netapp.com/us-en/ontap-systems/a70-90/a90-key-specifications.html"
+    },
+    {
+      "id": "SRC-0394",
+      "name": "NVIDIA DGX B300 SuperPOD major components",
+      "category": "K05",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html"
     }
   ]
 };
