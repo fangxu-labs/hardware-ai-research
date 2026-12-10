@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "status": "candidate implementation templates; no production or spend authorization",
+  "cases": [
+    {
+      "id": "SOL-0001",
+      "slug": "internal-qa",
+      "title": "内部知识问答",
+      "preflight": "冻结模型与引擎、知识集版本、角色清单、活跃并发及SLO；保留旧问答入口。",
+      "execute": "建立隔离推理服务、检索/审计入口，按低并发→峰值阶梯压测。",
+      "rollback": "回退网关路由至旧服务，撤销新增凭据并核验审计与数据清除。",
+      "bom_categories": [
+        "推理主机与加速器",
+        "模型存储及备份",
+        "认证/检索/网关",
+        "监控与审计"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "模型容量及实际峰值",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "业务吞吐与TTFT/TPOT",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "问答质量和拒答",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "权限及审计",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "故障和回滚",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    },
+    {
+      "id": "SOL-0002",
+      "slug": "multi-device",
+      "title": "多设备分片",
+      "preflight": "冻结模型精度、rank放置、拓扑及每节点内存预算；先确认引擎支持具体并行模式。",
+      "execute": "先单节点基线，再互联预检、分片加载、跨rank测试、固定工作负载对照。",
+      "rollback": "停止新增流量，回到旧模型/拓扑，清除孤立任务并检查通信组状态。",
+      "bom_categories": [
+        "服务器和加速器",
+        "网卡、交换机、介质",
+        "电源及机柜",
+        "集群管理与共享/本地存储"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "模型分片与每rank峰值",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "物理拓扑与协商速率",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "真实通信及端到端SLO",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "节点故障及隔离",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "回滚和模型完整性",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    },
+    {
+      "id": "SOL-0003",
+      "slug": "build-vs-buy",
+      "title": "三年自建与服务决策",
+      "preflight": "冻结业务需求、质量、数据分类、部署地、三年预算及采购有效报价。",
+      "execute": "同任务比较自建/API/混合PoC；记录输入输出量、总成本、性能、质量、合规和退出成本。",
+      "rollback": "保留可导出数据和旧服务；对未达标方案不签约、不承诺费用。",
+      "bom_categories": [
+        "本地设备/维保/电力",
+        "云及API用量费用",
+        "网络与安全",
+        "迁移和运维工时"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "相同任务质量及SLO",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "三年全口径成本与敏感性",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "数据边界和供应商条款",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "可迁移性与退出成本",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "预算负责人签核",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    },
+    {
+      "id": "SOL-0004",
+      "slug": "private-rag",
+      "title": "私有知识问答",
+      "preflight": "冻结身份、角色、ACL版本、撤权生效SLO、索引快照、脱敏问答集；关闭无授权回退。",
+      "execute": "离线合成ACL用例，隔离索引，正负权限验证，撤权/缓存/注入/故障测试，批准后才试点。",
+      "rollback": "切回旧入口/索引，立即撤销新增令牌，确认缓存和文档读取权限没有残留。",
+      "bom_categories": [
+        "索引与向量存储",
+        "推理/重排资源",
+        "身份权限及网关",
+        "版本化原文存储与审计"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "身份与原文ACL一致性",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "跨部门越权零容忍",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "撤权及缓存一致性",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "检索质量/拒答/出处",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "索引或授权故障拒绝及回滚",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    },
+    {
+      "id": "SOL-0005",
+      "slug": "platform-migration",
+      "title": "异构平台迁移",
+      "preflight": "冻结旧平台模型、驱动、内核、引擎、量化、任务质量与延迟基线；保留旧环境。",
+      "execute": "建立隔离新平台，先兼容矩阵，再固定模型/数据运行对照，逐级灰度，比较数值误差及资源。",
+      "rollback": "流量切回旧版本，复核状态兼容与数据完整性；不自动清理旧镜像或权重。",
+      "bom_categories": [
+        "目标加速器/整机",
+        "驱动、固件及引擎",
+        "迁移与双环境存储",
+        "灰度与监控"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "冻结版本与官方兼容证据",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "任务结果及数值误差",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "容量与吞吐延迟",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "灰度和数据一致性",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "回滚到旧平台",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    },
+    {
+      "id": "SOL-0006",
+      "slug": "ai-operations",
+      "title": "AI平台运维",
+      "preflight": "冻结服务拓扑、用户与权限、监控基线、容量SLO、备份及恢复点。",
+      "execute": "隔离监控与告警规则，复核身份、日志、限额，演练故障、备份恢复及回滚，不触碰生产。",
+      "rollback": "恢复旧配置/流量入口；校验权限、数据恢复点、日志完整性及告警。",
+      "bom_categories": [
+        "管理节点与服务节点",
+        "日志/指标存储",
+        "备份及恢复介质",
+        "认证、网关与监控"
+      ],
+      "gates": [
+        {
+          "id": "G1",
+          "title": "身份/租户隔离和资源限额",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G2",
+          "title": "请求级指标与告警覆盖",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G3",
+          "title": "故障域及容量降级",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G4",
+          "title": "备份恢复与RTO/RPO",
+          "evidence_required": true,
+          "hard_gate": true
+        },
+        {
+          "id": "G5",
+          "title": "回滚及变更审计",
+          "evidence_required": true,
+          "hard_gate": true
+        }
+      ]
+    }
+  ]
+}
