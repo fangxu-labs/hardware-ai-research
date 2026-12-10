@@ -11,7 +11,7 @@
       "data/hardware/catalog.json",
       "data/models.json"
     ],
-    "hardware_count": 53,
+    "hardware_count": 58,
     "model_count": 31,
     "notes": [
       "memory_scope for data/hardware.json records is inferred from category (gpu/accelerator = dedicated-per-accelerator, soc/cpu = shared-system); see generator docstring.",
@@ -214,6 +214,48 @@
         "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf",
         "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x/platform.html",
         "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html"
+      ]
+    },
+    {
+      "id": "HW-0048",
+      "vendor": "AMD",
+      "product": "MI350X",
+      "category": "gpu",
+      "architecture": "CDNA4",
+      "process_nm": null,
+      "memory_type": "HBM3E",
+      "memory_gb": 288,
+      "bandwidth_gb_s": 8000,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": 2300,
+      "bf16_tflops": 2300,
+      "fp8_tflops": 4600,
+      "int8_tops": 4600,
+      "tdp_w": 1000,
+      "launch": "2025-06",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html"
+      ]
+    },
+    {
+      "id": "HW-0049",
+      "vendor": "AMD",
+      "product": "MI355X",
+      "category": "gpu",
+      "architecture": "CDNA4",
+      "process_nm": null,
+      "memory_type": "HBM3E",
+      "memory_gb": 288,
+      "bandwidth_gb_s": 8000,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": 2500,
+      "bf16_tflops": 2500,
+      "fp8_tflops": 5000,
+      "int8_tops": 5000,
+      "tdp_w": 1400,
+      "launch": "2025-06",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
       ]
     },
     {
@@ -853,6 +895,27 @@
       ]
     },
     {
+      "id": "HW-0052",
+      "vendor": "NVIDIA",
+      "product": "B300 (DGX B300 nominal GPU)",
+      "category": "gpu",
+      "architecture": "Blackwell Ultra",
+      "process_nm": null,
+      "memory_type": null,
+      "memory_gb": 288,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
+      ]
+    },
+    {
       "id": "HW-0006",
       "vendor": "NVIDIA",
       "product": "Grace CPU (GH200)",
@@ -1142,6 +1205,48 @@
         "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-a6000-datasheet.pdf",
         "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf",
         "https://blogs.nvidia.com/blog/2020/10/05/nvidia-ampere-pro-graphics/"
+      ]
+    },
+    {
+      "id": "HW-0050",
+      "vendor": "NVIDIA",
+      "product": "RTX PRO 6000 Blackwell Server Edition",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 96,
+      "bandwidth_gb_s": 1597,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 600,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+      ]
+    },
+    {
+      "id": "HW-0051",
+      "vendor": "NVIDIA",
+      "product": "RTX PRO 6000 Blackwell Workstation Edition",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 96,
+      "bandwidth_gb_s": 1792,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 600,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
       ]
     },
     {
