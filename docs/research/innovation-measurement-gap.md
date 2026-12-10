@@ -55,3 +55,19 @@ TPOT(batch, seq) ≈ W / B_eff + batch × seq × k / B_eff + c
 ## 已知边界
 
 本文件不含任何实测数据：全部预测数字（55.79 ms、0.21 µs/token、46 倍斜率差）由本仓库计算器与厂商带宽算出，未在真实设备上验证；拟合方法未经检验；扫掠点数（batch 2 档 × seq 4 点）是设计初值，实际执行时可能需要加密。真实设备实验须经所有者授权后按 EXP-001 的执行约束进行。
+
+
+## 离线证伪原型 V1（EXP-007，合成输入）
+
+新增 `tools/decode_sweep.py` 与固定正例、反例输入。只允许 synthetic-input，不读取设备或模型。两个batch（1、4），上下文1000/3000/5000作训练点，2000/4000作留出点，各三次确定性合成重复。每组中位数拟合斜率a（ms/context token）及截距c（ms），报告训练R²、留出误差及残差。候审判定：正斜率/截距、训练R²≥0.95、留出最大相对误差≤15%，且斜率/batch及截距跨组相对差≤15%。阈值仅为本原型实验设计，不是通用标准。
+
+```bash
+python tools/decode_sweep.py data/simulation/decode-affine.json
+python tools/decode_sweep.py data/simulation/decode-counterexample.json
+```
+
+合成正例取W=10GB、KV=100000B/token、独立给定探针100GB/s、固定额外开销2ms。按模型预期c=102ms、batch1的a=0.001ms/token、batch4的a=0.004ms/token。反例保留训练点不变，将batch4、context2000留出点改为500ms；即使训练R²仍为1，留出误差仍将证伪该合成仿射关系。
+
+**独立性修订**：不能由斜率反求等效带宽，再用同一斜率与该带宽“验证”KV字节数，属于循环论证。V1将斜率/截距反推值分别和外部独立给定的探针、开销对照；缺失则为not-evaluated，不自动补值。正例的探针及开销也是合成常数，不能证明真实独立测量。未来真实实验需分别设计实际测量来源、采样窗口、设备状态与误差，不把拟合参数当作测量事实。真实硬件实验仍待授权，科学结论始终为real-device-hypothesis-unverified。
+
+14项新增单测覆盖留出非线性、跨batch斜率/截距不一致、独立探针不匹配、缺证据、常数退化与非法输入。此为自建离线证伪程序及可复现合成对照，不是第三方独立复核或真实性能收益。
