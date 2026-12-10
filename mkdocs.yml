@@ -2,8 +2,7 @@ site_name: 方序｜硬件与 AI 技术研究中心
 site_url: https://fangxu-labs.github.io/hardware-ai-research/
 site_author: 方序 Fangxu Labs
 copyright: 原创文档 CC BY-SA 4.0；原创代码 Apache-2.0；第三方权利保留。品牌不在开放许可范围。
-repo_url: https://github.com/fangxu-labs/hardware-ai-research
-repo_name: fangxu-labs/hardware-ai-research
+# 仓库链接保留为手动访问入口；不启用主题的仓库统计自动请求。
 theme:
   name: material
   language: zh

@@ -19,3 +19,6 @@ P1已阶段收口；当前P2及后续能力并行候审。尚未完成 V0.1.0 �
 - [整体建设与缺口](progress.md)
 
 - [72项分层知识地图](knowledge/topics.md) · [个人学习计划](academy/learning.html)
+
+
+[项目 GitHub 仓库](https://github.com/fangxu-labs/hardware-ai-research)（手动访问，需联网）。
