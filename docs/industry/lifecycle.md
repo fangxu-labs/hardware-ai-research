@@ -122,3 +122,9 @@ Lenovo 与 NIST 文件）：
   （Game Ready 与安全更新驱动）与数据中心分支不同，不混用。
 - 考核：解释为什么“一台服务器能用五年”不能只看硬件保修，
   并列出五项限制中哪一项没有文件给出截止日期。
+
+## 生命周期机器可读观察（2026-12-10）
+
+`data/industry-observations.json` 新增5条直接原厂观察；`python tools/industry_observations.py --as-of 2026-12-10` 按月精度检查计划截止，不把月份补成未经核实的具体日期。原厂[驱动支持矩阵](https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html)（SRC-0391）显示R580/R595/R620计划截止分别为2028-06、2027-03、2029-09，均支持CUDA 13主版本（不依赖前向兼容包）。原厂[AI Enterprise EOL通知](https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html)（SRC-0328）明确V100在Infra 8.x的vGPU for Compute范围内不再支持，7.x LTSB仍按自身窗口支持；4.10 LTSB已结束。不可将其扩大解释为全部V100硬件或所有驱动均停支持。
+
+项目决策模板：记录具体SKU/配置、当前软件与驱动版本、保修/延保、软件许可、关键配件、业务依赖、替代迁移验证及负责人；分别登记每一条证据日期和范围；缺日期/厂商声明/兼容证据时保留未知，决策前重核。跨厂商硬件、存储、网络和配件生命周期仍需继续采集，工具不自动授予采购批准。
