@@ -2960,5 +2960,298 @@
     ],
     "tdp_w": 165,
     "vendor": "NVIDIA"
+  },
+  {
+    "id": "HW-0048",
+    "vendor": "AMD",
+    "product": "MI350X",
+    "category": "gpu",
+    "architecture": "CDNA4",
+    "process_nm": null,
+    "memory": {
+      "type": "HBM3E",
+      "size_gb": 288,
+      "bandwidth_gb_s": 8000,
+      "bus_width_bits": 8192
+    },
+    "compute": {
+      "fp16_tflops": 2300,
+      "bf16_tflops": 2300,
+      "fp8_tflops": 4600,
+      "int8_tops": 4600
+    },
+    "tdp_w": 1000,
+    "interconnect": "OAM, PCIe 5.0 x16, 7 Infinity Fabric links",
+    "launch": "2025-06",
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "compute",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "interconnect",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "launch",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂单OAM标称容量、十进制带宽和非结构化稀疏加成的矩阵峰值。1000W为典型板功耗TBP，非实测或整机功耗。芯粒采用3nm与6nm，单一process_nm字段留空。"
+  },
+  {
+    "id": "HW-0049",
+    "vendor": "AMD",
+    "product": "MI355X",
+    "category": "gpu",
+    "architecture": "CDNA4",
+    "process_nm": null,
+    "memory": {
+      "type": "HBM3E",
+      "size_gb": 288,
+      "bandwidth_gb_s": 8000,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": 2500,
+      "bf16_tflops": 2500,
+      "fp8_tflops": 5000,
+      "int8_tops": 5000
+    },
+    "tdp_w": 1400,
+    "interconnect": "OAM, PCIe 5.0 x16, 7 Infinity Fabric links",
+    "launch": "2025-06",
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "compute",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "interconnect",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "launch",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "单OAM标称容量、十进制带宽及非稀疏矩阵峰值。1400W为典型板功耗TBP。未从MI350X推断总线位宽；异构芯粒工艺不填单一节点。"
+  },
+  {
+    "id": "HW-0050",
+    "vendor": "NVIDIA",
+    "product": "RTX PRO 6000 Blackwell Server Edition",
+    "category": "gpu",
+    "architecture": "Blackwell",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR7",
+      "size_gb": 96,
+      "bandwidth_gb_s": 1597,
+      "bus_width_bits": 512
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 600,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "服务器版标称带宽1597 GB/s、最高可配置功耗600W；原厂页面张量算力未明确稀疏口径，不填入稠密比较字段。非工作站版1792 GB/s；不视为实测。"
+  },
+  {
+    "id": "HW-0051",
+    "vendor": "NVIDIA",
+    "product": "RTX PRO 6000 Blackwell Workstation Edition",
+    "category": "gpu",
+    "architecture": "Blackwell",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR7",
+      "size_gb": 96,
+      "bandwidth_gb_s": 1792,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 600,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "interconnect",
+        "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "工作站版独立身份；标称带宽1792 GB/s，最大功耗600W。AI TOPS未明确精度/稀疏口径，不填稠密INT8字段。"
+  },
+  {
+    "id": "HW-0052",
+    "vendor": "NVIDIA",
+    "product": "B300 (DGX B300 nominal GPU)",
+    "category": "gpu",
+    "architecture": "Blackwell Ultra",
+    "process_nm": null,
+    "memory": {
+      "type": null,
+      "size_gb": 288,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": "DGX B300 NVLink fabric",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "memory",
+        "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      },
+      {
+        "field": "interconnect",
+        "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+        "version": "publisher web observation 2026-12-10",
+        "checked_on": "2026-12-10"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "DGX B300用户指南明确8×288GB标称GPU内存；这是单GPU名义容量，不等于可分配容量。未把整机72 PFLOPS/144 PFLOPS、14.5kW及其他B300变体参数拆算成单卡规格。带宽及显存类型本条未核对，保留空值。"
   }
 ]
