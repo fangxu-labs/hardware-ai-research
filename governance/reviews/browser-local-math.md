@@ -1,0 +1,3 @@
+# 本地公式及浏览器验收方案
+
+本轮采用固定 KaTeX 0.19.1 的官方 npm 分发包，构建阶段只下载一次指定版本、禁止执行安装脚本、核对官方公开 JS/CSS SHA384 SRI，复制原 LICENSE 与所需字体，并记录各文件 SHA256；不把生成资产提交 Git。源：https://katex.org/docs/autorender 、https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1 。资产许可仍按上游许可保留，不覆盖项目原创许可。运行时只加载站点本地 JS/CSS/字体，无 CDN；trust=false，TeX 只作为数据处理。首次构建需要网络下载依赖，后续已有站点可离线访问。构建前运行 python scripts/stage_math_assets.py，再 mkdocs build --strict。CI 安装固定 playwright 1.65.3 和 Chromium，实际验证桌面及360px视口的工具操作、学习、公式。该依赖仅用于标准公开CI构建，无新付费服务；发布工作流仍为手动且仅main。未进行正式上线或真实硬件操作。实际通过与失败以候选提交 CI 日志为准，不提前声称全站所有公式与页面均验收。

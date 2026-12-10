@@ -17,3 +17,9 @@ M3 候审；与 RES-0027、0026 配套，原始 RAG 研究 SRC-0304、OWASP SRC-
 相关文档4个，返回5个中3个相关：Recall=75%，Precision=60%；首相关第2名时 RR=0.5。若模型回答质量90%但出现跨部门泄露，权限硬门禁仍失败。
 
 来源：[OWASP 防注入指南](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) 与原始研究 SRC-0304；上述指标为定义和原创合成例，非真实评测结果。
+
+## 公式展示（定义）
+
+$$\mathrm{Recall}@k=\frac{|G\cap R_k|}{|G|},\qquad \mathrm{Precision}@k=\frac{|G\cap R_k|}{|R_k|}$$
+
+分母非零；空相关集、空返回分别报告，不强行填充数值。

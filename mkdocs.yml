@@ -7,6 +7,7 @@ repo_name: fangxu-labs/hardware-ai-research
 theme:
   name: material
   language: zh
+  font: false
 plugins:
   - search:
       lang: [zh, en]
@@ -107,7 +108,12 @@ nav:
   - 独立验收 MUSE-005: review/MUSE-005-review.md
   - 独立验收 MUSE-006: review/MUSE-006-review.md
 markdown_extensions:
-  # 数学公式：arithmatex 只生成标准 \(...\) / \[...\] 标记；客户端渲染
-  # 仍需 MathJax/KaTeX，是否引入 CDN 由治理定夺（离线原则），见 MUSE-006 验收报告。
+  # 本地固定版本渲染资产由构建前置步骤准备。
   - pymdownx.arithmatex:
       generic: true
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/math-render.css
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/math-render.js
