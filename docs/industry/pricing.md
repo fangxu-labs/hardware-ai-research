@@ -178,3 +178,9 @@ https://www.aquanode.io/blog/nvidia-dgx-spark-guide。
 
 
 > 联合技术复核（2026-12-10）：修订上述口径与条件；本次为针对性技术复核，不等于逐条来源独立审核。
+
+## 机器可读价格观察（2026-12-10）
+
+新增 `data/industry-observations.json` 中9条发布者直接价格观察（Lambda 5条、Google Cloud TPU 4条）。运行 `python tools/industry_observations.py --as-of 2026-12-10` 查看完整原始来源与新鲜度状态。Lambda 地域未按行注明，Google TPU按明确地域记录且税费未知；不能因币种相同就直接比较GPU小时与芯片小时。内部复核周期暂设7天，非商家有效期，报价有效期未知时保留null。新数据不覆盖旧历史证据，也不承诺可购买、可用库存或最终成本。
+
+Google Cloud原始地区费率入口：[Cloud TPU pricing](https://cloud.google.com/tpu/pricing)（SRC-0390）；Lambda原始入口：[Lambda pricing](https://lambda.ai/pricing)（SRC-0311，已观察跳转至lambda.com）。
