@@ -1278,6 +1278,81 @@ window.HarCatalog = {
         "英伟达",
         "NVIDIA"
       ]
+    },
+    {
+      "id": "HW-0048",
+      "name": "MI350X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0400"
+      ],
+      "aliases": [
+        "超威",
+        "GPU",
+        "CDNA4"
+      ]
+    },
+    {
+      "id": "HW-0049",
+      "name": "MI355X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0401"
+      ],
+      "aliases": [
+        "超威",
+        "GPU",
+        "CDNA4"
+      ]
+    },
+    {
+      "id": "HW-0050",
+      "name": "RTX PRO 6000 Blackwell Server Edition",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0402"
+      ],
+      "aliases": [
+        "英伟达",
+        "服务器版",
+        "Blackwell"
+      ]
+    },
+    {
+      "id": "HW-0051",
+      "name": "RTX PRO 6000 Blackwell Workstation Edition",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0403"
+      ],
+      "aliases": [
+        "英伟达",
+        "工作站版",
+        "Blackwell"
+      ]
+    },
+    {
+      "id": "HW-0052",
+      "name": "B300 (DGX B300 nominal GPU)",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0404"
+      ],
+      "aliases": [
+        "英伟达",
+        "GPU",
+        "Blackwell Ultra"
+      ]
     }
   ],
   "models": [
@@ -5095,6 +5170,46 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
       "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/LICENSE.txt"
+    },
+    {
+      "id": "SRC-0400",
+      "name": "AMD MI350X official specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "publisher web observation 2026-12-10",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html"
+    },
+    {
+      "id": "SRC-0401",
+      "name": "AMD MI355X official specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "publisher web observation 2026-12-10",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+    },
+    {
+      "id": "SRC-0402",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition official specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "publisher web observation 2026-12-10",
+      "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+    },
+    {
+      "id": "SRC-0403",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition official specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "publisher web observation 2026-12-10",
+      "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+    },
+    {
+      "id": "SRC-0404",
+      "name": "NVIDIA B300 (DGX B300 nominal GPU) official specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "publisher web observation 2026-12-10",
+      "url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
     }
   ]
 };
