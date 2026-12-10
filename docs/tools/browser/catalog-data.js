@@ -4412,6 +4412,110 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "850026973460d40368212eb5cc8ac84695bdcd18",
       "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE"
+    },
+    {
+      "id": "SRC-0377",
+      "name": "MikroTik CRS812 DDQ product",
+      "category": "K05",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://mikrotik.com/product/crs812_ddq"
+    },
+    {
+      "id": "SRC-0378",
+      "name": "MikroTik NVIDIA DGX Spark cluster guide",
+      "category": "K05",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/"
+    },
+    {
+      "id": "SRC-0379",
+      "name": "NVIDIA Spectrum Ethernet switching product tables",
+      "category": "K05",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://www.nvidia.com/en-us/networking/ethernet-switching0/"
+    },
+    {
+      "id": "SRC-0380",
+      "name": "NVIDIA HGX AI Factory networking hardware",
+      "category": "K05",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/networking-hardware"
+    },
+    {
+      "id": "SRC-0381",
+      "name": "Dell PowerEdge R760 product",
+      "category": "K06",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://www.dell.com/en-ie/shop/ipovw/poweredge-r760"
+    },
+    {
+      "id": "SRC-0382",
+      "name": "Dell PowerEdge R7625 memory specifications",
+      "category": "K06",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://www.dell.com/support/manuals/en-na/oth-xlr7625/per7625_ism_pub/memory-specifications?guid=guid-0cc590c9-522e-407f-a4f4-1a2ae8c04399&lang=en-us"
+    },
+    {
+      "id": "SRC-0383",
+      "name": "Solidigm D5-P5336 product",
+      "category": "K04",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://www.solidigm.com/products/data-center/d5/p5336.html"
+    },
+    {
+      "id": "SRC-0384",
+      "name": "Samsung PM1743 product",
+      "category": "K04",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://semiconductor.samsung.com/ssd/enterprise-ssd/pm1743/"
+    },
+    {
+      "id": "SRC-0385",
+      "name": "Micron 9550 NVMe SSD product",
+      "category": "K04",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://www.micron.com/products/storage/ssd/data-center-ssd/9550-ssd"
+    },
+    {
+      "id": "SRC-0386",
+      "name": "OpenAI Whisper large-v3 model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://huggingface.co/openai/whisper-large-v3"
+    },
+    {
+      "id": "SRC-0387",
+      "name": "Google SigLIP base patch16 224 model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://huggingface.co/google/siglip-base-patch16-224"
+    },
+    {
+      "id": "SRC-0388",
+      "name": "Black Forest Labs FLUX.1 schnell model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+    },
+    {
+      "id": "SRC-0389",
+      "name": "Wan-AI Wan2.1 T2V 1.3B model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "dated web observation 2026-12-10; content not frozen",
+      "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B"
     }
   ]
 };
