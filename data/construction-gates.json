@@ -191,16 +191,20 @@
       "domain": "K01",
       "title": "十二学科分层知识地图",
       "criterion": "72项首期有限知识点全部具备可阅读材料或明确的真实实验数据闭环；能力目标和先修关系明确",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "data/knowledge-topics.json",
         "docs/knowledge/index.md",
-        "docs/knowledge/topics.md"
+        "docs/knowledge/topics.md",
+        "docs/research/energy-quality-lab.md",
+        "tools/energy_lesson.py",
+        "data/simulation/energy-lesson.json",
+        "docs/research/performance-database.md"
       ],
-      "next": "补齐K11两个实测缺口；提高教材深度及追溯",
+      "next": "72项有限范围全部关联候审阅读；K11新增公开结果复算与合成能耗练习。真实性能、计量及教学效果仍由原外部工作包验证，不等于掌握率。",
       "dependency": "真实性能和能耗数据需获授权设备及计量",
-      "verification_ref": "现有70/72关联候审阅读，非掌握率",
+      "verification_ref": null,
       "approval": "deferred"
     },
     {
@@ -225,15 +229,17 @@
       "domain": "K01",
       "title": "计算硬件数据库",
       "criterion": "主流、历史、国产计算产品有唯一身份、规格口径、证据和明确空值",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "data/hardware.json",
         "data/hardware/catalog.json",
         "data/catalog-index.json",
-        "docs/research/hardware-database.md"
+        "docs/research/hardware-database.md",
+        "docs/hardware/index.md",
+        "docs/tools/browser/compare-data.js"
       ],
-      "next": "扩充关键缺失产品和字段，检查原厂资料/变体/历史生命周期",
+      "next": "58个计算硬件身份、56个含数值，保留历史及国产型号，新增MI350X/MI355X、RTX PRO 6000两版、DGX B300标称单GPU。未知与变体口径保留，持续扩展和逐源复核；不是全球产品穷尽。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -663,9 +669,12 @@
         "tools/decode_sweep.py",
         "tools/test_decode_sweep.py",
         "data/simulation/decode-affine.json",
-        "data/simulation/decode-counterexample.json"
+        "data/simulation/decode-counterexample.json",
+        "tools/admission_probe.py",
+        "tools/test_admission_probe.py",
+        "data/simulation/admission-probe.json"
       ],
-      "next": "已建离线合成证伪与留出反例；待CI、独立复核及其余创新课题对照设计，不推定真实收益",
+      "next": "新增EXP-008静态与探针准入对照及过期探针反例；与EXP-007形成离线可复现候选，独立复现尚未发生，不预判真实设备收益。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
