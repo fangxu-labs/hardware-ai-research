@@ -1,4 +1,376 @@
 window.HarCatalog = {
+  "infrastructure": [
+    {
+      "id": "INF-0001",
+      "name": "CRS812-8DS-2DQ-2DDQ-RM",
+      "category": "switch",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0377"
+      ],
+      "aliases": [
+        "MikroTik",
+        "交换机",
+        "400G",
+        "CRS812"
+      ],
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP56-DD",
+            "count": 2,
+            "rate_gbps": 400
+          },
+          {
+            "connector": "QSFP56",
+            "count": 2,
+            "rate_gbps": 200
+          },
+          {
+            "connector": "SFP56",
+            "count": 8,
+            "rate_gbps": 50
+          },
+          {
+            "connector": "RJ45",
+            "count": 2,
+            "rate_gbps": 10
+          }
+        ]
+      },
+      "note": "物理端口，不含拆分逻辑；不把管理端口计作400G",
+      "vendor": "MikroTik"
+    },
+    {
+      "id": "INF-0002",
+      "name": "SN5600",
+      "category": "switch",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0379"
+      ],
+      "aliases": [
+        "英伟达",
+        "交换机",
+        "800G"
+      ],
+      "specs": {
+        "ports": [
+          {
+            "connector": "OSFP",
+            "count": 64,
+            "rate_gbps": 800
+          }
+        ],
+        "rack_u": 2
+      },
+      "note": "额外SFP28管理/辅助端口不计入主数据口；拆分模式另审",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0003",
+      "name": "SN5400",
+      "category": "switch",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0379"
+      ],
+      "aliases": [
+        "英伟达",
+        "交换机",
+        "400G"
+      ],
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP-DD",
+            "count": 64,
+            "rate_gbps": 400
+          }
+        ],
+        "rack_u": 2
+      },
+      "note": "额外SFP28不计入主数据口；线缆、NOS与固件另审",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0004",
+      "name": "SN4700",
+      "category": "switch",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0379"
+      ],
+      "aliases": [
+        "英伟达",
+        "交换机",
+        "400G"
+      ],
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP-DD",
+            "count": 32,
+            "rate_gbps": 400
+          }
+        ],
+        "rack_u": 1
+      },
+      "note": "主数据物理口",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0005",
+      "name": "BlueField-3 B3140H",
+      "category": "adapter",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0380"
+      ],
+      "aliases": [
+        "英伟达",
+        "智能网卡",
+        "DPU"
+      ],
+      "specs": {
+        "port_count": 1,
+        "port_rate_gbps": 400
+      },
+      "note": "参考架构中指定变体；具体订货号及PCIe拓扑待核验",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0006",
+      "name": "BlueField-3 B3220",
+      "category": "adapter",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0380"
+      ],
+      "aliases": [
+        "英伟达",
+        "智能网卡",
+        "DPU"
+      ],
+      "specs": {
+        "port_count": 2,
+        "port_rate_gbps": 200
+      },
+      "note": "两个物理端口，不等于单流400G",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0007",
+      "name": "ConnectX-8 C8240",
+      "category": "adapter",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0380"
+      ],
+      "aliases": [
+        "英伟达",
+        "网卡",
+        "400G"
+      ],
+      "specs": {
+        "port_count": 2,
+        "port_rate_gbps": 400
+      },
+      "note": "双端口并不证明单主机可持续800G；主机与负载限制另审",
+      "vendor": "NVIDIA"
+    },
+    {
+      "id": "INF-0008",
+      "name": "PowerEdge R760",
+      "category": "server",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0381"
+      ],
+      "aliases": [
+        "戴尔",
+        "服务器"
+      ],
+      "specs": {
+        "rack_u": 2,
+        "socket_count": 2,
+        "dimm_slots": 32
+      },
+      "note": "平台上限/槽位，非实配；核验CPU、DIMM及背板",
+      "vendor": "Dell"
+    },
+    {
+      "id": "INF-0009",
+      "name": "PowerEdge R7625",
+      "category": "server",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0382"
+      ],
+      "aliases": [
+        "戴尔",
+        "服务器"
+      ],
+      "specs": {
+        "socket_count": 2,
+        "dimm_slots": 24,
+        "max_memory_vendor_tb": 6
+      },
+      "note": "双处理器256GB Octa Rank模块组合的厂商表格值；不是所有CPU/配置可达",
+      "vendor": "Dell"
+    },
+    {
+      "id": "INF-0010",
+      "name": "D5-P5336",
+      "category": "ssd",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0383"
+      ],
+      "aliases": [
+        "企业级固态硬盘",
+        "存储",
+        "SSD"
+      ],
+      "specs": {
+        "interface": "PCIe 4.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": null,
+        "sequential_write_gb_s": null
+      },
+      "note": "网页SKU表未可靠取回，容量/读写暂不填，不视为零",
+      "vendor": "Solidigm"
+    },
+    {
+      "id": "INF-0011",
+      "name": "PM1743",
+      "category": "ssd",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0384"
+      ],
+      "aliases": [
+        "三星",
+        "企业级固态硬盘",
+        "存储"
+      ],
+      "specs": {
+        "interface": "PCIe 5.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": 14,
+        "sequential_write_gb_s": null
+      },
+      "note": "厂商读取上限，未核验具体容量与测试条件",
+      "vendor": "Samsung"
+    },
+    {
+      "id": "INF-0012",
+      "name": "9550",
+      "category": "ssd",
+      "status": "candidate",
+      "scope": "publisher-reported",
+      "source_ids": [
+        "SRC-0385"
+      ],
+      "aliases": [
+        "美光",
+        "企业级固态硬盘",
+        "存储"
+      ],
+      "specs": {
+        "interface": "PCIe 5.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": 14,
+        "sequential_write_gb_s": 10
+      },
+      "note": "产品家族标称顺序值，具体SKU、队列深度和稳态另审",
+      "vendor": "Micron"
+    }
+  ],
+  "modalities": [
+    {
+      "id": "MOD-0001",
+      "name": "openai/whisper-large-v3",
+      "category": "automatic-speech-recognition",
+      "status": "unfrozen-model-card",
+      "scope": "audio → text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0386"
+      ],
+      "aliases": [
+        "语音识别",
+        "ASR",
+        "转写"
+      ],
+      "note": "WER/CER、实时因子、语言和噪声条件",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "MOD-0002",
+      "name": "google/siglip-base-patch16-224",
+      "category": "image-text-representation",
+      "status": "unfrozen-model-card",
+      "scope": "image+text → embedding/scores",
+      "revision": null,
+      "source_ids": [
+        "SRC-0387"
+      ],
+      "aliases": [
+        "谷歌",
+        "视觉表征",
+        "图文检索"
+      ],
+      "note": "检索Recall@K、零样本准确率、图像预处理",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "MOD-0003",
+      "name": "black-forest-labs/FLUX.1-schnell",
+      "category": "text-to-image",
+      "status": "unfrozen-model-card",
+      "scope": "text → image",
+      "revision": null,
+      "source_ids": [
+        "SRC-0388"
+      ],
+      "aliases": [
+        "文生图",
+        "图像生成"
+      ],
+      "note": "固定分辨率、采样步数、种子、质量与显存峰值",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "MOD-0004",
+      "name": "Wan-AI/Wan2.1-T2V-1.3B",
+      "category": "text-to-video",
+      "status": "unfrozen-model-card",
+      "scope": "text → video",
+      "revision": null,
+      "source_ids": [
+        "SRC-0389"
+      ],
+      "aliases": [
+        "万相",
+        "文生视频",
+        "视频生成"
+      ],
+      "note": "固定帧数、尺寸、帧率、采样步数、质量与生成耗时",
+      "license": "Apache-2.0"
+    }
+  ],
   "hardware": [
     {
       "id": "HW-NVIDIA-DGX-SPARK",
