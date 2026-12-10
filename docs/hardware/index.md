@@ -59,3 +59,5 @@
 | HW-0047 | NVIDIA A30 | device-or-board; verify variant | candidate | SRC-0174、SRC-0175 |
 
 [原始规格记录](../research/hardware-database.md)；机器索引 data/catalog-index.json。
+
+- [企业基础设施目录](infrastructure.md)：首批12个非GPU产品身份；单独统计，不参与显存比较。

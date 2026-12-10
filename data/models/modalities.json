@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "status": "candidate; no deployment clearance",
+  "records": [
+    {
+      "id": "MOD-0001",
+      "name": "openai/whisper-large-v3",
+      "task": "automatic-speech-recognition",
+      "input": "audio",
+      "output": "text",
+      "source_id": "SRC-0386",
+      "evaluation": "WER/CER、实时因子、语言和噪声条件",
+      "revision": null,
+      "config_status": "unfrozen-model-card",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "MOD-0002",
+      "name": "google/siglip-base-patch16-224",
+      "task": "image-text-representation",
+      "input": "image+text",
+      "output": "embedding/scores",
+      "source_id": "SRC-0387",
+      "evaluation": "检索Recall@K、零样本准确率、图像预处理",
+      "revision": null,
+      "config_status": "unfrozen-model-card",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "MOD-0003",
+      "name": "black-forest-labs/FLUX.1-schnell",
+      "task": "text-to-image",
+      "input": "text",
+      "output": "image",
+      "source_id": "SRC-0388",
+      "evaluation": "固定分辨率、采样步数、种子、质量与显存峰值",
+      "revision": null,
+      "config_status": "unfrozen-model-card",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "MOD-0004",
+      "name": "Wan-AI/Wan2.1-T2V-1.3B",
+      "task": "text-to-video",
+      "input": "text",
+      "output": "video",
+      "source_id": "SRC-0389",
+      "evaluation": "固定帧数、尺寸、帧率、采样步数、质量与生成耗时",
+      "revision": null,
+      "config_status": "unfrozen-model-card",
+      "license_label_observation": "Apache-2.0",
+      "commercial_clearance": "not-assessed",
+      "reuse": "link-only",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

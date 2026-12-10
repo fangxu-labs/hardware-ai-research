@@ -7894,5 +7894,278 @@
       "scope": "仅链接；不据此授权第三方资产再分发",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0377",
+    "domain": "K05",
+    "title": "MikroTik CRS812 DDQ product",
+    "url": "https://mikrotik.com/product/crs812_ddq",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "物理端口数量、接口形态、链路速率",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0378",
+    "domain": "K05",
+    "title": "MikroTik NVIDIA DGX Spark cluster guide",
+    "url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "200G节点接入及400G端口拆分条件",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线指南检索结果核对；未逐项核验固件与线缆兼容",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0379",
+    "domain": "K05",
+    "title": "NVIDIA Spectrum Ethernet switching product tables",
+    "url": "https://www.nvidia.com/en-us/networking/ethernet-switching0/",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "SN5600、SN5400、SN4700物理端口",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0380",
+    "domain": "K05",
+    "title": "NVIDIA HGX AI Factory networking hardware",
+    "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/networking-hardware",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "B3140H、B3220、C8240参考设计端口",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0381",
+    "domain": "K06",
+    "title": "Dell PowerEdge R760 product",
+    "url": "https://www.dell.com/en-ie/shop/ipovw/poweredge-r760",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "2U、双路、32 DIMM插槽",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0382",
+    "domain": "K06",
+    "title": "Dell PowerEdge R7625 memory specifications",
+    "url": "https://www.dell.com/support/manuals/en-na/oth-xlr7625/per7625_ism_pub/memory-specifications?guid=guid-0cc590c9-522e-407f-a4f4-1a2ae8c04399&lang=en-us",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "24 DIMM；双路256GB模块配置上限6TB",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0383",
+    "domain": "K04",
+    "title": "Solidigm D5-P5336 product",
+    "url": "https://www.solidigm.com/products/data-center/d5/p5336.html",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "PCIe 4.0产品家族；具体SKU容量和耐久需核验",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0384",
+    "domain": "K04",
+    "title": "Samsung PM1743 product",
+    "url": "https://semiconductor.samsung.com/ssd/enterprise-ssd/pm1743/",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "PCIe 5.0，厂商上限读取速率14000 MB/s",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0385",
+    "domain": "K04",
+    "title": "Micron 9550 NVMe SSD product",
+    "url": "https://www.micron.com/products/storage/ssd/data-center-ssd/9550-ssd",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "PCIe Gen5，标称顺序读取14.0 GB/s，写入10.0 GB/s",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0386",
+    "domain": "K09",
+    "title": "OpenAI Whisper large-v3 model card",
+    "url": "https://huggingface.co/openai/whisper-large-v3",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "语音识别，模型卡许可标签",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0387",
+    "domain": "K09",
+    "title": "Google SigLIP base patch16 224 model card",
+    "url": "https://huggingface.co/google/siglip-base-patch16-224",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "图文表征和零样本分类，模型卡许可标签",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0388",
+    "domain": "K09",
+    "title": "Black Forest Labs FLUX.1 schnell model card",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "文本生成图像，模型卡许可标签",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0389",
+    "domain": "K09",
+    "title": "Wan-AI Wan2.1 T2V 1.3B model card",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+    "type": "official",
+    "version": "dated web observation 2026-12-10; content not frozen",
+    "focus": "文本生成视频，模型卡许可线索",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "发布者在线页面可见字段核对；未审全文、全部SKU或冻结文件",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及必要事实字段；未评估具体资产再分发许可",
+      "reuse": "link-only"
+    }
   }
 ]

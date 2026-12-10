@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "status": "candidate; vendor specifications not measured",
+  "records": [
+    {
+      "id": "INF-0001",
+      "vendor": "MikroTik",
+      "name": "CRS812-8DS-2DQ-2DDQ-RM",
+      "kind": "switch",
+      "source_id": "SRC-0377",
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP56-DD",
+            "count": 2,
+            "rate_gbps": 400
+          },
+          {
+            "connector": "QSFP56",
+            "count": 2,
+            "rate_gbps": 200
+          },
+          {
+            "connector": "SFP56",
+            "count": 8,
+            "rate_gbps": 50
+          },
+          {
+            "connector": "RJ45",
+            "count": 2,
+            "rate_gbps": 10
+          }
+        ]
+      },
+      "note": "物理端口，不含拆分逻辑；不把管理端口计作400G",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0002",
+      "vendor": "NVIDIA",
+      "name": "SN5600",
+      "kind": "switch",
+      "source_id": "SRC-0379",
+      "specs": {
+        "ports": [
+          {
+            "connector": "OSFP",
+            "count": 64,
+            "rate_gbps": 800
+          }
+        ],
+        "rack_u": 2
+      },
+      "note": "额外SFP28管理/辅助端口不计入主数据口；拆分模式另审",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0003",
+      "vendor": "NVIDIA",
+      "name": "SN5400",
+      "kind": "switch",
+      "source_id": "SRC-0379",
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP-DD",
+            "count": 64,
+            "rate_gbps": 400
+          }
+        ],
+        "rack_u": 2
+      },
+      "note": "额外SFP28不计入主数据口；线缆、NOS与固件另审",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0004",
+      "vendor": "NVIDIA",
+      "name": "SN4700",
+      "kind": "switch",
+      "source_id": "SRC-0379",
+      "specs": {
+        "ports": [
+          {
+            "connector": "QSFP-DD",
+            "count": 32,
+            "rate_gbps": 400
+          }
+        ],
+        "rack_u": 1
+      },
+      "note": "主数据物理口",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0005",
+      "vendor": "NVIDIA",
+      "name": "BlueField-3 B3140H",
+      "kind": "adapter",
+      "source_id": "SRC-0380",
+      "specs": {
+        "port_count": 1,
+        "port_rate_gbps": 400
+      },
+      "note": "参考架构中指定变体；具体订货号及PCIe拓扑待核验",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0006",
+      "vendor": "NVIDIA",
+      "name": "BlueField-3 B3220",
+      "kind": "adapter",
+      "source_id": "SRC-0380",
+      "specs": {
+        "port_count": 2,
+        "port_rate_gbps": 200
+      },
+      "note": "两个物理端口，不等于单流400G",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0007",
+      "vendor": "NVIDIA",
+      "name": "ConnectX-8 C8240",
+      "kind": "adapter",
+      "source_id": "SRC-0380",
+      "specs": {
+        "port_count": 2,
+        "port_rate_gbps": 400
+      },
+      "note": "双端口并不证明单主机可持续800G；主机与负载限制另审",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0008",
+      "vendor": "Dell",
+      "name": "PowerEdge R760",
+      "kind": "server",
+      "source_id": "SRC-0381",
+      "specs": {
+        "rack_u": 2,
+        "socket_count": 2,
+        "dimm_slots": 32
+      },
+      "note": "平台上限/槽位，非实配；核验CPU、DIMM及背板",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0009",
+      "vendor": "Dell",
+      "name": "PowerEdge R7625",
+      "kind": "server",
+      "source_id": "SRC-0382",
+      "specs": {
+        "socket_count": 2,
+        "dimm_slots": 24,
+        "max_memory_vendor_tb": 6
+      },
+      "note": "双处理器256GB Octa Rank模块组合的厂商表格值；不是所有CPU/配置可达",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0010",
+      "vendor": "Solidigm",
+      "name": "D5-P5336",
+      "kind": "ssd",
+      "source_id": "SRC-0383",
+      "specs": {
+        "interface": "PCIe 4.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": null,
+        "sequential_write_gb_s": null
+      },
+      "note": "网页SKU表未可靠取回，容量/读写暂不填，不视为零",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0011",
+      "vendor": "Samsung",
+      "name": "PM1743",
+      "kind": "ssd",
+      "source_id": "SRC-0384",
+      "specs": {
+        "interface": "PCIe 5.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": 14,
+        "sequential_write_gb_s": null
+      },
+      "note": "厂商读取上限，未核验具体容量与测试条件",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "id": "INF-0012",
+      "vendor": "Micron",
+      "name": "9550",
+      "kind": "ssd",
+      "source_id": "SRC-0385",
+      "specs": {
+        "interface": "PCIe 5.0",
+        "capacity_tb": null,
+        "sequential_read_gb_s": 14,
+        "sequential_write_gb_s": 10
+      },
+      "note": "产品家族标称顺序值，具体SKU、队列深度和稳态另审",
+      "evidence": "publisher-reported",
+      "status": "candidate",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

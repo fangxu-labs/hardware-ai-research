@@ -1,6 +1,6 @@
 # 全球资料索引
 
-376条来源记录，375个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
+389条来源记录，388个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -380,3 +380,16 @@
 | SRC-0374 | K11 | [MLPerf Inference v5.1 NVIDIA B200-SXM-180GBx8_TRT](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
 | SRC-0375 | K09 | [Qwen3-235B-A22B-Instruct-2507 pinned config.json](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/config.json) · 850026973460d40368212eb5cc8ac84695bdcd18 | 94 layers, 64/4 heads, 128 head dim, 128 experts/8 active, context 262144, BF16 | NOASSERTION（待核验） |
 | SRC-0376 | K09 | [Qwen3-235B-A22B-Instruct-2507 pinned LICENSE](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE) · 850026973460d40368212eb5cc8ac84695bdcd18 | Apache-2.0 label and text at same revision | NOASSERTION（待核验） |
+| SRC-0377 | K05 | [MikroTik CRS812 DDQ product](https://mikrotik.com/product/crs812_ddq) · dated web observation 2026-12-10; content not frozen | 物理端口数量、接口形态、链路速率 | NOASSERTION（待核验） |
+| SRC-0378 | K05 | [MikroTik NVIDIA DGX Spark cluster guide](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/) · dated web observation 2026-12-10; content not frozen | 200G节点接入及400G端口拆分条件 | NOASSERTION（待核验） |
+| SRC-0379 | K05 | [NVIDIA Spectrum Ethernet switching product tables](https://www.nvidia.com/en-us/networking/ethernet-switching0/) · dated web observation 2026-12-10; content not frozen | SN5600、SN5400、SN4700物理端口 | NOASSERTION（待核验） |
+| SRC-0380 | K05 | [NVIDIA HGX AI Factory networking hardware](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/networking-hardware) · dated web observation 2026-12-10; content not frozen | B3140H、B3220、C8240参考设计端口 | NOASSERTION（待核验） |
+| SRC-0381 | K06 | [Dell PowerEdge R760 product](https://www.dell.com/en-ie/shop/ipovw/poweredge-r760) · dated web observation 2026-12-10; content not frozen | 2U、双路、32 DIMM插槽 | NOASSERTION（待核验） |
+| SRC-0382 | K06 | [Dell PowerEdge R7625 memory specifications](https://www.dell.com/support/manuals/en-na/oth-xlr7625/per7625_ism_pub/memory-specifications?guid=guid-0cc590c9-522e-407f-a4f4-1a2ae8c04399&lang=en-us) · dated web observation 2026-12-10; content not frozen | 24 DIMM；双路256GB模块配置上限6TB | NOASSERTION（待核验） |
+| SRC-0383 | K04 | [Solidigm D5-P5336 product](https://www.solidigm.com/products/data-center/d5/p5336.html) · dated web observation 2026-12-10; content not frozen | PCIe 4.0产品家族；具体SKU容量和耐久需核验 | NOASSERTION（待核验） |
+| SRC-0384 | K04 | [Samsung PM1743 product](https://semiconductor.samsung.com/ssd/enterprise-ssd/pm1743/) · dated web observation 2026-12-10; content not frozen | PCIe 5.0，厂商上限读取速率14000 MB/s | NOASSERTION（待核验） |
+| SRC-0385 | K04 | [Micron 9550 NVMe SSD product](https://www.micron.com/products/storage/ssd/data-center-ssd/9550-ssd) · dated web observation 2026-12-10; content not frozen | PCIe Gen5，标称顺序读取14.0 GB/s，写入10.0 GB/s | NOASSERTION（待核验） |
+| SRC-0386 | K09 | [OpenAI Whisper large-v3 model card](https://huggingface.co/openai/whisper-large-v3) · dated web observation 2026-12-10; content not frozen | 语音识别，模型卡许可标签 | NOASSERTION（待核验） |
+| SRC-0387 | K09 | [Google SigLIP base patch16 224 model card](https://huggingface.co/google/siglip-base-patch16-224) · dated web observation 2026-12-10; content not frozen | 图文表征和零样本分类，模型卡许可标签 | NOASSERTION（待核验） |
+| SRC-0388 | K09 | [Black Forest Labs FLUX.1 schnell model card](https://huggingface.co/black-forest-labs/FLUX.1-schnell) · dated web observation 2026-12-10; content not frozen | 文本生成图像，模型卡许可标签 | NOASSERTION（待核验） |
+| SRC-0389 | K09 | [Wan-AI Wan2.1 T2V 1.3B model card](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) · dated web observation 2026-12-10; content not frozen | 文本生成视频，模型卡许可线索 | NOASSERTION（待核验） |
