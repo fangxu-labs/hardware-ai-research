@@ -22,8 +22,17 @@ def checks(page,base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),"horizontal page overflow: "+path
     prefix="/tools/browser/"
     open_page(prefix+"capacity.html")
+    page.locator("#w-params").fill("70000000000")
+    page.locator("#w-dtype").select_option("bf16")
+    page.locator("#w-meta").fill("0");page.locator("#w-tied").fill("0")
+    page.locator("#k-family").select_option("gqa");page.locator("#k-layers").fill("80")
+    page.locator("#k-kv").fill("8");page.locator("#k-dim").fill("128")
+    page.locator("#k-dtype").select_option("bf16");page.locator("#k-batch").fill("16")
+    page.locator("#k-seq").fill("4096");page.locator("#k-window").fill("0")
+    page.locator("#c-act").fill("0");page.locator("#c-res").fill("2000000000")
     click("w-run");click("k-run");click("c-run")
-    assert text("c-out")!="—" and "187798691840" in text("c-out"),text("c-out")
+    expected=70_000_000_000*2+2*80*8*128*2*16*4096+2_000_000_000
+    assert json.loads(text("c-out"))["total"]["bytes"]==expected,text("c-out")
     page.locator("#w-params").fill("");click("w-run")
     assert text("c-out")=="—",text("c-out")
     layout("capacity")

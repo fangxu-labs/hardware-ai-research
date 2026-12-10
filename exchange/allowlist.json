@@ -411,6 +411,11 @@
       "path": "docs/knowledge/topics.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/industry/service-delivery-kit.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
     }
   ]
 }

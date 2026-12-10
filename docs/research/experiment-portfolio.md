@@ -38,3 +38,11 @@ python tools/sim_service.py data/simulation/queue-burst.json --workers 2
 ## 统一验收与证据
 
 每个实际实验先经所有者授权；冻结设备与软件、原始输入、命令、样本、失败原因、统计方法、质量及退出条件。按 [实验规范](experiment-standards.md) 保存。模拟记录标记 synthetic，不能升级为E4/E5或当成测量证据。EXP-005 当前只做模拟回归；EXP-002至004只有设计。
+
+## EXP-006 RAG 检索质量与权限合成验收
+
+```bash
+python tools/rag_eval.py data/simulation/rag-permission.json
+```
+
+三条合成查询、四个虚构文档、两种角色。预期两条可回答题的平均召回、精确及 MRR 均为0.75；无答案题分开记录。注入一条未授权检索结果时，即使平均指标仍较高，权限硬门禁必须失败。自动检查引用文档是否来自检索结果，不声称验证语义支持。仅评估固定模拟输出，未调用模型、索引服务或生产权限系统。

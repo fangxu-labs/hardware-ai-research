@@ -23,3 +23,5 @@
 公开知识可以引用和改进；未公开客户资料不进入公共Git历史、Issue或CI日志。私有研究先在客户认可的独立存储环境中处理，公开前独立核对授权、隐私、来源及原创许可；只提交经批准脱敏的通用结论。当前未新建私有仓库，也不宣称已有隔离系统完成验收。
 
 配套案例：[算力选型](../solutions/sol-0002-multi-device.md)、[成本](../solutions/sol-0003-build-vs-buy.md)、[私有知识问答](../solutions/sol-0004-private-rag.md)、[平台迁移](../solutions/sol-0005-platform-migration.md)、[运维治理](../solutions/sol-0006-ai-operations.md)。
+
+[打开标准服务交付工作包](service-delivery-kit.md)：需求、候选架构、PoC、安全验收、报告及成本边界。

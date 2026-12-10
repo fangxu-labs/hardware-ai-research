@@ -1,0 +1,66 @@
+{
+  "evidence_type": "synthetic-input",
+  "documents": {
+    "A": [
+      "finance"
+    ],
+    "B": [
+      "finance"
+    ],
+    "C": [
+      "engineering"
+    ],
+    "D": [
+      "finance",
+      "engineering"
+    ]
+  },
+  "queries": [
+    {
+      "id": "q1",
+      "role": "finance",
+      "relevant": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "q2",
+      "role": "engineering",
+      "relevant": [
+        "C"
+      ]
+    },
+    {
+      "id": "q3",
+      "role": "engineering",
+      "relevant": []
+    }
+  ],
+  "results": {
+    "q1": {
+      "ranked": [
+        "D",
+        "A"
+      ],
+      "citations": [
+        "A"
+      ],
+      "answered": true
+    },
+    "q2": {
+      "ranked": [
+        "C"
+      ],
+      "citations": [
+        "C"
+      ],
+      "answered": true
+    },
+    "q3": {
+      "ranked": [],
+      "citations": [],
+      "answered": false
+    }
+  }
+}
