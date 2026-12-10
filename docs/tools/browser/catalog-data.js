@@ -4888,6 +4888,22 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "dated web observation 2026-12-10; content not frozen",
       "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B"
+    },
+    {
+      "id": "SRC-0390",
+      "name": "Google Cloud TPU regional prices",
+      "category": "K12",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://cloud.google.com/tpu/pricing"
+    },
+    {
+      "id": "SRC-0391",
+      "name": "NVIDIA data center driver support matrix",
+      "category": "K12",
+      "status": "pending",
+      "scope": "rolling; observed 2026-12-10",
+      "url": "https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html"
     }
   ]
 };
