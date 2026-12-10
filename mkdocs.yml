@@ -105,6 +105,7 @@ nav:
   - 生成采样、多模态表征与评估统计: research/generation-multimodal.md
   - 多智能体状态、知识交换与产业数据解读: research/agent-state-market.md
   - 公开性能数据库: research/performance-database.md
+  - 能耗与质量测量工程: research/energy-quality-lab.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
   - 实验专题组合: research/experiment-portfolio.md
   - 实验标准与数据结构: research/experiment-standards.md
