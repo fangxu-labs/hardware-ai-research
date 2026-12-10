@@ -86,3 +86,14 @@
 - 贡献流程：[contribution.md](contribution.md)
 - 知识缺口模板：`.github/ISSUE_TEMPLATE/knowledge-gap.md`
 - 创新与社区中心：[index.md](index.md)
+
+## 可复核维护演练（2026-12-10）
+
+新贡献者先阅读贡献规范、按模板登记最小必要证据；维护者分类、指定非报告人复核，处理受限证据时只保留无敏感内容的索引。复核人分别记录候审修正、驳回或争议；修正记录保留原始引用和候选提交，不自动合并。争议可保留双方观点，发布仍须所有者批准。
+
+```bash
+python tools/community_drill.py --as-of 2026-12-10
+python -m unittest discover -s tools -p 'test_community_drill.py' -v
+```
+
+样本 `data/examples/community-correction-drill.json` 包含候审修正、争议归档、驳回、受限内容隔离和P0逾期五条合成记录；以本页纠错确认/处理目标为判定口径，不混用普通PR贡献时限。演练只验证事件顺序、角色分离、引用、时间和隔离门禁；不提交真实Issue、不证明独立评审已经发生、不发布。真实运营记录、对外响应时限和人员职责最终确认仍属于外部验收。
