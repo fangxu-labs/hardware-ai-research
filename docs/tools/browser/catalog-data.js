@@ -404,72 +404,98 @@ window.HarCatalog = {
       "id": "MOD-0001",
       "name": "openai/whisper-large-v3",
       "category": "automatic-speech-recognition",
-      "status": "unfrozen-model-card",
+      "status": "revision-located",
       "scope": "audio → text",
-      "revision": null,
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
       "source_ids": [
-        "SRC-0386"
+        "SRC-0386",
+        "SRC-0395"
       ],
       "aliases": [
         "语音识别",
         "ASR",
         "转写"
       ],
-      "note": "WER/CER、实时因子、语言和噪声条件",
-      "license": "Apache-2.0"
+      "note": "WER/CER、实时因子、语言和噪声条件；public metadata; fixed config inaccessible in this review",
+      "license": "Apache-2.0",
+      "specs": null
     },
     {
       "id": "MOD-0002",
       "name": "google/siglip-base-patch16-224",
       "category": "image-text-representation",
-      "status": "unfrozen-model-card",
+      "status": "pinned-config-observed",
       "scope": "image+text → embedding/scores",
-      "revision": null,
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
       "source_ids": [
-        "SRC-0387"
+        "SRC-0387",
+        "SRC-0396"
       ],
       "aliases": [
         "谷歌",
         "视觉表征",
         "图文检索"
       ],
-      "note": "检索Recall@K、零样本准确率、图像预处理",
-      "license": "Apache-2.0"
+      "note": "检索Recall@K、零样本准确率、图像预处理；fixed config visible; weight dtype and full component license unverified",
+      "license": "Apache-2.0",
+      "specs": {
+        "architecture": "SiglipModel",
+        "text_hidden_size": 768,
+        "text_intermediate_size": 3072,
+        "text_attention_heads": 12,
+        "text_vocab_size": 32000,
+        "vision_patch_size": 16,
+        "config_dtype": "float32"
+      }
     },
     {
       "id": "MOD-0003",
       "name": "black-forest-labs/FLUX.1-schnell",
       "category": "text-to-image",
-      "status": "unfrozen-model-card",
+      "status": "revision-located",
       "scope": "text → image",
-      "revision": null,
+      "revision": "169573f54945f633efbe126a40a5676b4228363c",
       "source_ids": [
-        "SRC-0388"
+        "SRC-0388",
+        "SRC-0397"
       ],
       "aliases": [
         "文生图",
         "图像生成"
       ],
-      "note": "固定分辨率、采样步数、种子、质量与显存峰值",
-      "license": "Apache-2.0"
+      "note": "固定分辨率、采样步数、种子、质量与显存峰值；public metadata; gated=auto; fixed model_index not retrieved; no gate bypass",
+      "license": "Apache-2.0",
+      "specs": null
     },
     {
       "id": "MOD-0004",
       "name": "Wan-AI/Wan2.1-T2V-1.3B",
       "category": "text-to-video",
-      "status": "unfrozen-model-card",
+      "status": "pinned-config-observed",
       "scope": "text → video",
-      "revision": null,
+      "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
       "source_ids": [
-        "SRC-0389"
+        "SRC-0389",
+        "SRC-0398",
+        "SRC-0399"
       ],
       "aliases": [
         "万相",
         "文生视频",
         "视频生成"
       ],
-      "note": "固定帧数、尺寸、帧率、采样步数、质量与生成耗时",
-      "license": "Apache-2.0"
+      "note": "固定帧数、尺寸、帧率、采样步数、质量与生成耗时；fixed config and license file visible; dependency licenses, weights, actual runtime unverified",
+      "license": "Apache-2.0",
+      "specs": {
+        "architecture": "WanModel",
+        "dim": 1536,
+        "ffn_dim": 8960,
+        "num_heads": 12,
+        "num_layers": 30,
+        "in_dim": 16,
+        "out_dim": 16,
+        "text_len": 512
+      }
     }
   ],
   "hardware": [
@@ -5029,6 +5055,46 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling; observed 2026-12-10",
       "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/components.html"
+    },
+    {
+      "id": "SRC-0395",
+      "name": "Whisper large-v3 public model metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "url": "https://huggingface.co/api/models/openai/whisper-large-v3"
+    },
+    {
+      "id": "SRC-0396",
+      "name": "SigLIP base patch16 224 pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "url": "https://huggingface.co/google/siglip-base-patch16-224/blob/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json"
+    },
+    {
+      "id": "SRC-0397",
+      "name": "FLUX.1 schnell public model metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "169573f54945f633efbe126a40a5676b4228363c",
+      "url": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell"
+    },
+    {
+      "id": "SRC-0398",
+      "name": "Wan2.1 T2V 1.3B pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/config.json"
+    },
+    {
+      "id": "SRC-0399",
+      "name": "Wan2.1 T2V 1.3B pinned license",
+      "category": "K09",
+      "status": "pending",
+      "scope": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/LICENSE.txt"
     }
   ]
 };
