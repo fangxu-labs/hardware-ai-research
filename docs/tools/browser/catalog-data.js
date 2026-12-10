@@ -1390,10 +1390,12 @@ window.HarCatalog = {
       "category": "moe",
       "status": "revision-pending",
       "scope": "gqa",
-      "revision": null,
+      "revision": "850026973460d40368212eb5cc8ac84695bdcd18",
       "source_ids": [
         "SRC-0309",
-        "SRC-0310"
+        "SRC-0310",
+        "SRC-0375",
+        "SRC-0376"
       ],
       "aliases": [
         "通义千问",
@@ -4394,6 +4396,22 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
       "url": "https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md"
+    },
+    {
+      "id": "SRC-0375",
+      "name": "Qwen3-235B-A22B-Instruct-2507 pinned config.json",
+      "category": "K09",
+      "status": "pending",
+      "scope": "850026973460d40368212eb5cc8ac84695bdcd18",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/config.json"
+    },
+    {
+      "id": "SRC-0376",
+      "name": "Qwen3-235B-A22B-Instruct-2507 pinned LICENSE",
+      "category": "K09",
+      "status": "pending",
+      "scope": "850026973460d40368212eb5cc8ac84695bdcd18",
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE"
     }
   ]
 };

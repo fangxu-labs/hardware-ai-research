@@ -3367,6 +3367,24 @@
       "next_review": "verify exact asset and terms",
       "project_reuse": "link-only",
       "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0375",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0376",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "verify exact asset and terms",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
     }
   ]
 }

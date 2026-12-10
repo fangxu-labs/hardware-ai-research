@@ -1783,13 +1783,15 @@
       "id": "MDL-0031",
       "name": "Qwen3-235B-A22B-Instruct-2507",
       "organization": "Qwen",
-      "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision": "850026973460d40368212eb5cc8ac84695bdcd18",
+      "revision_status": "pinned published repository revision; not claimed latest",
       "architecture": "moe",
       "attention": "gqa",
       "source_ids": [
         "SRC-0309",
-        "SRC-0310"
+        "SRC-0310",
+        "SRC-0375",
+        "SRC-0376"
       ],
       "observations": [
         {
@@ -1800,9 +1802,9 @@
       "main_parameters_b": 235,
       "reported_active_parameters_b": 22,
       "reported_checkpoint_or_other_count_b": null,
-      "parameter_count_scope": "Nominal 235B total / 22B active from model card; HF counted total not recovered (HF 429 on 2026-12-09); tensor count and file bytes are distinct.",
+      "parameter_count_scope": "Nominal 235B total / 22B active from model card; exact tensor count and file bytes remain unknown.",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "pinned-config-fields-verified"
     }
   ]
 }

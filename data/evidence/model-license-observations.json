@@ -421,6 +421,20 @@
       "status": "publisher-label-observed",
       "commercial_clearance": "not-assessed",
       "project_reuse": "link-only"
+    },
+    {
+      "model_id": "MDL-0031",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "repository": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "observed_label": "Apache-2.0",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE",
+      "observation": "Pinned LICENSE text observed; scope of other assets and downstream clearance not assessed",
+      "observed_on": "2026-12-10",
+      "catalog_revision": "850026973460d40368212eb5cc8ac84695bdcd18",
+      "evidence_revision": "850026973460d40368212eb5cc8ac84695bdcd18",
+      "status": "publisher-label-observed",
+      "commercial_clearance": "not-assessed",
+      "project_reuse": "link-only"
     }
   ]
 }

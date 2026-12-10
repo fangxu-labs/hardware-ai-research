@@ -37,3 +37,6 @@
 | MDL-0031 | Qwen3-235B-A22B-Instruct-2507 | moe | gqa | revision-pending | SRC-0309、SRC-0310 |
 
 DeepSeek-V3/R1官方主模型671B与发布权重口径不同；精确张量差异未闭合。滑窗KV全上下文估算并非实测。[原始观察](../research/model-database.md)。
+
+
+MDL-0031补证固定配置及LICENSE：850026973460d40368212eb5cc8ac84695bdcd18，实际张量计数仍未知，不称最新版本。

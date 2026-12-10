@@ -7852,5 +7852,47 @@
       "scope": "仅链接及必要事实数值，不转载报告",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0375",
+    "domain": "K09",
+    "title": "Qwen3-235B-A22B-Instruct-2507 pinned config.json",
+    "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/config.json",
+    "type": "official",
+    "version": "850026973460d40368212eb5cc8ac84695bdcd18",
+    "focus": "94 layers, 64/4 heads, 128 head dim, 128 experts/8 active, context 262144, BF16",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接核对发布者固定版本文件可见字段或许可标识；未审查其他资产",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；不据此授权第三方资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0376",
+    "domain": "K09",
+    "title": "Qwen3-235B-A22B-Instruct-2507 pinned LICENSE",
+    "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE",
+    "type": "official",
+    "version": "850026973460d40368212eb5cc8ac84695bdcd18",
+    "focus": "Apache-2.0 label and text at same revision",
+    "checked_on": "2026-12-10",
+    "status": "M2",
+    "access": "直接核对发布者固定版本文件可见字段或许可标识；未审查其他资产",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接；不据此授权第三方资产再分发",
+      "reuse": "link-only"
+    }
   }
 ]

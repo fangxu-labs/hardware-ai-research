@@ -1,6 +1,6 @@
 # 全球资料索引
 
-374条来源记录，373个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
+376条来源记录，375个不同URL；来源含独立核验和报告核验，见access。仅链接，未全面确认资产许可。
 
 | ID | 学科 | 来源与版本 | 研究重点 | 许可线索 |
 |---|---|---|---|---|
@@ -378,3 +378,5 @@
 | SRC-0372 | K11 | [MLPerf Inference v5.1 AMD 8xMI300X_2xEPYC_9575F](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI300X_2xEPYC_9575F/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
 | SRC-0373 | K11 | [MLPerf Inference v5.1 AMD 8xMI325X_2xEPYC_9575F_1](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/AMD/results/8xMI325X_2xEPYC_9575F_1/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
 | SRC-0374 | K11 | [MLPerf Inference v5.1 NVIDIA B200-SXM-180GBx8_TRT](https://github.com/mlcommons/inference_results_v5.1/blob/5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a/closed/NVIDIA/results/B200-SXM-180GBx8_TRT/README.md) · 5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a | Llama2-70B-99 Server/Offline system throughput | NOASSERTION（待核验） |
+| SRC-0375 | K09 | [Qwen3-235B-A22B-Instruct-2507 pinned config.json](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/config.json) · 850026973460d40368212eb5cc8ac84695bdcd18 | 94 layers, 64/4 heads, 128 head dim, 128 experts/8 active, context 262144, BF16 | NOASSERTION（待核验） |
+| SRC-0376 | K09 | [Qwen3-235B-A22B-Instruct-2507 pinned LICENSE](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/850026973460d40368212eb5cc8ac84695bdcd18/LICENSE) · 850026973460d40368212eb5cc8ac84695bdcd18 | Apache-2.0 label and text at same revision | NOASSERTION（待核验） |
