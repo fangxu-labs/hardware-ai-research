@@ -4,7 +4,7 @@
 |---|---|---|---:|
 | K01 | 数学与计算机基础 | 线性代数、概率、优化、算法、数字电路、编译 | 5 |
 | K02 | 半导体与芯片 | 制程、EDA、封装、Chiplet、设计制造 | 6 |
-| K03 | 处理器与计算架构 | CPU、GPU、NPU、TPU、FPGA、ASIC、ISA | 91 |
+| K03 | 处理器与计算架构 | CPU、GPU、NPU、TPU、FPGA、ASIC、ISA | 96 |
 | K04 | 内存与存储 | DDR、HBM、GDDR、CXL、NVMe、分布式存储 | 14 |
 | K05 | 网络与通信 | Ethernet、IB、RDMA、RoCE、DPU、光通信 | 13 |
 | K06 | 服务器与数据中心 | 整机、BMC、液冷、供电、机柜、智算中心 | 12 |
