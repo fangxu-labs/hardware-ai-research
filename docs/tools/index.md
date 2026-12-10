@@ -24,3 +24,6 @@
 - [软硬件兼容、集群网络及部署规划](browser/deployment.html)：三个版本化必要条件规则、端口与链路预算、候审JSON配置记录；不声称全面兼容或生成生产命令。
 
 - [公开性能数据库](browser/benchmarks.html)：MLPerf 5.1固定版本8条外部报告，按场景和设备数筛选。
+
+- 企业采购BOM预检：`python tools/bom_review.py data/examples/bom-dual-fabric.json`，见[采购工作表](../industry/procurement.md)。检查原生端口、链路速率、交换故障域、SKU和报价完整性；不采购、不自动授权。
+- 解码时延离线证伪：`python tools/decode_sweep.py data/simulation/decode-affine.json`，见[研究协议](../research/innovation-measurement-gap.md)，训练与留出分离，保留非线性反例。
