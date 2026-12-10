@@ -91,7 +91,7 @@ class ExchangeTests(unittest.TestCase):
             self.assertEqual(hit["kind"],kind)
             self.assertEqual(hit["record"]["id"],ident)
             self.assertEqual(hit["observations"][0]["sha256"],m.sha(files[path]))
-            self.assertEqual(hit["sources"][0]["id"],hit["record"]["source_id"])
+            self.assertEqual([s["id"] for s in hit["sources"]],m.extended_source_ids(hit["record"]))
         self.assertIsNone(m.lookup_pack(p,"INF-9999")["record"])
         self.assertIn("docs/academy/specialist-courses.md",files)
         self.assertFalse(meta["publication_authorized"])
