@@ -496,6 +496,124 @@ window.HarCatalog = {
         "out_dim": 16,
         "text_len": 512
       }
+    },
+    {
+      "id": "MOD-0005",
+      "name": "BAAI/bge-m3",
+      "category": "text-embedding",
+      "status": "pinned-config-observed",
+      "scope": "text → dense/sparse/multi-vector representations",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "source_ids": [
+        "SRC-0422",
+        "SRC-0423"
+      ],
+      "aliases": [
+        "文本向量"
+      ],
+      "note": "Recall@K、nDCG、语言分层、截断；fixed config visible; license label not full component license",
+      "license": "MIT",
+      "specs": {
+        "architecture": "XLMRobertaModel",
+        "hidden_size": 1024,
+        "num_hidden_layers": 24,
+        "num_attention_heads": 16,
+        "max_position_embeddings": 8194,
+        "config_dtype": "float32"
+      }
+    },
+    {
+      "id": "MOD-0006",
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "category": "text-embedding",
+      "status": "revision-located",
+      "scope": "text → embedding",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "source_ids": [
+        "SRC-0424"
+      ],
+      "aliases": [
+        "文本向量"
+      ],
+      "note": "Recall@K、语义相似度、截断；public metadata only; fixed config not verified",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0007",
+      "name": "google-bert/bert-base-uncased",
+      "category": "masked-language-model",
+      "status": "pinned-config-observed",
+      "scope": "masked text → token scores",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "source_ids": [
+        "SRC-0425",
+        "SRC-0426"
+      ],
+      "aliases": [
+        "掩码语言模型"
+      ],
+      "note": "mask准确率、分词与大小写；fixed config visible; license label not full component license",
+      "license": "Apache-2.0",
+      "specs": {
+        "architecture": "BertForMaskedLM",
+        "hidden_size": 768,
+        "num_hidden_layers": 12,
+        "num_attention_heads": 12,
+        "max_position_embeddings": 512,
+        "vocab_size": 30522
+      }
+    },
+    {
+      "id": "MOD-0008",
+      "name": "openai/clip-vit-base-patch32",
+      "category": "image-text-representation",
+      "status": "revision-located",
+      "scope": "image+text → embedding/scores",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "source_ids": [
+        "SRC-0427"
+      ],
+      "aliases": [
+        "图文表征"
+      ],
+      "note": "固定类别提示词与图像预处理；public metadata only; fixed config not verified",
+      "license": "本次元数据未见明确标签",
+      "specs": null
+    },
+    {
+      "id": "MOD-0009",
+      "name": "google/flan-t5-base",
+      "category": "encoder-decoder-generation",
+      "status": "revision-located",
+      "scope": "text → text",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "source_ids": [
+        "SRC-0428"
+      ],
+      "aliases": [
+        "编码器解码器"
+      ],
+      "note": "输入输出长度、任务质量与编码解码内存；public metadata only; fixed config not verified",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0010",
+      "name": "FacebookAI/roberta-base",
+      "category": "masked-language-model",
+      "status": "revision-located",
+      "scope": "masked text → token scores",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "source_ids": [
+        "SRC-0429"
+      ],
+      "aliases": [
+        "掩码语言模型"
+      ],
+      "note": "固定mask位置与文本预处理；public metadata only; fixed config not verified",
+      "license": "MIT",
+      "specs": null
     }
   ],
   "hardware": [
@@ -2155,6 +2273,66 @@ window.HarCatalog = {
         "通义千问",
         "混合专家",
         "分组查询注意力"
+      ]
+    },
+    {
+      "id": "MDL-0032",
+      "name": "Qwen3-4B",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0430"
+      ],
+      "aliases": [
+        "通义千问",
+        "小型语言模型"
+      ]
+    },
+    {
+      "id": "MDL-0033",
+      "name": "Qwen3-14B",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0431"
+      ],
+      "aliases": [
+        "通义千问",
+        "小型语言模型"
+      ]
+    },
+    {
+      "id": "MDL-0034",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "category": "dense",
+      "status": "revision-pending",
+      "scope": "gqa",
+      "revision": null,
+      "source_ids": [
+        "SRC-0432"
+      ],
+      "aliases": [
+        "通义千问",
+        "小型语言模型"
+      ]
+    },
+    {
+      "id": "MDL-0035",
+      "name": "GPT-2 (openai-community/gpt2)",
+      "category": "dense",
+      "status": "revision-located",
+      "scope": null,
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "source_ids": [
+        "SRC-0433"
+      ],
+      "aliases": [
+        "历史语言模型",
+        "GPT2"
       ]
     }
   ],
@@ -5526,6 +5704,102 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling observed 2026-12-14",
       "url": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html"
+    },
+    {
+      "id": "SRC-0422",
+      "name": "BAAI/bge-m3 public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "5617a9f61b028005a4858fdac845db406aefb181",
+      "url": "https://huggingface.co/api/models/BAAI/bge-m3"
+    },
+    {
+      "id": "SRC-0423",
+      "name": "BAAI/bge-m3 pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "5617a9f61b028005a4858fdac845db406aefb181",
+      "url": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/config.json"
+    },
+    {
+      "id": "SRC-0424",
+      "name": "sentence-transformers/all-MiniLM-L6-v2 public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    {
+      "id": "SRC-0425",
+      "name": "google-bert/bert-base-uncased public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "url": "https://huggingface.co/api/models/google-bert/bert-base-uncased"
+    },
+    {
+      "id": "SRC-0426",
+      "name": "google-bert/bert-base-uncased pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/config.json"
+    },
+    {
+      "id": "SRC-0427",
+      "name": "openai/clip-vit-base-patch32 public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "url": "https://huggingface.co/api/models/openai/clip-vit-base-patch32"
+    },
+    {
+      "id": "SRC-0428",
+      "name": "google/flan-t5-base public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "url": "https://huggingface.co/api/models/google/flan-t5-base"
+    },
+    {
+      "id": "SRC-0429",
+      "name": "FacebookAI/roberta-base public metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "url": "https://huggingface.co/api/models/FacebookAI/roberta-base"
+    },
+    {
+      "id": "SRC-0430",
+      "name": "Qwen3-4B rolling config",
+      "category": "K09",
+      "status": "pending",
+      "scope": "main observed 2026-12-14; full revision unavailable",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
+    },
+    {
+      "id": "SRC-0431",
+      "name": "Qwen3-14B rolling config",
+      "category": "K09",
+      "status": "pending",
+      "scope": "main observed 2026-12-14; full revision unavailable",
+      "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json"
+    },
+    {
+      "id": "SRC-0432",
+      "name": "Qwen2.5-1.5B-Instruct rolling config",
+      "category": "K09",
+      "status": "pending",
+      "scope": "main observed 2026-12-14; full revision unavailable",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json"
+    },
+    {
+      "id": "SRC-0433",
+      "name": "GPT-2 public model metadata",
+      "category": "K09",
+      "status": "pending",
+      "scope": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "url": "https://huggingface.co/api/models/openai-community/gpt2"
     }
   ]
 };

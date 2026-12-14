@@ -56,7 +56,7 @@ def validate(hardware, models, sources):
         elif state in ("revision-located","pinned-config-observed"):
             if not isinstance(revision,str) or not re.fullmatch(r"[a-f0-9]{40}",revision):raise ValueError("invalid revision")
             ref=row["revision_source_id"];license_ref=row["license_evidence_id"]
-            if row["additional_source_ids"]!=([ref]+([license_ref] if license_ref else [])):
+            if row["additional_source_ids"]!=(([ref] if ref!=row["source_id"] else [])+([license_ref] if license_ref else [])):
                 raise ValueError("revision evidence missing")
             if source_map[ref]["version"]!=revision:raise ValueError("revision mismatch")
             base="https://huggingface.co/"+row["name"]

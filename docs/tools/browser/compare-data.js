@@ -12,7 +12,7 @@
       "data/models.json"
     ],
     "hardware_count": 70,
-    "model_count": 31,
+    "model_count": 35,
     "notes": [
       "memory_scope for data/hardware.json records is inferred from category (gpu/accelerator = dedicated-per-accelerator, soc/cpu = shared-system); see generator docstring.",
       "Null means the canonical data has no value; the tools show it as missing, never as zero.",
@@ -1730,6 +1730,27 @@
       ]
     },
     {
+      "id": "MDL-0035",
+      "name": "GPT-2 (openai-community/gpt2)",
+      "organization": "OpenAI",
+      "family": "GPT-2",
+      "architecture": "dense",
+      "params_total_b": 0.14,
+      "params_active_b": null,
+      "layers": null,
+      "num_attention_heads": null,
+      "num_kv_heads": null,
+      "head_dim": null,
+      "attention": null,
+      "context_tokens": null,
+      "dtype": null,
+      "kv_bytes_per_token_bf16": null,
+      "config_url": null,
+      "sources": [
+        "https://huggingface.co/api/models/openai-community/gpt2"
+      ]
+    },
+    {
       "id": "MDL-0011",
       "name": "Gemma-2-9b-it",
       "organization": "Google",
@@ -2139,6 +2160,27 @@
       ]
     },
     {
+      "id": "MDL-0034",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "organization": "Qwen",
+      "family": "Qwen2.5",
+      "architecture": "dense",
+      "params_total_b": null,
+      "params_active_b": null,
+      "layers": 28,
+      "num_attention_heads": 12,
+      "num_kv_heads": 2,
+      "head_dim": 128,
+      "attention": "gqa",
+      "context_tokens": 32768,
+      "dtype": "bf16",
+      "kv_bytes_per_token_bf16": 28672,
+      "config_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json"
+      ]
+    },
+    {
       "id": "MDL-0002",
       "name": "Qwen2.5-72B-Instruct",
       "organization": "Qwen",
@@ -2236,6 +2278,27 @@
       ]
     },
     {
+      "id": "MDL-0033",
+      "name": "Qwen3-14B",
+      "organization": "Qwen",
+      "family": "Qwen3",
+      "architecture": "dense",
+      "params_total_b": null,
+      "params_active_b": null,
+      "layers": 40,
+      "num_attention_heads": 40,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "attention": "gqa",
+      "context_tokens": 40960,
+      "dtype": "bf16",
+      "kv_bytes_per_token_bf16": 163840,
+      "config_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json"
+      ]
+    },
+    {
       "id": "MDL-0031",
       "name": "Qwen3-235B-A22B-Instruct-2507",
       "organization": "Qwen",
@@ -2284,6 +2347,27 @@
         "https://huggingface.co/api/models/Qwen/Qwen3-32B/revision/main",
         "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/model.safetensors.index.json",
         "https://huggingface.co/api/models/Qwen/Qwen3-32B/tree/main?recursive=true"
+      ]
+    },
+    {
+      "id": "MDL-0032",
+      "name": "Qwen3-4B",
+      "organization": "Qwen",
+      "family": "Qwen3",
+      "architecture": "dense",
+      "params_total_b": null,
+      "params_active_b": null,
+      "layers": 36,
+      "num_attention_heads": 32,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "attention": "gqa",
+      "context_tokens": 40960,
+      "dtype": "bf16",
+      "kv_bytes_per_token_bf16": 147456,
+      "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
       ]
     },
     {

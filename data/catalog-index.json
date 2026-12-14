@@ -2077,6 +2077,102 @@
       "parameter_count_scope": "Nominal 235B total / 22B active from model card; exact tensor count and file bytes remain unknown.",
       "status": "candidate",
       "config_verification": "pinned-config-fields-verified"
+    },
+    {
+      "id": "MDL-0032",
+      "name": "Qwen3-4B",
+      "organization": "Qwen",
+      "revision": null,
+      "revision_status": "rolling config observed; full revision unavailable",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0430"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0032"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": null,
+      "reported_checkpoint_or_other_count_b": null,
+      "parameter_count_scope": "no verified parameter count; name is not exact count",
+      "status": "candidate",
+      "config_verification": "revision-pending"
+    },
+    {
+      "id": "MDL-0033",
+      "name": "Qwen3-14B",
+      "organization": "Qwen",
+      "revision": null,
+      "revision_status": "rolling config observed; full revision unavailable",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0431"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0033"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": null,
+      "reported_checkpoint_or_other_count_b": null,
+      "parameter_count_scope": "no verified parameter count; name is not exact count",
+      "status": "candidate",
+      "config_verification": "revision-pending"
+    },
+    {
+      "id": "MDL-0034",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "organization": "Qwen",
+      "revision": null,
+      "revision_status": "rolling config observed; full revision unavailable",
+      "architecture": "dense",
+      "attention": "gqa",
+      "source_ids": [
+        "SRC-0432"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0034"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": null,
+      "reported_checkpoint_or_other_count_b": null,
+      "parameter_count_scope": "no verified parameter count; name is not exact count",
+      "status": "candidate",
+      "config_verification": "revision-pending"
+    },
+    {
+      "id": "MDL-0035",
+      "name": "GPT-2 (openai-community/gpt2)",
+      "organization": "OpenAI",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "revision_status": "public metadata revision observed; fixed config inaccessible",
+      "architecture": "dense",
+      "attention": null,
+      "source_ids": [
+        "SRC-0433"
+      ],
+      "observations": [
+        {
+          "file": "data/models.json",
+          "id": "MDL-0035"
+        }
+      ],
+      "main_parameters_b": null,
+      "reported_active_parameters_b": null,
+      "reported_checkpoint_or_other_count_b": 0.14,
+      "parameter_count_scope": "API safetensors count 137022720 rounded to 0.14B; not main parameter count",
+      "status": "candidate",
+      "config_verification": "revision-located"
     }
   ]
 }

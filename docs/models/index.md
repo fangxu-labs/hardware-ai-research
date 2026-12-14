@@ -44,3 +44,13 @@ MDL-0031补证固定配置及LICENSE：850026973460d40368212eb5cc8ac84695bdcd18�
 - [非纯文本模型目录](modalities.md)：首批4个语音、视觉表征、图像与视频模型；4个已定位revision、2个已读取固定配置，单独统计；并非许可或部署批准。
 
 2026-12-10：4个Meta模型公开API返回完整revision（SRC-0190/0194/0197/0206）；Scout本轮API不可读，历史观察不升级为本轮复核。仍未读门控完整配置与固定许可证；商业许可未评估。
+
+## 2026-12-14 扩展
+
+| ID | 模型 | revision | 证据状态 |
+|---|---|---|---|
+| MDL-0032 | Qwen3-4B | 未知 | revision-pending |
+| MDL-0033 | Qwen3-14B | 未知 | revision-pending |
+| MDL-0034 | Qwen2.5-1.5B-Instruct | 未知 | revision-pending |
+| MDL-0035 | GPT-2 (openai-community/gpt2) | 607a30d783dfa663caf39e06633721c8d4cfcd7e | revision-located |
+现有35个自回归/视觉语言身份，另10个专用任务模型；共45个。滚动配置不等于固定证据，未知权重不用于自动容量判定。

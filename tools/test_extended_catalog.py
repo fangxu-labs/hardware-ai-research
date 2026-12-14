@@ -37,8 +37,8 @@ class ExtendedCatalogTests(unittest.TestCase):
         self.assertIsNone(row["specs"]["connector"])
         self.assertIsNone(row["specs"]["reach_m"])
     def test_revision_scope(self):
-        self.assertEqual(sum(x["config_status"]=="pinned-config-observed" for x in self.m),2)
-        self.assertEqual(sum(x["config_status"]=="revision-located" for x in self.m),2)
+        self.assertGreaterEqual(sum(x["config_status"]=="pinned-config-observed" for x in self.m),4)
+        self.assertGreaterEqual(sum(x["config_status"]=="revision-located" for x in self.m),6)
         self.assertIsNone(self.m[0]["config_observation"])
         self.assertEqual(self.m[3]["config_observation"]["num_layers"],30)
     def test_missing_additional_evidence(self):

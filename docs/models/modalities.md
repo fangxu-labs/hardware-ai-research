@@ -28,3 +28,17 @@
 | Wan2.1 T2V 1.3B | 37ec512624d61f7aa208f7ea8140a131f93afc9a | [SRC-0398 固定配置](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/config.json)，1536维、12头、30层、16输入输出通道；[SRC-0399 固定LICENSE](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/37ec512624d61f7aa208f7ea8140a131f93afc9a/LICENSE.txt)可见Apache-2.0文本 |
 
 仅配置文件观察不等于全部组件和权重许可审查，配置dtype不等于实际部署精度。所有记录仍为link-only/not-assessed；独立许可、组件依赖、性能及资源证据仍待补充。浏览器和知识交换保留新增来源关联，未将非文本模型套入LLM容量公式。
+
+## 2026-12-14 专用任务扩展
+
+该独立目录覆盖不宜套用纯自回归LLM KV公式的任务，包含纯文本编码器、encoder-decoder及跨模态模型。新增6项均定位完整revision，两项实际读取固定配置。
+
+| ID | 模型 | 任务 | revision | 来源 |
+|---|---|---|---|---|
+| MOD-0005 | BAAI/bge-m3 | text-embedding | 5617a9f61b028005a4858fdac845db406aefb181 | [SRC-0422](https://huggingface.co/api/models/BAAI/bge-m3) |
+| MOD-0006 | sentence-transformers/all-MiniLM-L6-v2 | text-embedding | 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 | [SRC-0424](https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2) |
+| MOD-0007 | google-bert/bert-base-uncased | masked-language-model | 86b5e0934494bd15c9632b12f734a8a67f723594 | [SRC-0425](https://huggingface.co/api/models/google-bert/bert-base-uncased) |
+| MOD-0008 | openai/clip-vit-base-patch32 | image-text-representation | 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 | [SRC-0427](https://huggingface.co/api/models/openai/clip-vit-base-patch32) |
+| MOD-0009 | google/flan-t5-base | encoder-decoder-generation | 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2 | [SRC-0428](https://huggingface.co/api/models/google/flan-t5-base) |
+| MOD-0010 | FacebookAI/roberta-base | masked-language-model | e2da8e2f811d1448a5b465c236feacd80ffbac7b | [SRC-0429](https://huggingface.co/api/models/FacebookAI/roberta-base) |
+全部link-only，实际权重、组件许可及性能待核验。

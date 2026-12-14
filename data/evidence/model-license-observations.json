@@ -435,6 +435,62 @@
       "status": "publisher-label-observed",
       "commercial_clearance": "not-assessed",
       "project_reuse": "link-only"
+    },
+    {
+      "model_id": "MDL-0032",
+      "name": "Qwen3-4B",
+      "repository": "Qwen/Qwen3-4B",
+      "observed_label": "Apache-2.0",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+      "observation": "publisher configuration page displayed license label",
+      "observed_on": "2026-12-14",
+      "catalog_revision": null,
+      "evidence_revision": "rolling; not verified against exact catalog revision",
+      "status": "publisher-label-observed",
+      "commercial_clearance": "not-assessed",
+      "project_reuse": "link-only"
+    },
+    {
+      "model_id": "MDL-0033",
+      "name": "Qwen3-14B",
+      "repository": "Qwen/Qwen3-14B",
+      "observed_label": "Apache-2.0",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+      "observation": "publisher configuration page displayed license label",
+      "observed_on": "2026-12-14",
+      "catalog_revision": null,
+      "evidence_revision": "rolling; not verified against exact catalog revision",
+      "status": "publisher-label-observed",
+      "commercial_clearance": "not-assessed",
+      "project_reuse": "link-only"
+    },
+    {
+      "model_id": "MDL-0034",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "repository": "Qwen/Qwen2.5-1.5B-Instruct",
+      "observed_label": "Apache-2.0",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
+      "observation": "publisher configuration page displayed license label",
+      "observed_on": "2026-12-14",
+      "catalog_revision": null,
+      "evidence_revision": "rolling; not verified against exact catalog revision",
+      "status": "publisher-label-observed",
+      "commercial_clearance": "not-assessed",
+      "project_reuse": "link-only"
+    },
+    {
+      "model_id": "MDL-0035",
+      "name": "GPT-2 (openai-community/gpt2)",
+      "repository": "openai-community/gpt2",
+      "observed_label": "MIT",
+      "evidence_url": "https://huggingface.co/api/models/openai-community/gpt2",
+      "observation": "publisher public metadata license label",
+      "observed_on": "2026-12-14",
+      "catalog_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "evidence_revision": "rolling; not verified against exact catalog revision",
+      "status": "publisher-label-observed",
+      "commercial_clearance": "not-assessed",
+      "project_reuse": "link-only"
     }
   ]
 }

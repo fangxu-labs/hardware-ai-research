@@ -8839,5 +8839,257 @@
       "scope": "仅链接及独立事实解释",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0422",
+    "domain": "K09",
+    "title": "BAAI/bge-m3 public metadata",
+    "url": "https://huggingface.co/api/models/BAAI/bge-m3",
+    "type": "official",
+    "version": "5617a9f61b028005a4858fdac845db406aefb181",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0423",
+    "domain": "K09",
+    "title": "BAAI/bge-m3 pinned configuration",
+    "url": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/config.json",
+    "type": "official",
+    "version": "5617a9f61b028005a4858fdac845db406aefb181",
+    "focus": "固定配置字段；不推断实际权重或全组件许可",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0424",
+    "domain": "K09",
+    "title": "sentence-transformers/all-MiniLM-L6-v2 public metadata",
+    "url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2",
+    "type": "official",
+    "version": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0425",
+    "domain": "K09",
+    "title": "google-bert/bert-base-uncased public metadata",
+    "url": "https://huggingface.co/api/models/google-bert/bert-base-uncased",
+    "type": "official",
+    "version": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0426",
+    "domain": "K09",
+    "title": "google-bert/bert-base-uncased pinned configuration",
+    "url": "https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/config.json",
+    "type": "official",
+    "version": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "focus": "固定配置字段；不推断实际权重或全组件许可",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0427",
+    "domain": "K09",
+    "title": "openai/clip-vit-base-patch32 public metadata",
+    "url": "https://huggingface.co/api/models/openai/clip-vit-base-patch32",
+    "type": "official",
+    "version": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0428",
+    "domain": "K09",
+    "title": "google/flan-t5-base public metadata",
+    "url": "https://huggingface.co/api/models/google/flan-t5-base",
+    "type": "official",
+    "version": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0429",
+    "domain": "K09",
+    "title": "FacebookAI/roberta-base public metadata",
+    "url": "https://huggingface.co/api/models/FacebookAI/roberta-base",
+    "type": "official",
+    "version": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "focus": "发布身份、完整revision、任务与滚动许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0430",
+    "domain": "K09",
+    "title": "Qwen3-4B rolling config",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "type": "official",
+    "version": "main observed 2026-12-14; full revision unavailable",
+    "focus": "层数、维度、注意力头、默认上下文与许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0431",
+    "domain": "K09",
+    "title": "Qwen3-14B rolling config",
+    "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+    "type": "official",
+    "version": "main observed 2026-12-14; full revision unavailable",
+    "focus": "层数、维度、注意力头、默认上下文与许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0432",
+    "domain": "K09",
+    "title": "Qwen2.5-1.5B-Instruct rolling config",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
+    "type": "official",
+    "version": "main observed 2026-12-14; full revision unavailable",
+    "focus": "层数、维度、注意力头、默认上下文与许可标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0433",
+    "domain": "K09",
+    "title": "GPT-2 public model metadata",
+    "url": "https://huggingface.co/api/models/openai-community/gpt2",
+    "type": "official",
+    "version": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "focus": "历史自回归身份、完整revision、safetensors统计与MIT标签",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "实际读取公开发布者页面配置或元数据",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
   }
 ]
