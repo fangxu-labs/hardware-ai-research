@@ -2095,7 +2095,7 @@
     "vocab_size": 151936,
     "dtype": "bf16",
     "license": "Apache-2.0",
-    "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json",
     "paper_url": null,
     "kv_bytes_per_token_bf16": 147456,
     "sources": [
@@ -2104,10 +2104,16 @@
         "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
         "version": "rolling main; full revision unavailable",
         "checked_on": "2026-12-14"
+      },
+      {
+        "field": "fixed configuration",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json",
+        "version": "9e1b55c76f4b5bf0d14d37da8010110060f512e0",
+        "checked_on": "2026-12-14"
       }
     ],
     "license_note": "link-only; displayed publisher label only, not full asset review",
-    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。"
+    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。\n2026-12-14补证：固定config已直接读取，与前次主要字段一致；许可证文件本轮未取得。 9e1b55c76f4b5bf0d14d37da8010110060f512e0。"
   },
   {
     "id": "MDL-0033",
@@ -2127,7 +2133,7 @@
     "vocab_size": 151936,
     "dtype": "bf16",
     "license": "Apache-2.0",
-    "config_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+    "config_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json",
     "paper_url": null,
     "kv_bytes_per_token_bf16": 163840,
     "sources": [
@@ -2136,10 +2142,16 @@
         "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
         "version": "rolling main; full revision unavailable",
         "checked_on": "2026-12-14"
+      },
+      {
+        "field": "fixed configuration",
+        "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json",
+        "version": "c321b93f1a796e6c92322019caa857d961b089eb",
+        "checked_on": "2026-12-14"
       }
     ],
     "license_note": "link-only; displayed publisher label only, not full asset review",
-    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。"
+    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。\n2026-12-14补证：固定config已直接读取，与前次主要字段一致；许可证文件本轮未取得。 c321b93f1a796e6c92322019caa857d961b089eb。"
   },
   {
     "id": "MDL-0034",
@@ -2168,10 +2180,16 @@
         "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
         "version": "rolling main; full revision unavailable",
         "checked_on": "2026-12-14"
+      },
+      {
+        "field": "repository commit identity",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/commit/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "version": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "checked_on": "2026-12-14"
       }
     ],
     "license_note": "link-only; displayed publisher label only, not full asset review",
-    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。"
+    "notes": "滚动配置实际可读；公开API未取得完整40位revision，不把文件历史短提交当仓库版本。参数量不按名称猜测，dtype仅配置声明，实际文件布局未知。KV为满上下文BF16理论值。\n2026-12-14补证：仓库完整提交号由公开文件历史定位；固定config读取失败，原滚动字段不升级为固定字段。 989aa7980e4cf806f80c7fef2b1adb7bc71aa306。"
   },
   {
     "id": "MDL-0035",

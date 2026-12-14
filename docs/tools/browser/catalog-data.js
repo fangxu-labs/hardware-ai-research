@@ -2068,7 +2068,8 @@ window.HarCatalog = {
         "SRC-0204",
         "SRC-0201",
         "SRC-0205",
-        "SRC-0202"
+        "SRC-0202",
+        "SRC-0437"
       ],
       "aliases": [
         "混合专家"
@@ -2279,11 +2280,12 @@ window.HarCatalog = {
       "id": "MDL-0032",
       "name": "Qwen3-4B",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "pinned-config-fields-verified",
       "scope": "gqa",
-      "revision": null,
+      "revision": "9e1b55c76f4b5bf0d14d37da8010110060f512e0",
       "source_ids": [
-        "SRC-0430"
+        "SRC-0430",
+        "SRC-0434"
       ],
       "aliases": [
         "通义千问",
@@ -2294,11 +2296,12 @@ window.HarCatalog = {
       "id": "MDL-0033",
       "name": "Qwen3-14B",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "pinned-config-fields-verified",
       "scope": "gqa",
-      "revision": null,
+      "revision": "c321b93f1a796e6c92322019caa857d961b089eb",
       "source_ids": [
-        "SRC-0431"
+        "SRC-0431",
+        "SRC-0435"
       ],
       "aliases": [
         "通义千问",
@@ -2309,11 +2312,12 @@ window.HarCatalog = {
       "id": "MDL-0034",
       "name": "Qwen2.5-1.5B-Instruct",
       "category": "dense",
-      "status": "revision-pending",
+      "status": "revision-located",
       "scope": "gqa",
-      "revision": null,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
       "source_ids": [
-        "SRC-0432"
+        "SRC-0432",
+        "SRC-0436"
       ],
       "aliases": [
         "通义千问",
@@ -5800,6 +5804,38 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
       "url": "https://huggingface.co/api/models/openai-community/gpt2"
+    },
+    {
+      "id": "SRC-0434",
+      "name": "Qwen3-4B pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "9e1b55c76f4b5bf0d14d37da8010110060f512e0",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json"
+    },
+    {
+      "id": "SRC-0435",
+      "name": "Qwen3-14B pinned configuration",
+      "category": "K09",
+      "status": "pending",
+      "scope": "c321b93f1a796e6c92322019caa857d961b089eb",
+      "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json"
+    },
+    {
+      "id": "SRC-0436",
+      "name": "Qwen2.5-1.5B-Instruct repository commit",
+      "category": "K09",
+      "status": "pending",
+      "scope": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/commit/989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    {
+      "id": "SRC-0437",
+      "name": "Llama 4 Scout gated model file listing and displayed terms",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/tree/main"
     }
   ]
 };

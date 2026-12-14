@@ -96,3 +96,7 @@ MDL-0031补证：2026-12-10 已核对固定配置与LICENSE（SRC-0375、SRC-037
 ## 2026-12-14 模型族扩展
 
 MDL-0032/33/34分别为Qwen3-4B、Qwen3-14B、Qwen2.5-1.5B-Instruct，滚动配置可见（满上下文BF16 KV每Token分别147456、163840、28672字节），完整revision与实际参数计数未取得，不从名称猜测。MDL-0035 GPT-2身份的公开API给出revision与137022720 safetensors计数，固定配置未取得，KV留空。专用任务目录补入BERT、BGE-M3、MiniLM、CLIP、FLAN-T5、RoBERTa，按任务单独评估。详见[统一目录](../models/index.md)与[专用任务模型](../models/modalities.md)。未确认组件和商用许可。
+
+### 2026-12-14 固定版本补证
+
+Qwen3-4B与14B直接读取固定config，主要字段与前次滚动观察一致；Qwen2.5-1.5B通过发布者提交历史定位完整版本，固定配置仍不可读。新增SRC-0434–0437，44/45模型身份定位完整revision（包含历史固定版本，不称最新）。Scout仍门控，配置及完整revision未取回；三款Qwen固定许可文件未取得，组件许可另审。

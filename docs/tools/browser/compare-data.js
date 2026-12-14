@@ -2177,7 +2177,8 @@
       "kv_bytes_per_token_bf16": 28672,
       "config_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
       "sources": [
-        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json"
+        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json",
+        "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/commit/989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
       ]
     },
     {
@@ -2293,9 +2294,10 @@
       "context_tokens": 40960,
       "dtype": "bf16",
       "kv_bytes_per_token_bf16": 163840,
-      "config_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+      "config_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json",
       "sources": [
-        "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json"
+        "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+        "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json"
       ]
     },
     {
@@ -2365,9 +2367,10 @@
       "context_tokens": 40960,
       "dtype": "bf16",
       "kv_bytes_per_token_bf16": 147456,
-      "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+      "config_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json",
       "sources": [
-        "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json"
+        "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+        "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json"
       ]
     },
     {

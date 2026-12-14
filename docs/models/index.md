@@ -49,8 +49,17 @@ MDL-0031补证固定配置及LICENSE：850026973460d40368212eb5cc8ac84695bdcd18�
 
 | ID | 模型 | revision | 证据状态 |
 |---|---|---|---|
-| MDL-0032 | Qwen3-4B | 未知 | revision-pending |
-| MDL-0033 | Qwen3-14B | 未知 | revision-pending |
-| MDL-0034 | Qwen2.5-1.5B-Instruct | 未知 | revision-pending |
+| MDL-0032 | Qwen3-4B | 9e1b55c76f4b5bf0d14d37da8010110060f512e0 | pinned-config-fields-verified |
+| MDL-0033 | Qwen3-14B | c321b93f1a796e6c92322019caa857d961b089eb | pinned-config-fields-verified |
+| MDL-0034 | Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | revision-located |
 | MDL-0035 | GPT-2 (openai-community/gpt2) | 607a30d783dfa663caf39e06633721c8d4cfcd7e | revision-located |
 现有35个自回归/视觉语言身份，另10个专用任务模型；共45个。滚动配置不等于固定证据，未知权重不用于自动容量判定。
+
+## 固定版本补证
+
+| ID | revision | 状态 |
+|---|---|---|
+| MDL-0032 | 9e1b55c76f4b5bf0d14d37da8010110060f512e0 | pinned-config-fields-verified |
+| MDL-0033 | c321b93f1a796e6c92322019caa857d961b089eb | pinned-config-fields-verified |
+| MDL-0034 | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | revision-located |
+Scout公开清单仍明确门控；仅见条款与文件名，不等于取得固定文件。三款Qwen的固定许可证未取得，既有滚动许可标签不升级。

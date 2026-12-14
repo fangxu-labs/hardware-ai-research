@@ -9091,5 +9091,89 @@
       "scope": "仅链接及独立事实解释",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0434",
+    "domain": "K09",
+    "title": "Qwen3-4B pinned configuration",
+    "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/9e1b55c76f4b5bf0d14d37da8010110060f512e0/config.json",
+    "type": "official",
+    "version": "9e1b55c76f4b5bf0d14d37da8010110060f512e0",
+    "focus": "固定版本的层数、维度、注意力头、默认上下文；权重文件未读",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取发布者公开固定版本页面",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0435",
+    "domain": "K09",
+    "title": "Qwen3-14B pinned configuration",
+    "url": "https://huggingface.co/Qwen/Qwen3-14B/blob/c321b93f1a796e6c92322019caa857d961b089eb/config.json",
+    "type": "official",
+    "version": "c321b93f1a796e6c92322019caa857d961b089eb",
+    "focus": "固定版本的层数、维度、注意力头、默认上下文；权重文件未读",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取发布者公开固定版本页面",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0436",
+    "domain": "K09",
+    "title": "Qwen2.5-1.5B-Instruct repository commit",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/commit/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "type": "official",
+    "version": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "focus": "完整仓库提交标识；固定配置本轮不可读取",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取发布者公开固定版本页面",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0437",
+    "domain": "K09",
+    "title": "Llama 4 Scout gated model file listing and displayed terms",
+    "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/tree/main",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "公开许可条款及文件清单可读；访问门控，固定版本与配置仍缺",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取发布者公开固定版本页面",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
   }
 ]

@@ -1769,7 +1769,7 @@
       "name": "Llama-4-Scout-17B-16E-Instruct",
       "organization": "Meta",
       "revision": null,
-      "revision_status": "release name; revision pending",
+      "revision_status": "public gated listing and terms observed; full revision unavailable",
       "architecture": "moe",
       "attention": null,
       "source_ids": [
@@ -1777,7 +1777,8 @@
         "SRC-0204",
         "SRC-0201",
         "SRC-0205",
-        "SRC-0202"
+        "SRC-0202",
+        "SRC-0437"
       ],
       "observations": [
         {
@@ -2082,12 +2083,13 @@
       "id": "MDL-0032",
       "name": "Qwen3-4B",
       "organization": "Qwen",
-      "revision": null,
-      "revision_status": "rolling config observed; full revision unavailable",
+      "revision": "9e1b55c76f4b5bf0d14d37da8010110060f512e0",
+      "revision_status": "pinned configuration directly observed; not asserted latest",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
-        "SRC-0430"
+        "SRC-0430",
+        "SRC-0434"
       ],
       "observations": [
         {
@@ -2100,18 +2102,19 @@
       "reported_checkpoint_or_other_count_b": null,
       "parameter_count_scope": "no verified parameter count; name is not exact count",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "pinned-config-fields-verified"
     },
     {
       "id": "MDL-0033",
       "name": "Qwen3-14B",
       "organization": "Qwen",
-      "revision": null,
-      "revision_status": "rolling config observed; full revision unavailable",
+      "revision": "c321b93f1a796e6c92322019caa857d961b089eb",
+      "revision_status": "pinned configuration directly observed; not asserted latest",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
-        "SRC-0431"
+        "SRC-0431",
+        "SRC-0435"
       ],
       "observations": [
         {
@@ -2124,18 +2127,19 @@
       "reported_checkpoint_or_other_count_b": null,
       "parameter_count_scope": "no verified parameter count; name is not exact count",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "pinned-config-fields-verified"
     },
     {
       "id": "MDL-0034",
       "name": "Qwen2.5-1.5B-Instruct",
       "organization": "Qwen",
-      "revision": null,
-      "revision_status": "rolling config observed; full revision unavailable",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "revision_status": "publisher commit located; rolling config separate",
       "architecture": "dense",
       "attention": "gqa",
       "source_ids": [
-        "SRC-0432"
+        "SRC-0432",
+        "SRC-0436"
       ],
       "observations": [
         {
@@ -2148,7 +2152,7 @@
       "reported_checkpoint_or_other_count_b": null,
       "parameter_count_scope": "no verified parameter count; name is not exact count",
       "status": "candidate",
-      "config_verification": "revision-pending"
+      "config_verification": "revision-located"
     },
     {
       "id": "MDL-0035",
