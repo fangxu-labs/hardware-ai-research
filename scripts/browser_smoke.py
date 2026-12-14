@@ -68,8 +68,13 @@ def checks(page,base):
     assert page.locator("#results a[href^='https://']").count()>=3
     page.locator("#kind").select_option("modalities")
     page.locator("#q").fill("语音识别")
-    assert page.locator("#results article").count()==1
-    assert "whisper-large-v3" in text("results") and "非商业许可审查" in text("results")
+    expected=page.evaluate('window.HarCatalog.modalities.filter(x=>JSON.stringify(x).includes("语音识别")).map(x=>x.name)')
+    assert {"openai/whisper-large-v3","openai/whisper-small","facebook/wav2vec2-base-960h"}<=set(expected)
+    assert page.locator("#results article h3").all_inner_texts()==expected[:30]
+    assert "非商业许可审查" in text("results")
+    page.locator("#status").select_option("unfrozen-model-card")
+    assert "whisper-small" in text("results") and "whisper-large-v3" not in text("results")
+    page.locator("#status").select_option("")
     page.locator("#q").fill("不存在的型号XYZ")
     assert page.locator("#results article").count()==0
     layout("catalog")
