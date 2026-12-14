@@ -223,7 +223,8 @@
         "tools/attention_blocking.py",
         "docs/knowledge/index.md",
         "docs/research/operator-fusion-budget.md",
-        "docs/research/serving-scheduler-tradeoffs.md"
+        "docs/research/serving-scheduler-tradeoffs.md",
+        "docs/review/stage1-independent-review.md"
       ],
       "next": "新增26章四层候审教材，累计72篇，十二学科均覆盖；仍需逐章独立核对关键公式及来源，保持partial。",
       "dependency": null,
@@ -285,7 +286,8 @@
         "docs/models/modalities.md",
         "tools/extended_catalog.py",
         "scripts/knowledge_exchange.py",
-        "docs/models/index.md"
+        "docs/models/index.md",
+        "docs/review/stage1-independent-review.md"
       ],
       "next": "70个模型身份（35自回归/视觉语言+35专用任务），44项定位完整revision。新增25项直接发布者滚动卡片，覆盖专用任务；仍需26项完整版本、固定配置、组件/权重许可与独立核验；保持partial。",
       "dependency": null,
@@ -617,7 +619,7 @@
       "title": "生命周期和商业风险",
       "criterion": "产品EOL、软件支持、配件、维护、迁移与退出风险有可维护数据和决策模板",
       "construction": "implemented",
-      "verification": "pending",
+      "verification": "ci-pass",
       "evidence": [
         "docs/industry/lifecycle.md",
         "docs/industry/procurement.md",
@@ -627,7 +629,7 @@
       ],
       "next": "14条可维护生命周期观察，覆盖GPU驱动、软件、AMD跨版本迁移、存储控制器、扩展柜、交换机与OEM配件销售撤销；采购及迁移具体合同仍须核实，候选CI待验证。",
       "dependency": null,
-      "verification_ref": null,
+      "verification_ref": "https://github.com/fangxu-labs/hardware-ai-research/actions/runs/49243789807",
       "approval": "deferred"
     },
     {
