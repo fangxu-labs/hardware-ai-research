@@ -1,0 +1,149 @@
+# MUSE-004 Task 3 教学验证日志
+
+- 核查日期：2026-12-08（Asia/Shanghai）
+- 工作区：`/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse004`
+- 基线提交：`fbc7868e7cb5a4ad28101edc633d3a5066827924`（分支 `muse-004/p2-research`）
+- 编号说明：本轮写作中接到补充通知，ChatGPT 的 PR #8 已占用 RES-0005；五篇教材整体后移一位：GPU 微架构 RES-0006、内存技术 RES-0007、Dense vs MoE RES-0008、高速互联 RES-0009、Prefill/Decode 与连续批处理 RES-0010。文件名不含编号，保持原文件名；标题与文内编号均为新编号。
+- 规则：每个数字要么由本仓库计算器算出（命令见第 1 节），要么引自本轮经 `browser.open` / `browser.search` 阅读的原始资料（第 2 节）；未验证的数字一律不写，第 3 节列出所有未验证项。
+
+## 1. 计算器运行记录（仓库根目录，Python 3.12.3）
+
+### 1.1 权重（tools/capacity.py weights）
+
+| 命令 | 结果 |
+|---|---|
+| `python3 tools/capacity.py weights --params 7000000000 --dtype bf16` | 14,000,000,000 B = 14.0 GB |
+| `python3 tools/capacity.py weights --params 70000000000 --dtype fp8` | 70,000,000,000 B = 70.0 GB |
+| `python3 tools/capacity.py weights --params 70000000000 --dtype int4` | 35,000,000,000 B = 35.0 GB |
+| `python3 tools/capacity.py weights --params 7000000000 --dtype int4` | 3,500,000,000 B = 3.5 GB（INT4 与 FP4 同为 0.5 字节/参数；计算器无 fp4 类型，见第 3 节） |
+| `python3 tools/capacity.py weights --params 46700000000 --dtype bf16` | 93,400,000,000 B = 93.4 GB |
+| `python3 tools/capacity.py weights --params 46700000000 --dtype fp8` | 46,700,000,000 B = 46.7 GB |
+| `python3 tools/capacity.py weights --params 12900000000 --dtype bf16` | 25,800,000,000 B = 25.8 GB |
+| `python3 tools/capacity.py weights --params 236000000000 --dtype bf16` | 472,000,000,000 B = 472.0 GB |
+| `python3 tools/capacity.py weights --params 236000000000 --dtype fp8` | 236,000,000,000 B = 236.0 GB |
+| `python3 tools/capacity.py weights --params 21000000000 --dtype bf16` | 42,000,000,000 B = 42.0 GB |
+| `python3 tools/capacity.py weights --params 7615616512 --dtype bf16` | 15,231,233,024 B = 15.2312 GB（与 Qwen2.5-7B safetensors 索引总大小 15,231,233,024 逐字节一致） |
+
+### 1.2 KV（tools/capacity.py kv，均为 BF16）
+
+| 命令 | 结果 |
+|---|---|
+| `kv --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --batch 1 --seq-len 4096` | 234,881,024 B = 0.2349 GB；每 token 57,344 B |
+| 同上 `--batch 16` | 3,758,096,384 B = 3.7581 GB |
+| `kv --layers 32 --family gqa --kv-heads 8 --q-heads 32 --head-dim 128 --batch 16 --seq-len 4096` | 8,589,934,592 B = 8.5899 GB；每 token 131,072 B |
+| 同上 `--batch 4` | 2,147,483,648 B = 2.1475 GB |
+| `kv --layers 80 --family mha --kv-heads 64 --q-heads 64 --head-dim 128 --batch 16 --seq-len 4096` | 171,798,691,840 B = 171.7987 GB；每 token 2,621,440 B |
+| `kv --layers 60 --family mla --latent-dim 576 --batch 16 --seq-len 4096` | 4,529,848,320 B = 4.5298 GB；每 token 69,120 B |
+| `kv --layers 32 --family mha --kv-heads 32 --q-heads 32 --head-dim 128 --batch 1 --seq-len 4096` | 2,147,483,648 B = 2.1475 GB；每 token 524,288 B |
+
+### 1.3 maxbatch（tools/capacity.py maxbatch）
+
+| 命令 | 结果 |
+|---|---|
+| `maxbatch --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --seq-len 4096 --kv-budget-bytes 63000000000` | max_batch 268 |
+| `maxbatch --layers 32 --family gqa --kv-heads 8 --q-heads 32 --head-dim 128 --seq-len 4096 --kv-budget-bytes 7000000000` | max_batch 13 |
+
+### 1.4 选择器（tools/selector.py，经 /tmp/muse004-selector.py 调用 select()；单价 2.00 美元/小时为假设的场景输入，不是市场报价）
+
+- S1：7B FP8、batch=1、seq 4096、SLO 5 ms、Qwen GQA KV、激活预留 3 GB。H100 SXM（1979 TFLOPS、3.35 TB/s、80 GB）：TPOT 上界 2.09 / 2.99 ms，SURVIVOR，场景成本 1.6584 美元/百万 token，max_batch 298。MI300X（2614.9、5.3、192 GB）：1.32 / 1.89 ms，SURVIVOR，1.0482 美元/百万 token，max_batch 774。B200（4500、8.0、180 GB）：0.88 / 1.25 ms，SURVIVOR，0.6944 美元/百万 token，max_batch 723。排序 B200 > MI300X > H100。
+- S2：70B FP8、GQA-8 KV、seq 4096、SLO 5 ms、H100。batch=16：INFEASIBLE--capacity（81,589,934,592 B > 80,000,000,000 B），max_batch 13。batch=4：装得下（75,147,483,648 B），但 INFEASIBLE--bound（TPOT 上界 20.90 / 29.85 ms vs SLO 5 ms）。
+- S3：DGX Spark、7B BF16、batch=1、seq 4096、峰值 BF16 稠密 125 TFLOPS 为推导假设（FP4 1 PFLOP 稀疏逐级折半，见 RES-0006 已知边界）、带宽 0.273 TB/s、128 GB。SLO 50 ms：INFEASIBLE--bound（51.28 ms）；SLO 60 ms：UNDECIDABLE（51.28 / 73.26 ms）。
+- MoE 拒绝验证：`model_family="moe"` 时 `select()` 抛 `ValueError: selector supports dense synchronous decode only; MoE requires a separate active-parameter and traffic model`（已实测）。
+
+### 1.5 测试套件（本环境，2026-12-08）
+
+`python3 -m unittest discover` 于 tools/：67 个测试中 66 通过、1 失败。唯一失败是 `test_browser_tool_is_served_by_mkdocs_build`，原因 `No module named mkdocs`——本环境未装 mkdocs，属既有环境限制，与本任务文件无关（本任务未改任何代码）。Node 一致性检查 `node browser/test_consistency.js`：PASS。
+
+## 2. 原始资料核查表（每行：数字 → 来源 URL → 版本/日期 → checked_on）
+
+### RES-0006 GPU 微架构及计算单元
+
+- warp=32 线程、SIMT、分歧掩码、块大小取 32 倍数、block 在单个 SM 上、SM 组成 GPC、CC 9.0+ 支持 cluster → https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html（CUDA 编程指南 §1.2）→ 2026-12-08
+- GH100 完整版 144 SM / 18,432 FP32 Core / 576 Tensor Core / 60 MB L2；SXM5 132 SM / 16,896 / 528 / 80 GB HBM3 / 50 MB L2；PCIe 114 SM / 14,592 / 456 / 80 GB HBM2e / 50 MB L2 → https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/（2022-03-22）→ 2026-12-08
+- H100 SXM：FP64 34、FP32 67、TF32* 989、BF16/FP16* 1,979、FP8* 3,958 TFLOPS，80 GB，3.35 TB/s，TDP 最高 700 W；NVL：FP8* 3,341，94 GB，3.9 TB/s，350–400 W；*含稀疏 → https://www.nvidia.com/en-us/data-center/h100/ → 2026-12-08
+- MI300X：304 CU、19,456 流处理器、1,216 矩阵核心、192 GB HBM3、5.3 TB/s、256 MB Infinity Cache、8192 位、5.2 GT/s、750 W；FP8 5,229.8/2,614.9、FP16/BF16 2,614.9/1,307.4、TF32 1,307.4/653.7、FP64 向量 81.7、FP32 向量 163.4 TFLOPS；Infinity Fabric 卡间 128 GB/s 双向 → https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf（MI300X 数据表）→ 2026-12-08
+- CDNA wavefront 恒为 64 work-item → https://rocm.docs.amd.com/projects/rocprofiler-compute/en/docs-6.3.3/conceptual/pipeline-metrics.html（ROCm Compute Profiler 3.0.0 文档）→ 2026-12-08
+- Gaudi 2：24 TPC、2 MME、96 GB HBM2e、2.45 TB/s、48 MB SRAM、24×100 Gb/s RoCE v2（2.4 Tbps）、PCIe Gen4 x16、600 W、FP8 E4M3/E5M2 → https://cdrdv2-public.intel.com/839363/Intel-Gaudi2-AI-Accelerators-whitepaper.pdf（白皮书 v2.0，2023-10）与 https://docs.habana.ai/en/v1.20.0/Gaudi_Overview/Gaudi_Architecture.html → 2026-12-08
+- DGX B200：8 卡、1,440 GB、64 TB/s HBM3e、FP4 144|72 PFLOPS*、FP8 72 PFLOPS**（稀疏）、NVLink 合计 14.4 TB/s、约 14.3 kW → https://www.nvidia.com/en-us/data-center/dgx-b200/ → 2026-12-08
+- GB200 NVL72：36 Grace CPU + 72 Blackwell GPU，NVLink Switch System 130 TB/s → https://www.nvidia.com/en-in/data-center/gb200-nvl72/ → 2026-12-08
+- B200 单卡 FP4 9 PFLOPS / FP8 4.5 PFLOPS 稠密：算术（144÷8÷2、72÷8÷2），折半依据为 NVIDIA 产品页稀疏标注惯例 → 同上 → 2026-12-08
+
+### RES-0007 HBM、GDDR、LPDDR 与内存带宽
+
+- HBM3E：8-high 24 GB、12-high 36 GB、>1.2 TB/s/placement、引脚速率 >9.2 Gb/s、16 独立通道、2024-02 量产、随 H200 出货 → https://my.micron.com/about/blog/applications/ai/microns-hbm3e-powering-the-future-of-ai-with-high-bandwidth-memory（Micron 博客）→ 2026-12-08
+- HBM4（JESD270-4）：最高 8 Gb/s、2048 位、最高 2 TB/s/stack、32 通道（每通道 2 伪通道）、4/8/12/16-high、24/32 Gb 裸片、最高 64 GB → https://www.jedec.org/node/9533（JEDEC 新闻稿，2025-04-16）→ 2026-12-08
+- GDDR7（JESD239）：最高 192 GB/s/器件、PAM3 首个 JEDEC PAM DRAM、3 bit/2 周期 vs NRZ 2 bit/2 周期、16–32 Gbit、2-Channel 模式 → https://www.jedec.org/news/pressreleases/jedec-publishes-gddr7-graphics-memory-standard（JEDEC 新闻稿，2024-03-05）→ 2026-12-08
+- LPDDR5X（JESD209-5B）：最高 8,533 MT/s（LPDDR5 为 6,400）→ JEDEC JESD209-5B（2021-07-28 发布；经 https://www.tomshardware.com/news/jedec-publishes-lpddr5x-specification 与 Wikipedia 引 JEDEC 公告核对）→ 2026-12-08
+- H100 SXM 80 GB / 3.35 TB/s；NVL 94 GB / 3.9 TB/s → H100 产品页（同 RES-0006）→ 2026-12-08
+- MI300X 192 GB / 5.3 TB/s；脚注算法 8192×5.2÷8=5.325 TB/s → MI300X 数据表（同 RES-0006）→ 2026-12-08
+- B200 SXM 每卡 180 GB / 最高 8 TB/s；H200 SXM 141 GB / 4.8 TB/s → DGX B200 页与 https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html（HGX 参考架构）→ 2026-12-08
+- DGX Spark：128 GB 统一内存、标称 273 GB/s → https://docs.nvidia.com/dgx/dgx-spark/hardware.html（SRC-0028）→ 2026-12-08（MUSE-003 已核，本轮沿用）
+- HBM3E 单 stack 1,177.6 GB/s、MI300X 5,324.8 GB/s、HBM4 2,048 GB/s、GDDR7 192 GB/s、LPDDR5X 68.3 GB/s、Spark 7B BF16 下界 51.28 ms：算术，输入见上；51.28 ms 由选择器 S3 输出印证 → 2026-12-08
+
+### RES-0008 Dense 与 MoE
+
+- Switch Transformer：MoE 稀疏激活、计算成本恒定；T5-Base/Large 最高 7× 预训练速度；万亿参数模型、相对 T5-XXL 4×；bf16 训练 → https://arxiv.org/abs/2101.03961（v3，2022-06-16，摘要）→ 2026-12-08
+- DeepSeek-V2：236B 总参数、21B 激活、128K 上下文、KV −93.3%、最大生成吞吐 5.76×、训练成本 −42.5%（均相对 DeepSeek 67B）、8.1T token → https://arxiv.org/abs/2405.04434v5（v5，2024-06-19）→ 2026-12-08（MUSE-003 已核摘要与 PDF 关键表，本轮重读摘要）
+- Mixtral 8x7B：8 专家、每 token 选 2 个；总 46.7B / 激活 12.9B（发布说明）；文档页四舍五入 47B/13B；Apache 2.0；32K 上下文 → https://docs.mistral.ai/models/mixtral-8x7b-0-1 与 Mistral 发布说明（2023-12-11）→ 2026-12-08
+- Qwen2.5-7B-Instruct：28 层、28 Q 头、4 KV 头、隐藏 3584、32768 上下文、safetensors 总大小 15,231,233,024 字节 → https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb/config.json（SRC-0029）→ 2026-12-08（MUSE-003 已核，本轮沿用）
+- 权重与 KV 全部数值：计算器第 1.1/1.2 节 → 2026-12-08
+- MoE 解码下界手工算术（Mixtral 7.70 ms、DeepSeek-V2 12.54 ms、70B FP8 20.90 ms）：Roofline 思路与选择器同口径；20.90 ms 由选择器 S2 输出印证 → 2026-12-08
+
+### RES-0009 PCIe、NVLink、RDMA 与多设备通信
+
+- PCIe 各代速率与 x16 双向带宽（1.x 8 … 6.x 256、7.x 512 GB/s）；PCIe 6.0 64.0 GT/s、PAM4、FEC、256B Flit、2022-01 发布 → https://pcisig.com（PCI-SIG PCIe 6.0 页）→ 2026-12-08
+- NVLink 900 GB/s、PCIe Gen5 128 GB/s、Grace Hopper C2C 900 GB/s（7× PCIe Gen5）→ H100 产品页（同 RES-0006）→ 2026-12-08
+- NVLink 5 合计 14.4 TB/s；ConnectX-7 / BlueField-3 最高 400 Gb/s → DGX B200 页（同 RES-0006）→ 2026-12-08
+- NVL72 NVLink Switch System 130 TB/s → GB200 NVL72 页（同 RES-0006）→ 2026-12-08
+- Quantum-2：400 Gb/s/端口、64×400G 或 128×200G 端口、双向 51.2 Tb/s、>665 亿包/秒、ConnectX-7 400 Gb/s、32 通道 PCIe Gen5/Gen4、SHARP v3、3 跳 Dragonfly+ 逾一百万节点 → NVIDIA《NVIDIA Quantum-2 InfiniBand Platform》数据表（经 sysgen.de 镜像阅读，文档本身为 NVIDIA 官方数据表）→ 2026-12-08
+- NCCL 集合操作与传输（all-reduce/all-gather/reduce/broadcast/reduce-scatter/send-recv；PCIe/NVLink/NVSwitch/InfiniBand Verbs/TCP/IP；单/多节点）→ https://github.com/NVIDIA/nccl（README，master 351f33f）→ 2026-12-08
+- CXL 3.0：64 GT/s PCIe 6.0 PHY、x16 聚合 256 GB/s、256B Flit、PAM-4、FEC/CRC；CXL 1.0/2.0 为 32 GT/s PCIe 5.0；fabric、多级交换、内存池化与共享 → CXL 联盟 Hot Chips 2022 教程（https://hc34.hotchips.org/assets/program/tutorials/CXL/Hot%20Chips%202022%20CXL%20Overview%20and%20evolution.pdf）与 https://www.design-reuse.com/article/61378-compute-express-link-3-0/（CXL 董事会技术工作组联合主席文章）→ 2026-12-08
+- CXL 4.0 评估版规范存在 → https://computeexpresslink.org/cxl-specification/（协议接受页，2026-02-12 版）→ 2026-12-08；4.0 发布于 2025-11-18、速率 128 GT/s 未逐条核对规范全文，见第 3 节
+- Gaudi 2：24×100 Gb/s RoCE v2（2.4 Tbps），21 口 8 卡内全互联、3 口扩展 → Gaudi 2 白皮书 v2.0（同 RES-0006）→ 2026-12-08
+- MI300X Infinity Fabric 卡间 128 GB/s 双向 → MI300X 数据表（同 RES-0006）→ 2026-12-08
+- 环 all-reduce 流量 2(N−1)/N×D 与耗时 1.94/13.67/35 ms：本人的推导算术（集合操作定义引自 NCCL README），非厂商实测 → 2026-12-08
+
+### RES-0010 Prefill、Decode 与连续批处理
+
+- PagedAttention：KV 巨大且动态伸缩、碎片与重复复制浪费；借鉴 OS 虚拟内存与分页；vLLM 近零浪费、请求内/间灵活共享；相同延迟下相对 FasterTransformer 与 Orca 吞吐提升 2–4 倍 → https://arxiv.org/abs/2309.06180（2023-09-12，摘要）→ 2026-12-08
+- Orca：自回归每迭代一 token；旧系统不能中途改 batch、先完成的不能提前返回、新到的须等整批跑完；iteration-level scheduling、selective batching；GPT-3 175B、相同延迟下相对 FasterTransformer 36.9× → https://www.usenix.org/conference/osdi22/presentation/yu（OSDI '22 摘要）→ 2026-12-08
+- Transformer 自回归解码机制 → https://arxiv.org/abs/1706.03762（SRC-0011，注册表已核）→ 2026-12-08
+- Qwen2.5-7B 配置（28 层、4 KV 头等）→ SRC-0029（同 RES-0008）→ 2026-12-08
+- Prefill/Decode 算术强度 4096 / 1 FLOP/字节：算术；FLOPs 模型（2×参数数）引自 tools/selector.py docstring，权重 14 GB 引自计算器 → 2026-12-08
+- KV 数值与 maxbatch 268：计算器第 1.2/1.3 节 → 2026-12-08
+- 静态 batching 对齐浪费 46.9%：示例算术（1500 ÷ 3200），非论文数字 → 2026-12-08
+- batch 4→16 总吞吐 191.43→765.71 token/s、TPOT 上界不变 20.90 ms：选择器 S2 输出 → 2026-12-08
+
+### 创新方向：解码时延的流量分解测量协议
+
+- 全部预测数字由计算器与厂商带宽算出：Qwen 权重 15.23 GB（第 1.1 节）、每 token KV 57,344 B（第 1.2 节）、Spark 273 GB/s（SRC-0028）；55.79 ms = 15.23 GB ÷ 273 GB/s；0.21 µs/token = 57,344 B ÷ 273 GB/s；seq 1024→8192 的 KV 增量约 1.5 ms = 7,168 × 57,344 B ÷ 273 GB/s；MHA 70B 风格 seq=8192 KV 项约 78 ms = 8,192 × 2,621,440 B ÷ 273 GB/s；斜率差约 46 倍 = 2,621,440 ÷ 57,344 ≈ 45.7 → 2026-12-08
+- EXP-001 固定点基线（TPOT 下界约 55.8 ms/token）引自 MUSE-003 的 EXP-001 文档（docs/research/experiment-dgx-spark-001.md）；MUSE-003 创新课题（带宽感知批处理准入）引自 docs/research/innovation-unified-memory-scheduling.md；选择器不计 KV 流量的说明引自 tools/selector.py 注释 → 2026-12-08
+
+## 3. 未验证项（已从正文略去，或已标注）
+
+1. Switch-C 的 1.6T 参数 / 2048 专家：论文正文数字，摘要未给；arXiv PDF 本轮无法拉取（重定向到登录页），未重读正文——正文未引用。
+2. Switch 专家容量因子（1.25）与辅助负载均衡损失公式：论文正文内容，本轮未重读——正文未引用，改用自设的负载不均示例算术。
+3. vLLM 论文正文的旧系统 KV 有效利用率 20–38%：摘要未给，正文未重读——正文未引用，只用摘要确认的 2–4 倍与近零浪费。
+4. PagedAttention 块大小、共享前缀实现细节：正文内容，未重读——正文只写摘要确认的机制。
+5. NCCL 环/树切换阈值与 Simple/LL/LL128 协议细节：未重读 NCCL 文档原文——正文只写算法层面的定性结论。
+6. CXL 4.0 的 128 GT/s：规范全文需接受协议后下载，未逐条核对——正文已标注。
+7. CXL.io / CXL.cache / CXL.mem 三协议分工：正文按 CXL 联盟公开材料表述，规范原文未逐条核对——见 RES-0009 已知边界。
+8. HBM3 的 JEDEC 上限（JESD238，6.4 Gb/s/引脚、819 GB/s/stack）：本轮未重读原文——正文未引用该组数字。
+9. GDDR6X 的 PAM4 速率、LPDDR6（JESD209-6，2025-07-09）：本轮未读原文——正文未纳入。
+10. 华为 Ascend 910B 的峰值带宽与算力：华为未发布完整数据表，二手资料在 1.2–1.6 TB/s（带宽）与 320–600 TFLOPS（FP16）之间冲突，无法采信单一数字——正文未给数字，仅在 RES-0006 已知边界说明。
+11. 计算器无 fp4 类型：`tools/capacity.py weights --dtype fp4` 报错（已知类型无 fp4）；FP4 7B = 3.5 GB 由 int4 同口径验证（同为 0.5 字节/参数），正文已注明。
+12. DGX Spark 峰值 BF16 稠密 125 TFLOPS：推导假设（FP4 1 PFLOP 稀疏逐级折半），未经 NVIDIA 官方确认；选择器 S3 的结论（带宽瓶颈）不依赖该假设，正文与第 1.4 节已注明。
+13. 选择器单价 2.00 美元/小时：假设的场景输入，仅用于演示排序逻辑，不是市场报价；Spark 单价取 0.0 美元/小时（自有硬件，成本场景不适用）。
+14. B200 180 GB / H200 141 GB 与早期二手资料的 192 GB / 144 GB 说法不同：正文以 NVIDIA 官方页（DGX B200 页、HGX 参考架构页）为准。
+15. 全部 TPOT、吞吐、成本数字均为理论上界或场景估算，未在真实硬件上实测；论文加速比（vLLM 2–4×、Orca 36.9×、Switch 7×、DeepSeek-V2 5.76×）均为论文各自硬件与工作负载上的测量结果，非本仓库复现。
+
+## 4. 复核记录（写作中自我纠正的两处）
+
+1. Mixtral 8x7B GQA KV 每 token 字节数：初稿误写 65,536 B（漏乘 K/V 的因子 2）；计算器输出为 131,072 B/token（2×8×128×2 字节×32 层），batch=16、seq=4096 为 8.59 GB——已按计算器修正。早期摘要中“65,536 元素 = 128 KiB”的写法本身自相矛盾（65,536 元素×2 字节 = 131,072 字节 = 128 KiB，元素数应为 131,072），以计算器为准。
+2. 创新提案的分解公式：初稿写成 TPOT ≈ W/B_eff + seq×k/B_eff + c（漏了 batch 因子），且称 batch=8 时“截距不变、斜率不变”。复核发现：每步要读 batch 个序列各自的全部 KV，正确形式为 TPOT ≈ W/B_eff + batch×seq×k/B_eff + c；模型预测截距与 batch 无关、斜率与 batch 成正比。已修正公式、H2、扫掠设计与 K3，并把 Qwen 权重由名义 7B 的 14 GB 改为实际 15.23 GB（TPOT 下界 51.28 ms 改为 55.79 ms，与 EXP-001 一致）。
+
+## 5. 本任务未动用的文件
+
+- 未提交、未推送、未创建 PR；未改 `mkdocs.yml`、`sources/registry.json`、`.github/`、`docs/research/experiment-*`、`scripts/experiments/`、`data/`；未动工作区内其他任务的文件（Task 1 的 EXP-001 v2 脚本、Task 2 的 `data/hardware.json` 等）。
+- 仅新增 7 个文件：`docs/research/gpu-microarchitecture.md`、`docs/research/memory-technologies.md`、`docs/research/dense-vs-moe.md`、`docs/research/interconnects.md`、`docs/research/prefill-decode-batching.md`、`docs/research/innovation-measurement-gap.md`、`evidence-muse004/teaching-verification.log`。
+- 临时脚本 `/tmp/muse004-selector.py` 与输出日志 `/tmp/muse004-calc1.log`、`/tmp/muse004-selector.log` 留在 /tmp，未进仓库。

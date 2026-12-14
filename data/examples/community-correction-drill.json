@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "mode": "synthetic",
+  "tickets": [
+    {
+      "id": "DEMO-0001",
+      "mode": "synthetic",
+      "severity": "P0",
+      "created_on": "2026-12-01",
+      "reporter": "demo-reporter",
+      "restricted": false,
+      "original_refs": [
+        "synthetic:original:DEMO-0001"
+      ],
+      "events": [
+        {
+          "state": "triage",
+          "on": "2026-12-02",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:classification"
+          ]
+        },
+        {
+          "state": "review",
+          "on": "2026-12-03",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:independent-role"
+          ]
+        },
+        {
+          "state": "candidate-fixed",
+          "on": "2026-12-04",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:reproduction"
+          ],
+          "fix_ref": "synthetic:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "state": "archived-candidate",
+          "on": "2026-12-05",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0002",
+      "mode": "synthetic",
+      "severity": "P1",
+      "created_on": "2026-12-01",
+      "reporter": "demo-reporter",
+      "restricted": false,
+      "original_refs": [
+        "synthetic:original:DEMO-0002"
+      ],
+      "events": [
+        {
+          "state": "triage",
+          "on": "2026-12-02",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:classification"
+          ]
+        },
+        {
+          "state": "review",
+          "on": "2026-12-03",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:independent-role"
+          ]
+        },
+        {
+          "state": "disputed",
+          "on": "2026-12-04",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:both-positions"
+          ]
+        },
+        {
+          "state": "archived-dispute",
+          "on": "2026-12-05",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:dispute-archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0003",
+      "mode": "synthetic",
+      "severity": "P2",
+      "created_on": "2026-12-01",
+      "reporter": "demo-reporter",
+      "restricted": false,
+      "original_refs": [
+        "synthetic:original:DEMO-0003"
+      ],
+      "events": [
+        {
+          "state": "triage",
+          "on": "2026-12-02",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:classification"
+          ]
+        },
+        {
+          "state": "review",
+          "on": "2026-12-03",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:independent-role"
+          ]
+        },
+        {
+          "state": "rejected",
+          "on": "2026-12-04",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:reason"
+          ]
+        },
+        {
+          "state": "archived-rejection",
+          "on": "2026-12-05",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:rejection-archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0004",
+      "mode": "synthetic",
+      "severity": "P0",
+      "created_on": "2026-12-01",
+      "reporter": "demo-reporter",
+      "restricted": true,
+      "original_refs": [
+        "synthetic:original:DEMO-0004"
+      ],
+      "events": [
+        {
+          "state": "quarantine",
+          "on": "2026-12-01",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:restricted-content-not-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0005",
+      "mode": "synthetic",
+      "severity": "P0",
+      "created_on": "2026-10-01",
+      "reporter": "demo-reporter",
+      "restricted": false,
+      "original_refs": [
+        "synthetic:original:DEMO-0005"
+      ],
+      "events": [
+        {
+          "state": "triage",
+          "on": "2026-10-02",
+          "actor": "demo-maintainer",
+          "refs": [
+            "synthetic:classification"
+          ]
+        },
+        {
+          "state": "review",
+          "on": "2026-10-03",
+          "actor": "demo-reviewer",
+          "refs": [
+            "synthetic:independent-role"
+          ]
+        }
+      ]
+    }
+  ]
+}

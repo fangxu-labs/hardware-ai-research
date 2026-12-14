@@ -1,0 +1,60 @@
+# MUSE-006-T1 核验日志（进行中，2026-12-09）
+# 基线：bcbe883ea98b3ea1d8af50092480f669ad9ff50b（PR #13 固定提交）
+
+## 基线复核（2026-12-09，本 worktree）
+- Python 测试：75/75 通过（Ran 75 tests, OK）
+- check_registry.py：PASS（基线 301 条；T1 编辑后 310 条）
+- check_consistency.py：PASS（310 sources, 12 domains）
+- check_catalogs.py：PASS（硬件 46+7，有效规格身份 51；模型 31+3）
+- check_unified_catalog.py：PASS（53 硬件身份、31 模型身份）
+- Node 一致性：PASS
+- mkdocs build --strict：基线 58 页（T1 编辑后重跑见收尾）
+
+## 硬件/模型核验（子代理回执 + 本人复核）
+- KV 重算：30 条中 27/27 通过，3 条（MDL-0021/0022/0027）架构全 null 无法重算；新增 MDL-0031 KV 192512 B 经 tools/capacity.py 复算一致。
+- 硬件抽查 14 条（子代理实读厂商来源页）：11 条全一致、1 条部分一致（HW-0012 Max 1550，839 为推导值）、2 条全 null 但 null 有依据（HW-0017、HW-0019）；无记录值与来源矛盾。
+- 本人直接复核：BR100 Hot Chips 34 厂商演示文稿全文（2026-12-09 打开）；Qwen3 技术报告 arXiv:2505.09388 摘要；Qwen3-235B-2507 config 经搜索索引缓存的 config_1m.json 全文与 FP8/1M 模型卡三方交叉印证；Adam/RAG/ReAct/OWASP/Redfish/PUE/Chinchilla/OSTEP/NVMe/MIT 6.004 摘要页或官方页直接打开核对。
+- HF 直取限制：2026-12-09 期间 browser.open 访问 huggingface.co 一律 HTTP 429（非 401 门控），未重试、未绕过；凡涉 HF 直取的核验均标注 429。
+
+## 缺口闭合（T1 本轮）
+- BR100 已闭合：厂商 Hot Chips 34 演示文稿填入 7nm、64GB HBM2e、BF16 1024、INT8 2048、550W、SPC 架构、2022-08；显存带宽仍 null（文稿只给 2.3 TB/s 外部 I/O 带宽）；FP32 256/TF32+ 512 无 schema 字段，仅记 notes。有效规格档案 50→51。
+- DeepSeek 系 index 成因已确定：index ≈ 参数数×2 字节（按 BF16 宽度计入 FP8 参数）；V3/V3.1/V3.2 的 notes 已更新，加权求和与分片和差值均为 0.026%（文件头量级）。
+- Kimi-K2 的“约 2 倍”前提不成立：index/分片和 = 0.999983，差值 0.0017%；notes 已更正。
+- GLM-4.5 反向异常已确认：index/参数数 = 1.000000，index/分片和 = 0.499996；真实字节以分片和为准。
+- Qwen3-235B 已闭合：新增 MDL-0031（2507 公开替代），params_total_b 与 revision 留 null（HF 429）。
+- 未闭合：5 条 Llama revision（HF 429）、Llama-4/Mistral-Large 架构字段、910B（二级数字冲突）、Max 1550 ARK 复核、H100 PCIe 原厂托管数据表。
+
+## 数据修复（T1 本轮）
+- HW-0001：process 来源 URL 去除 fbclid 查询串，改为规范 URL。
+- data/models/catalog.json：DeepSeek-V2 hidden_size/head_dim 由 null 补为 5120/128（与 models.json 冻结记录一致）。
+- MDL-0007 sources：补 blob 形式 README 来源（SRC-0126），与统一索引 source_ids 对齐。
+- MDL-0007/0023/0024/0025/0026 notes：index 成因/Kimi 前提/GLM 反向异常已更新（见上）。
+- Registry 新增 SRC-0302–SRC-0310（9 条）；sources.md 与知识表计数同步（K01 4、K03 86、K06 8、K09 174、K10 4；总计 310）。
+
+## 新教材 RES-0021–RES-0028（541 行）
+- 全部公式由本人用 Python 独立验算（矩阵乘 137.44 GFLOP、Adam 7B 112 GB、Amdahl 5.26、AMAT 3 ns、单级页表 512 GiB、RAID-6 96 TB、EC 8+3 开销 27.3%、PCIe Gen4 x4 7.88 GB/s、PUE 1.5、RAG 分块 224、向量存储 3.07/6.14 GB、工具结果占比 30.5% 等）。
+- 每篇含状态行、原始资料（版本与 2026-12-09 阅读日期）、学习目标、底层原理、可验证公式、工程案例、适用边界、考核题、已知边界。
+
+## 待完成
+- RES-0001–RES-0020 两路审核回执（进行中）；按回执修复错误。
+- 缺口台账 docs/research/knowledge-gap-ledger.md。
+- 全套校验重跑 + 本地 commit。
+
+## 教材审核回执与修复（2026-12-09，两路只读子代理回执已收）
+- RES-0001–RES-0010 回执：8 篇通过（0001–0008），2 篇发现错误（0009、0010）。
+- RES-0011–RES-0020 回执：8 篇通过（0011–0015、0018–0020），2 篇发现错误（0016 轻微、0017 实质）。
+- 逐篇结论：0001 通过；0002 通过（MXFP8 正文数字未验证）；0003 通过；0004 通过（Hot Chips 16MB 缓存、C2C 5 倍未验证）；0005 通过（附名义 7B 口径提示）；0006 通过；0007 通过（附 LPDDR5X 9600 注脚提示、HBM3E 单 stack 提示）；0008 通过；0009 发现错误 E2；0010 发现错误 E1；0011 通过；0012 通过；0013 通过（附 E4 时效）；0014 通过（CANN/HIP 等引用未独立打开）；0015 通过（v0.9.0 行数未验证）；0016 发现错误 E2；0017 发现错误 E1；0018 通过；0019 通过（版本未固定，文件自披露）；0020 通过（附 E3 四舍五入）。
+
+## 修复清单（本轮已修，均经 Python/选择器独立重算）
+- E1 RES-0010:59 案例四：batch=16 由 INFEASIBLE--bound 改为 INFEASIBLE--capacity（足迹 91.47 GB > 80 GB，KV 按 BF16 计）；batch=4 为 INFEASIBLE--bound（足迹 75.37 GB，TPOT 20.90 ms > SLO 5 ms）。选择器实测复核：batch16 capacity（FP8 KV 下足迹 80.74 GB 亦超 80 GB，结论与 KV 口径无关）、batch4 bound。案例四补齐参数（70B FP8 权重、80 层 GQA-8、序列 4096、H100 SXM 80 GB）。
+- E2 RES-0009:59 案例五：Gaudi 2 vs MI300X 改为同口径比较——MI300X 每链路 128 GB/s 双向、单卡 7 链路聚合 896 GB/s，高于 Gaudi 2 整卡 300 GB/s；原文隐含结论相反，已更正。RES-0006:10 与 RES-0009:15 资料行补“每链路”；A1：21+3 分配注明 HL-225B 板卡形态；A2：H100 900 GB/s 注明 SXM 版（NVL 600 GB/s）。
+- E1 RES-0017 案例一/二与考核 Q1/Q2：v_proj 由 3584×3584 更正为 3584×512（GQA：4 KV 头 × 128）；总量 3,211,264 → 2,523,136（约 2.5M，0.036%）；显存明细 0.0064/0.0128/0.0257/14.0449 GB → 0.0050/0.0101/0.0202/14.0353 GB；r=16 时 6.4M → 5.0M。Python 重算确认。
+- E2 RES-0016:46：Gopher 数据量由反推 0.35T（1.25 token/参数）更正为论文 Table 1 实值 300B（1.07 token/参数）；真实倍数 4.67×，摘要“4 倍”为约数。
+- E3 RES-0020:69：月成本显示 999.83，三年总成本 35,993.76 的 $0.12 差额已注明——三年总成本按未四舍五入月成本 999.8267×36 计算；盈亏平衡点按未四舍五入值重算为 4,823,090,690 token/月、160,769,690 token/天（原 4,823,090,529 / 160,769,684）。
+- E4 RES-0013:10 与 L71：20A 表述加时效注（20A 后取消产品化，18A 成为首个量产集成 PowerVia + RibbonFET 的节点）。
+- C1 名义 7B 口径披露：RES-0005 已有声明；新增披露行至 RES-0012、RES-0014、RES-0015、RES-0017、RES-0019、RES-0020（真实 Qwen2.5-7B 为 7,615,616,512 参数、BF16 权重 15.23 GB，高约 8.8%；KV 数学用真实配置）。
+- /tmp/muse004-selector.py 引用已消除：RES-0006 案例三改为可运行的 python -c 调用（tools/selector.py select() API，实测复现三卡 2.09/2.99、1.32/1.89、0.88/1.25 ms 与成本 1.6584/1.0482/0.6944 美元/百万 token）；RES-0007 案例五改为可运行的 DGX Spark 调用（SLO 50 判 INFEASIBLE--bound、60 判 UNDECIDABLE，实测复核）；RES-0010 改为 tools/selector.py。
+- 未采纳的提示：RES-0007 的 LPDDR5X 9600 MT/s 修订版注脚未加（JESD209-5B 口径本身无错，属补充建议，留待后续）；RES-0002 的 MXFP8 正文数字、RES-0004 的 Hot Chips 细节仍列未验证，未改动原文标注。
+
+## 缺口台账
+- 新写 docs/research/knowledge-gap-ledger.md（K01–K12 映射与量化计数，来源 310、教材 28、硬件 53、模型 31；不计算覆盖率百分比）。

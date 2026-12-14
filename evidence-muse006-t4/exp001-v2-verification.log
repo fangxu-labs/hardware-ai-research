@@ -1,0 +1,48 @@
+# MUSE-006-T4 EXP-001 v2 验证日志（2026-12-09，基线 bcbe883ea98b3ea1d8af50092480f669ad9ff50b）
+# 全部为本地实测；真实设备实验未执行，模拟值来自 llama-bench README 示例，不得引用为 DGX Spark 实测。
+
+## 1. 全套测试（本地，Python 3.12.3，venv ~/workspace/.venvs/har）
+- 命令：python -m unittest discover -s tools
+- 结果：Ran 106 tests，OK（基线 75 个，新增 31 个）
+- 其中 tools.test_exp001_v2 + tools.test_exp001_manifest：45 个，OK
+- 其中 tools.test_experiment_guard（旧入口锁定回归）：OK
+
+## 2. 预检实测（本机无 GPU，2026-12-09）
+- 命令：python scripts/experiments/dgx-spark-001/precheck_v2.py --model-dir /tmp/precheck-real/models --out-dir /tmp/precheck-real/results
+- 模型目录：Qwen2.5-7B-Instruct-Q4_K_M-00001-of-00002.gguf（4100 B）+ -00002-of-00002.gguf（2052 B）+ notes.safetensors
+- 退出码：2；verdict：blocked；report version：2
+- 分片组：Qwen2.5-7B-Instruct-Q4_K_M，2/2，complete=true，missing=[]
+- 魔数：两分片 magic_ok=true；safetensors 标注 llama_cpp_loadable=false
+- 检查：gpu blocked、system warn、engine blocked、model_dir pass、safetensors_present warn、disk warn（本机 /tmp 余 536 MB < 1 GiB）、disk_out_dir warn（不存在的结果目录按最近已存在祖先目录检查，值 536805376 B）
+- 写文件：模型目录内无新增文件（事前事后 ls 对照，仅 3 个自建文件）；报告经 stdout 重定向保存，未写入模型目录
+
+## 3. mkdocs 严格构建（本地）
+- 命令：mkdocs build --strict
+- 结果：通过，60 页（基线 58 页；+2 页为本轮新增的两篇文档，导航未改，mkdocs 默认构建 docs/ 下全部 md 文件）
+- 构建后已删除本地 site/
+
+## 4. 旧入口锁定（本地）
+- 命令：python scripts/experiments/dgx-spark-001/run_decode_bench.py
+- 结果：stderr "BLOCKED: EXP-001 protocol revision required ..."，退出码 2，未恢复执行
+- run_bench_v2.py 直接执行仍打印 BLOCKED 并退出 2（仅测试导入 main() 运行模拟程序）
+
+## 5. 模拟场景覆盖（全部经测试验证，见 tools/test_exp001_v2.py 与 tools/test_exp001_manifest.py）
+- ok：通过，manifest v2 完整 + performance.json 写出，TPOT 8.339309375 ms/token（复算值与夹具一致）
+- missing-fields：FAILED（缺字段），写 manifest，不写 performance.json
+- empty：FAILED（空输出），写 manifest
+- fail：FAILED（退出码 3），写 manifest
+- timeout：mock 睡眠 120 s，包装器 --timeout 1 杀死，FAILED（timed out），写 manifest
+- unstable：tg 样本 stddev/mean 0.494 > 0.20，FAILED（样本不稳定），写 manifest
+- ngl-mismatch：输出 n_gpu_layers 999 与请求 -1 不符，FAILED，写 manifest
+- offload-log：通过，ngl_actual=28，来源 stderr-log；模拟日志行已标注“格式未经真实 llama.cpp 日志核对”
+- 分片：2 分片完整模型通过，manifest 记录 2 个 shard；第二分片被改后 FAILED（shard SHA256 changed）；缺片模型 FAILED（incomplete）
+- 魔数：无 GGUF 魔数的文件 FAILED（GGUF magic）
+- 预检 v2：分片分组完整/缺失、magic_ok、--expected-help-sha256 比对（假引擎）、--out-dir 磁盘检查均经测试验证
+- manifest schema：jsonschema 4.26.0 校验通过；缺字段/多余字段/失败缺原因/通过缺结果/ngl_actual 无来源均被 schema 拒绝
+
+## 6. 未验证 / 仍需真实设备
+- 真实 llama-bench 加载日志的 offload 行格式（解析正则为占位模式，未经真实日志核对）
+- 真实多分片 GGUF 模型上的一次完整跑通
+- 真实 --help SHA256 冻结值（须首次真实运行登记）
+- 真实 GPU 卸载层数（ngl_actual 的真实值）
+- 阶段 C 并发、TTFT、实测内存带宽、功耗：不在 v2 中，未做

@@ -1,0 +1,30 @@
+MUSE-005 HW batch B2 — verification log, 2026-12-08
+Scope: 4 products, vendor primary sources only. Skips: none (all 4 included).
+Derived bandwidths (arithmetic from vendor-stated channels x rate, flagged in notes):
+  Xeon Max 9480: 8ch x DDR5-4800 x 8B = 307.2 GB/s (same method as EPYC 9654 record, 460.8)
+  AmpereOne A192-32X: 8ch x DDR5-5200 x 8B = 332.8 GB/s
+
+1. Intel Xeon Max 9480 — OK
+   - https://www.intel.com/content/www/us/en/products/compare.html?productIds=232597,232592,232594,232595,232596.html?productIds=232597,232592,232594,232595,232596.html (ARK compare; search-result text: 4 TB max mem, DDR5 4800/4400, 8ch, HBM 64 GB, Intel 7, Q1'23)
+   - https://www.intel.com/content/www/us/en/developer/articles/technical/xeon-scalable-processor-max-series.html (Intel overview, opened: 64 GB HBM2e/socket, up to 1 TB/s, TDP up to 350 W, 80 PCIe lanes, UPI 16 GT/s, 10nm Enhanced SuperFin)
+   - https://download.intel.com/newsroom/archive/2025/en-us-2023-01-10-intel-launches-4th-gen-xeon-scalable-processors-max-series-cpus.pdf (Intel newsroom, Jan 10 2023 launch; Sapphire Rapids HBM)
+   Gaps: TDP 350 W is the series ceiling (family-level), not a 9480-specific ARK line; HBM bandwidth is Intel's rounded "up to 1 TB/s", not entered numerically.
+
+2. Intel Arc A770 16GB — THIN RECORD (see notes)
+   - https://ark.intel.com/content/www/us/en/ark/products/229151/intel-arc-a770-graphics.html (ARK page opened; title confirms 16GB; spec table JS-rendered, text fetch returned header only)
+   - https://game.intel.com/stories/intel-arc-graphics-release/ (Intel story, opened; launch Oct 12, 2022)
+   Gaps: GDDR6 / 256-bit / 560 GB/s / 225 W TBP / PCIe 4.0 x16 / FP16 138 TFLOPS / TSMC N6 all appear ONLY in press reproductions of Intel's launch table — NOT entered per iron rule. Re-verify against ARK in a live browser before using this record for decisions.
+
+3. Fujitsu A64FX — OK
+   - https://info.archives.global.fujitsu/fr/imagesgig5/primehpc-fx700-datasheet-en.pdf (FX700 catalog, opened: 48 cores, 1.8/2.0 GHz, DP 2.7648/3.072 TFLOPS, 32 GiB HBM2 4 stacks, 1024 GB/s, 7nm, Armv8.2-A SVE)
+   - https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/technology/research/events/isc21/primehpc-fx1000-fx700-a64fx-fugaku-en.pdf?sc_lang=en-001 (Fujitsu ISC21 PDF, opened: FX1000 2.2 GHz / 3.3792 TFLOPS, TofuD 6.8 GB/s/link, A64FX datasheet section)
+   Gaps: no TDP in Fujitsu catalogs read; launch date not stated in Fujitsu catalogs (launch left blank); memory bus width not stated.
+
+4. AmpereOne A192-32X — OK
+   - https://amperecomputing.com/briefs/ampereone-family-product-brief (opened: SKU table A192-32X 192c/3.2 GHz, 8ch DDR5 up to 5200, up to 4 TB, 128 lanes PCIe 5.0, TSMC 5nm)
+   - https://amperecomputing.com/press/ampere-unveils-processor-ampereone-192-cores (opened: May 18, 2023 announcement; 5nm)
+   - https://amperecomputing.com/en/home/roadmap-2024-footnotes (opened: A192-32X config 8x DDR5 5200 MHz)
+   Gaps: no per-SKU TDP from Ampere (family range 200-400 W; brief's 283 W is SPECrate usage power, NOT TDP — not entered as tdp_w); no TFLOPS published.
+
+Skips: none.
+Duplicates check: none of the 4 are in the existing-product list.

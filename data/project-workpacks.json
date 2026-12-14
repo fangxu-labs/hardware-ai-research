@@ -1,0 +1,94 @@
+{
+  "status": "proposed weights; not approved; no overall completion claim",
+  "packs": [
+    {
+      "id": "G01",
+      "weight": 8,
+      "title": "战略与治理",
+      "status": "approved-baseline",
+      "evidence": [
+        "GOVERNANCE.md",
+        "governance/project-completion.md"
+      ],
+      "gap": "逐源版权与正式质量门禁待核验"
+    },
+    {
+      "id": "P01",
+      "weight": 12,
+      "title": "平台与自动化",
+      "status": "candidate",
+      "evidence": [
+        "mkdocs.yml",
+        "scripts/check_registry.py",
+        "scripts/check_links.py"
+      ],
+      "gap": "Pages用户验收、自动发现实际运行"
+    },
+    {
+      "id": "K01",
+      "weight": 25,
+      "title": "全球知识",
+      "status": "candidate",
+      "evidence": [
+        "sources/registry.json",
+        "data/catalog-index.json",
+        "docs/knowledge/index.md"
+      ],
+      "gap": "独立审核、具体配置与细分学科分母"
+    },
+    {
+      "id": "A01",
+      "weight": 15,
+      "title": "学习与考核",
+      "status": "candidate",
+      "evidence": [
+        "docs/academy/index.md"
+      ],
+      "gap": "课程深度、独立教学与学员反馈"
+    },
+    {
+      "id": "R01",
+      "weight": 12,
+      "title": "自主研究与实验",
+      "status": "blocked",
+      "evidence": [
+        "docs/research/experiment-dgx-spark-001.md"
+      ],
+      "gap": "真实实验未授权，协议缺口未闭合"
+    },
+    {
+      "id": "T01",
+      "weight": 12,
+      "title": "工具与方案",
+      "status": "candidate",
+      "evidence": [
+        "docs/tools/browser/capacity.html",
+        "docs/tools/browser/planning.html",
+        "docs/solutions/index.md"
+      ],
+      "gap": "独立浏览器与真实业务验收"
+    },
+    {
+      "id": "I01",
+      "weight": 10,
+      "title": "产业与商业",
+      "status": "candidate",
+      "evidence": [
+        "docs/industry/index.md",
+        "docs/industry/procurement.md"
+      ],
+      "gap": "厂商、供应链、实际价格及商业运营证据"
+    },
+    {
+      "id": "C01",
+      "weight": 6,
+      "title": "创新与社区",
+      "status": "candidate",
+      "evidence": [
+        "docs/community/index.md",
+        ".github/ISSUE_TEMPLATE/knowledge-gap.md"
+      ],
+      "gap": "独立研究验证及正式社区开放"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# MUSE-005 B1 批核实日志 — 2026-12-08
+核实人：Muse（内部研究代理）。来源仅限 AMD 官网产品页 / AMD 官方文档；博客、百科、二手汇编未采用。
+
+## 成功入库（3/3）
+1. AMD MI300A (gpu, CDNA 3)
+   - 来源：https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html（产品页，爬取 2026-11-26）
+   - 关键值：HBM3 128GB / 5300 GB/s / 8192-bit；FP16 980.6、BF16 980.6、FP8 1960、INT8 1960（均为稠密）；TDP 550W；发布 2023-12-06
+   - 缺口：process_nm null（5nm 计算 + 6nm IOD，单值不适用）；TDP 另有 760W 峰值（液冷）
+2. AMD MI100 (gpu, CDNA)
+   - 来源：https://www.amd.com/en/products/accelerators/instinct/mi100.html（产品页，爬取 2026-11-26）
+   - 关键值：7nm；HBM2 32GB / 1200 GB/s / 4096-bit；FP16 184.6、BF16 92.3、INT8 92.3；FP8 null（无 FP8）；TDP 300W；发布 2020-11-16
+   - 缺口：带宽产品页标 1.2 TB/s，AMD 简报另标最高 1228.8 GB/s，取产品页值
+3. AMD EPYC 9654 (cpu, Zen 4)
+   - 来源：https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html（产品页，爬取 2026-11-28）；内存上限另引 AMD 官方简报 https://docs.amd.com/api/khub/documents/gAcnCLJStNQa51UHS_mwyg/content（2023-09，6TB DDR5-4800）
+   - 关键值：96核/192线程，384MB L3；DDR5 6144GB（最大值、系统配置决定）/ 460.8 GB/s；TDP 360W（cTDP 320-400W）；PCIe 5.0 x128；发布 2022-11-10
+   - 缺口：compute 全 null（AMD 不公布 CPU TFLOPS）；process_nm null（产品页未标）；bus_width_bits null（未标称，12通道×64b 为推导值，不填）
+
+## 跳过（0）
+无。3 个产品均有官方产品页且存在可核实规格，全部入库。
+
+## 已知缺口汇总
+- MI300A：工艺单值不适用；TDP 双档（550W/760W 峰值）。
+- MI100：带宽存在 1200 vs 1228.8 GB/s 两个官方口径，已取产品页值。
+- EPYC 9654：无官方算力值；工艺、总线位宽未标称。

@@ -1,0 +1,60 @@
+# MUSE-005 任务三：RES-0012 至 RES-0020 九篇教材验证日志（总汇）
+
+基线：b1e1a72（PR #10 头，已有 RES-0001 至 RES-0011）。
+工作目录：/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-tx
+验证日期：2026-12-08。
+本日志由三批分日志汇编而成，分日志原文见：
+- evidence-muse005-tx/teaching-verification-0012-0014.log（182 行）
+- evidence-muse005-tx/teaching-verification-0015-0017.log（118 行）
+- evidence-muse005-tx/teaching-verification-0018-0020.log（131 行）
+
+## 一、九篇总览
+
+| 编号 | 文件 | 行数 | 原始资料数 |
+|---|---|---|---|
+| RES-0012 | docs/research/cpu-instruction-sets.md | 99 | 5 |
+| RES-0013 | docs/research/semiconductor-process-packaging.md | 91 | 6 |
+| RES-0014 | docs/research/compute-ecosystems.md | 83 | 7 |
+| RES-0015 | docs/research/transformer-computation-source.md | 94 | 2 |
+| RES-0016 | docs/research/pretraining-distributed.md | 97 | 4 |
+| RES-0017 | docs/research/finetuning-rl.md | 100 | 5 |
+| RES-0018 | docs/research/parallelism-communication.md | 83 | 5 |
+| RES-0019 | docs/research/inference-engines.md | 109 | 4 |
+| RES-0020 | docs/research/enterprise-selection-tco.md | 105 | 仓库工具 + 前置口径 + 情景假设清单 |
+| 合计 | 9 篇 | 861 | 38 条原始资料 + RES-0020 工具/情景输入 |
+
+每篇均含标题行、状态行（M3 候审教材，未独立审核、未实测）、原始资料、学习目标、底层原理、可验证公式、工程案例、适用边界、考核题、已知边界。九篇标题、编号、状态行已逐篇核对；正文无错号标题；美元金额只出现在 RES-0019（标注为情景假设输入的选择器成本）与 RES-0020（全部标注情景假设输入）及 RES-0013 的一条“超出证据范围”元说明中。
+
+## 二、整合者独立复核记录（MUSE-005 任务三整合复核，2026-12-08）
+
+下列核对由整合者亲自执行，结果写入本节；分日志的逐条核对记录见各分日志原文，不重复抄录。
+
+1. RES-0015 选择器案例：整合者重跑同一工作负载，batch=1 与 batch=16 均为 SURVIVOR，6.87/9.81 ms，总足迹 14,234,881,024 / 17,758,096,384 字节，maxbatch 280，与正文一致。llama.cpp 源码引用的文件与函数名（src/llama-graph.cpp、build_attn_inp_kq_mask、llama_kv_cache、find_slot 等）经公开源码索引检索佐证存在；v0.9.0 的行数与发布说明以分日志的实际打开记录为准。
+2. RES-0016：Chinchilla 5.88×10^23 FLOPs、7B 对照 5.88×10^21 FLOPs、Adam 静态账 112/1120 GB、检查点 98 GB、ZeRO-1 38.5 GB（分日志有自我纠错记录：首轮漏算 FP32 主权重得 35.0 GB，已更正）、LoRA 3,211,264 参数均由整合者重算一致。
+3. RES-0017：DPO/GRPO 公式形式、QLoRA 65B NF4 权重 32.5 GB、双重量化约 0.37 bit/参数、Guanaco 99.3%、DeepSeekMath-RL GSM8K 88.2%/MATH 51.7% 与论文公开摘要口径一致；DPO 与 GRPO 正文公式逐字对照未做，已在正文已知边界中声明。
+4. RES-0018：环 all-reduce 24.5 GB、NVLink 27.22 ms、NDR 490 ms、ZeRO 三阶段 31.41/16.64/1.88 GB、气泡率 87.5%/46.7%/17.9% 均由整合者手算一致。
+5. RES-0019 选择器案例：整合者重跑，H100 4.18/5.97 ms、成本 0.2073 美元/百万 token，A100 6.87/9.81 ms、成本 0.3406 美元/百万 token，与正文一致；分页 KV 235,798,528 字节、浪费 860,160 字节一致。
+6. RES-0020 TCO：租赁三年 2,238.84 美元、购买三年 35,993.76 美元、盈亏平衡每日约 1.61 亿 token（利用率 69.4%）、高量情景购买便宜 8,783.04 美元、电价翻倍后平衡点约 1.74 亿 token/天，全部由整合者按正文公式逐项手算一致；全部输入均标注情景假设。
+7. RES-0013 TSMC 数字：整合者另行打开 TSMC 官网智能手机平台先进技术页核对，N3E 相对 N5“速度约 +20%、功耗逾 -30%、逻辑密度约 1.6 倍”、N2P 相对 N3E“性能约 +18%、功耗约 -36%、密度约 +20%”、N4P 相对 N5“性能 +11%”与正文一致。
+8. 整合修正一项：RES-0014 算术强度公式初稿写为“I = 2P ÷ W = 1 ÷ b”，中间式错误（2P÷W = 2÷b，不是 1÷b；BF16 时 b=2，正确值为 1 FLOP/字节）。已由整合者修正为“I = 2P ÷ W = 2 ÷ b（BF16 时 b=2，故为 1 FLOP/字节）”，修正后数值与结论不变。
+9. 全集自查：九篇标题、编号、状态行、六大必需章节（学习目标/可验证公式/工程案例/适用边界/考核/已知边界）逐篇 grep 核对全部齐全；行数 83–109 行；git status 只显示 9 篇新文档与 evidence-muse005-tx/，未动其他任何文件（未碰 sources/registry.json、mkdocs.yml、.github/workflows/、data/，未提交、未推送）。
+
+## 三、未验证项总汇（各篇已知边界的并集，分日志有逐条明细）
+
+- 九篇均无硬件实测；全部时延为带宽下界或选择器上界；论文报告的加速比/准确率均为论文在其硬件与配置下的结果，不是本仓库复现。
+- RES-0012：H100 989 TFLOPS 输入取 NVIDIA 官方标称含稀疏值的一半，未直接打开产品页核对；CPU 实测可达带宽、AVX-512 降频须按目标机器实测。
+- RES-0013：无任何良率/缺陷密度/晶圆价格数值；三星二代 3nm 数字为厂商发布目标口径；HBM 代际与容量、CoWoS 各变体上限、UCIe 各版本速率细节未逐项核对。
+- RES-0014：三方性能对比数字一律未写；CANN 的 BLAS/集合通信对应库、HIP 启动 API 全貌未核对；CUDA 引文 v11.0 较旧、CANN 引文横跨 9.1.X 与 8.0.0。
+- RES-0015：llama.cpp 逐层建图函数、llama-sampler.cpp 正文未读；原论文 §3 数字经检索返回核对，未逐行重读全 PDF。
+- RES-0016：Chinchilla 三方法拟合指数未逐表核对；Megatron 每层通信次数、气泡公式未重读正文；激活显存未展开。
+- RES-0017：DPO/GRPO 正文公式逐字对照未做；InstructGPT 的 PPO 超参数、KL 系数 β、LoRA 缩放因子 α 未核对正文。
+- RES-0018：Megatron 全文 PDF 拉取失败、只读摘要，“每层两次 all-reduce”未逐条核对；GPipe 气泡公式只读摘要；EP 无经论文核对的定量公式。
+- RES-0019：vLLM/SGLang 版本号未固定；TensorRT-LLM 为 latest 未固定版本；llama.cpp 量化位宽列表未核对。
+- RES-0020：全部单价、电价、折旧、功耗、PUE、运维比例均为情景假设输入；未计入互联、存储、出口带宽、人力、机房、授权与冗余成本；只算单卡 Dense 同步解码。
+- 一致性小注：RES-0018 引 Megatron-LM 为 v2，RES-0016 引同一论文为 v4；两版摘要所载数字相同，不影响正文结论，后续统一版本号时以 v4 为准。
+
+## 四、分日志索引
+
+- 第一批（RES-0012–0014）：teaching-verification-0012-0014.log——18 条资料清单、7 组计算核对记录、未验证项清单、行数统计。
+- 第二批（RES-0015–0017）：teaching-verification-0015-0017.log——11 条资料清单、计算核对记录、源码引用核对记录、未验证项清单、行数统计。
+- 第三批（RES-0018–0020）：teaching-verification-0018-0020.log——资料清单、计算核对记录、TCO 情景假设清单、未验证项清单、行数统计。

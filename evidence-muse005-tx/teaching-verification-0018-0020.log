@@ -1,0 +1,131 @@
+# MUSE-005 任务三第三批验证日志：RES-0018 / RES-0019 / RES-0020
+
+- 验证人：内部研究代理（MUSE-005 任务三第三批）
+- 验证日期：2026-12-08
+- 基线：b1e1a72（PR #10 头）
+- 工作目录：/home/hatch/workspace/Fangxu-Labs/_workspace/hardware-ai-research/muse005-tx
+- 本日志只覆盖本批 3 篇教材与下列核对记录；未做 git 操作，未联网操作 GitHub。
+
+## 一、每篇资料清单（标题 + URL + 版本 + 阅读日期）
+
+### RES-0018（5 条，全部 2026-12-08 阅读）
+
+1. Shoeybi 等，《Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism》— https://arxiv.org/abs/1909.08053v2 — v2（2019-09-19 修订；最新 v4 2020-03-13）— 摘要页已打开阅读。
+2. Huang 等，《GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism》— https://arxiv.org/abs/1811.06965 — v5（2019-07-25）— 摘要页已打开阅读。
+3. Rajbhandari 等，《ZeRO: Memory Optimizations Toward Training Trillion Parameter Models》— https://arxiv.org/abs/1910.02054 — v3（2020-05-13）— 摘要页已打开阅读；另读 ar5iv 全文 §1（https://ar5iv.arxiv.org/html/1910.02054）：K=12、阶段约化 4×/8×/线性、阶段 3 通信 +50%、16 TB 万亿参数算例。
+4. NVIDIA，《Collective Operations — NCCL 2.28.9 documentation》— https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2289/user-guide/docs/usage/collectives.html — 2.28.9 — 文档页已打开阅读（ReduceScatter + AllGather = AllReduce）。
+5. DeepSeek-AI 等，《DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model》— https://arxiv.org/abs/2405.04434 — v5（2024-06-19）— 摘要页已打开阅读（236B 总参数、每 token 激活 21B、128K 上下文）。
+
+### RES-0019（4 条，全部 2026-12-08 阅读）
+
+1. Kwon 等，《Efficient Memory Management for Large Language Model Serving with PagedAttention》— https://arxiv.org/abs/2309.06180 — v1（2023-09-12）— 摘要页已打开阅读。
+2. Zheng 等，《Efficiently Programming Large Language Models using SGLang》— https://arxiv.org/abs/2312.07104v1 — v1（2023-12-12；最新 v2 2024-06-06）— 摘要页已打开阅读。
+3. NVIDIA，《Welcome to TensorRT LLM's Documentation! — TensorRT LLM》— https://nvidia.github.io/TensorRT-LLM/ — 文档站 latest（站内同时可见 0.21.0 与 1.1.0 版本页，本篇未固定某一版本）— 文档站已打开阅读。
+4. ggml-org，《llama.cpp README》— https://github.com/ggml-org/llama.cpp/blob/master/README.md — master — README 页已打开阅读。
+
+### RES-0020（工具与前置口径，全部 2026-12-08 阅读/核对）
+
+1. 本仓库 tools/selector.py — 选择器类定义（GPUCandidate/Workload/select）已读。
+2. 本仓库 tools/capacity.py — 计算器（WeightSpec/KVSpec，W = P × b × (1+m)）已读。
+3. 本仓库 data/hardware.json HW-0001 — A100 80GB：HBM2e 80 GB、带宽 2039 GB/s、BF16 312 TFLOPS。
+4. 前置：RES-0006 — H100 SXM 口径（BF16 稠密约 989 TFLOPS、带宽 3.35 TB/s、80 GB）；前置：RES-0009（互联带宽口径）、RES-0010、RES-0019。
+5. 其余全部输入见下文“四、TCO 情景假设清单”，均为情景假设输入，不是原始资料、不是市场价格。
+
+## 二、计算案例核对记录（命令 + 输出 + 手算复核）
+
+### 权重与 KV（计算器，三篇共用）
+
+命令：`python3 tools/capacity.py weights --params 7000000000 --dtype bf16`
+输出：`{"bytes": 14000000000, "GB": 14.0, "GiB": 13.0385, ...}`。
+手算复核：7,000,000,000 × 2 = 14,000,000,000 字节 = 14.0 GB。✓
+
+命令：`python3 tools/capacity.py weights --params 7000000000 --dtype fp8`
+输出：`{"bytes": 7000000000, "GB": 7.0, ...}`。
+手算复核：7,000,000,000 × 1 = 7,000,000,000 字节 = 7.0 GB。✓
+
+命令：`python3 tools/capacity.py kv --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --batch 16 --seq-len 4096`
+输出：`{"bytes": 3758096384, "GB": 3.7581, "per_token_bytes": 57344, ...}`。
+手算复核：每 token 28 层 × 2 × 4 头 × 128 × 2 字节 = 57,344 字节；× 16 × 4096 = 3,758,096,384 字节 = 3.7581 GB。✓
+
+命令：同上加 `--paging-block-tokens 16`（batch 16、seq 4096）
+输出：`{"bytes": 3771858944, "GB": 3.7719, "paging_waste_tokens_max": 240, ...}`。
+手算复核：240 浪费 token × 57,344 = 13,762,560 字节；3,758,096,384 + 13,762,560 = 3,771,858,944 字节。✓
+
+命令：`python3 tools/capacity.py kv --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --batch 1 --seq-len 4097 --paging-block-tokens 16`
+输出：`{"bytes": 235798528, "GB": 0.2358, "paging_waste_tokens_max": 15, ...}`。
+手算复核：(4097 + 15) × 57,344 = 4112 × 57,344 = 235,798,528 字节；浪费 15 × 57,344 = 860,160 字节。✓
+
+命令：`python3 tools/capacity.py maxbatch --layers 28 --family gqa --kv-heads 4 --q-heads 28 --head-dim 128 --dtype bf16 --seq-len 4096 --kv-budget-bytes 63000000000`
+输出：`{"max_batch": 268, ...}`。
+手算复核：63,000,000,000 ÷ (4096 × 57,344) = 63,000,000,000 ÷ 234,881,024 = 268.2…，取整 268。✓
+
+### 选择器（RES-0019 案例三、RES-0020 案例二共用）
+
+命令（python3，tools/ 目录已入 sys.path）：Workload 为 7B BF16 + GQA KV，batch=16、seq_len=4096、slo_tpot_ms=50.0、daily_tokens=10,000,000、activations_bytes=3,000,000,000；候选 H100 SXM（peak_tflops=989、bandwidth_tbps=3.35、vram_bytes=80,000,000,000、price_per_hour_usd=2.00、achievable_fraction=0.7）与 A100 80GB（312、2.039、80,000,000,000、2.00、0.7）；调用 `select([h100, a100], wl)`。
+输出：H100 SXM SURVIVOR，tpot_bound_ms_peak 4.18、achievable 5.97、bottleneck bandwidth、roofline_bound_tok_per_s_achievable 2680.0、cost_per_million_tokens_usd_scenario 0.2073；A100 80GB SURVIVOR，tpot_bound_ms_peak 6.87、achievable 9.81、roofline_bound_tok_per_s_achievable 1631.2、cost_per_million_tokens_usd_scenario 0.3406；total_footprint_bytes 20,758,096,384；max_batch_at_this_vram 268。
+手算复核：14 GB ÷ 3.35 TB/s = 4.179… ≈ 4.18 ms；14 GB ÷ 2.039 TB/s = 6.866… ≈ 6.87 ms，与选择器峰值下界一致。✓ 成本：2 ÷ (2680 × 3600) × 1,000,000 = 0.2073 美元/百万 token；2 ÷ (1631.2 × 3600) × 1,000,000 = 0.3406 美元/百万 token。✓ 容量：14,000,000,000 + 3,758,096,384 + 3,000,000,000 = 20,758,096,384 字节。✓
+
+### RES-0018 手算复核（算术，输入引自计算器与论文）
+
+- DP 梯度同步：D = 14 GB；N=8 环发送量 2×7/8×14 = 24.5 GB；NVLink 900 GB/s：24.5 ÷ 900 = 0.02722 s ≈ 27.22 ms；NDR 50 GB/s：24.5 ÷ 50 = 0.49 s = 490 ms。✓
+- TP prefill 通信：D = 4096 × 3584 × 2 = 29,360,128 字节 ≈ 0.0294 GB；环发送量 1.75 × 29,360,128 = 51,380,224 字节 ≈ 0.0514 GB；每层两次 × 28 层 = 2,877,292,544 字节 ≈ 2.88 GB；900 GB/s 上 2.877292544 ÷ 900 × 1000 ≈ 3.20 ms。✓ TP 分片：14 ÷ 8 = 1.75 GB。✓
+- ZeRO（Ψ=7.5B、Nd=64）：基线 16 × 7.5 = 120 GB；阶段 1：4 × 7.5 + 12 × 7.5 ÷ 64 = 31.40625 ≈ 31.41 GB；阶段 2：2 × 7.5 + 14 × 7.5 ÷ 64 = 16.640625 ≈ 16.64 GB；阶段 3：16 × 7.5 ÷ 64 = 1.875 ≈ 1.88 GB。✓ 万亿参数：16×10¹² ÷ 1024 = 15.625×10⁹ 字节 = 15.63 GB（论文约作 16 GB）。✓
+- 气泡率（K=8）：M=1：7/8 = 87.5%；M=8：7/15 ≈ 46.7%；M=32：7/39 ≈ 17.9%。✓
+
+### RES-0020 TCO 手算复核（全部输入为情景假设，见第四节）
+
+- 低量情景月 token 数：10,000,000 × 30 = 300,000,000 = 300 百万 token。✓
+- 租赁（H100）月成本：300 × 0.2073 = 62.19 美元；三年：62.19 × 36 = 2,238.84 美元。✓
+- 租赁（A100）三年：300 × 0.3406 × 36 = 3,678.48 美元；与 H100 差额 3,678.48 − 2,238.84 = 1,439.64 美元。✓
+- 购买折旧：30,000 ÷ 36 = 833.33 美元/月。✓ 电费：0.7 × 24 × 30 × 1.5 × 0.10 = 75.60 美元/月。✓ 运维：(833.33 + 75.60) × 10% = 90.89 美元/月。✓ 购买月成本：833.33 + 75.60 + 90.89 = 999.83 美元；三年：999.83 × 36 = 35,993.76 美元。✓ 低量情景差额：35,993.76 − 2,238.84 = 33,754.92 美元。✓
+- 利用率（低量）：10,000,000 ÷ (2680 × 86400) = 4.3%；GPU 小时/天：10,000,000 ÷ 2680 ÷ 3600 ≈ 1.04 小时。✓
+- 盈亏平衡月 token 数：999.83 ÷ 0.2073 × 1,000,000 = 4,823,090,529；每日：÷ 30 ≈ 160,769,684 token；平衡点 GPU 小时/天 ≈ 16.66 小时，利用率 160,769,684 ÷ (2680 × 86400) = 69.4%。✓
+- 高量情景（每日 200,000,000 token）：月 6000 百万 token；租赁月成本 6000 × 0.2073 = 1,243.80 美元；三年 44,776.80 美元；购买三年便宜 44,776.80 − 35,993.76 = 8,783.04 美元；利用率 200,000,000 ÷ (2680 × 86400) = 86.4%。✓
+- 电价翻倍敏感性：电费 0.7 × 24 × 30 × 1.5 × 0.20 = 151.20 美元/月；购买月成本 (833.33 + 151.20) × 1.1 = 1,082.99 美元；盈亏平衡每日 1,082.99 ÷ 0.2073 ÷ 30 × 1,000,000 ≈ 174,141,609 token。✓
+
+## 三、未验证项清单
+
+### RES-0018
+
+1. Megatron-LM 全文 PDF 本轮拉取失败（浏览器返回错误，未重试），只读摘要；“每层两次 all-reduce”未逐条核对正文，案例二在该设计下计算。
+2. GPipe 气泡率公式 `(K−1)/(M+K−1)` 本轮只读摘要，未拉取正文逐条核对。
+3. EP 的 all-to-all 发送量未给出经论文核对的定量公式；DeepSeek-V2 的专家并行细节未重读正文。
+4. ZeRO 的 16Ψ 记账按论文 §1 的 K=12 与混合精度假设推导；激活与残差内存（ZeRO-R）未展开。
+5. NCCL 环/树切换阈值与协议细节未重读 NCCL 文档原文（见前置：RES-0009）。
+6. 全部耗时为忽略延迟项的推导值，无 nccl-tests 实测。
+
+### RES-0019
+
+1. vLLM 与 SGLang 的当前版本号未固定（只读论文摘要）。
+2. TensorRT-LLM 文档站为 latest，未固定 0.21.0 或 1.1.0 某一版本；Disaggregated Serving 与 Wide-EP 只在文档目录层确认存在，未读用法页细节。
+3. llama.cpp 的整数量化位宽列表未重读 README 全文核对，文中未列。
+4. 各引擎论文与文档报告的加速比有意不写（基线、硬件、工作负载无共同口径）。
+5. 全部时延为带宽下界或选择器上界，无实测 TPOT。
+
+### RES-0020
+
+1. 全部单价、电价、折旧年限、功耗、PUE、运维比例均为情景假设输入，无市场价格来源；替换任一输入须重算全部结论。
+2. 选择器吞吐与成本为带宽上界下的情景估计，KV 流量、算子与调度开销未计入，属乐观估计。
+3. 未计入多卡互联、存储、出口带宽、人力、机房、授权与冗余成本。
+4. H100 峰值取前置：RES-0006 的产品页口径（稠密值）；两卡租赁单价设为相同，仅用于演示排序逻辑。
+5. 工作量增长预期、SLA 罚则与残值回收未建模；只算单卡 Dense 同步解码。
+
+## 四、TCO 情景假设清单（RES-0020 案例一，全部为情景假设输入）
+
+- 工作负载：7B BF16、GQA KV、batch=16、序列 4096、SLO 50 ms（计算器与选择器输入）。
+- 每日 token 数：10,000,000（低量情景）；200,000,000（高量情景）。
+- 租赁单价：2.00 美元/GPU·小时（H100 与 A100 同价，仅用于演示排序逻辑）。
+- 采购价：30,000 美元/GPU。
+- 折旧：3 年直线折旧，即 36 个月。
+- 功耗：0.7 kW/GPU。
+- 电价：0.10 美元/kWh（敏感性：0.20 美元/kWh）。
+- PUE：1.5。
+- 运维附加：（折旧 + 电费）的 10%。
+- 可达带宽比例：0.7（选择器默认值，是假设不是实测）。
+
+## 五、每篇行数统计
+
+- docs/research/parallelism-communication.md（RES-0018）：83 行。
+- docs/research/inference-engines.md（RES-0019）：109 行。
+- docs/research/enterprise-selection-tco.md（RES-0020）：105 行。
+- 三篇均在 80–120 行范围内；标题、编号、状态行已逐篇核对；正文中无 RES-0011 至 RES-0017 编号残留（grep 核对无命中）。

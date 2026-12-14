@@ -1,0 +1,164 @@
+# MUSE-006-T5 产业商业与社区生态 lane 验证日志
+
+基线：bcbe883ea98b3ea1d8af50092480f669ad9ff50b（PR #13 固定提交）
+工作区：muse006-t5（detached HEAD）
+核对日期：2026-12-09
+执行人：Muse（T5 lane）
+
+## 1. 通读记录（先读后写）
+
+- docs/industry/index.md（IND-0001/0002/0003，SRC-0296–SRC-0300）
+- docs/industry/procurement.md（采购工作表，假设案例）
+- docs/solutions/index.md（SOL-0001/0002/0003，M3 候审）
+- docs/community/index.md（创新与社区中心）
+- .github/ISSUE_TEMPLATE/knowledge-gap.md（基础模板）
+- governance/project-completion.md（只读，未改；权重未批准，不倒算完成百分比）
+- AGENTS.md（仓库准则）、mkdocs.yml（仅读导航结构，未改）
+- sources/registry.json（301 条，仅读）、data/hardware.json（46 条）与
+  data/hardware/catalog.json（7 条，仅读，核对厂商产品编号）
+
+## 2. 原有算术复核（全部通过）
+
+用 Python 3 独立复算，2026-12-09：
+
+- SOL-0001 场景 A：57,344×4,096×16 = 3,758,096,384 B ≈ 3.758GB；
+  14 + 3.758 + 4 = 21.758GB ✓
+- SOL-0001 场景 B：KV 7.516GB，总计 25.516GB ✓
+- SOL-0001 场景 C（新增）：57,344×8,192×16 = 7,516,192,768 B ≈ 7.516GB，
+  总计 25.516GB ✓
+- SOL-0001 场景 D（新增）：57,344×32,768×16 = 30,064,771,072 B ≈ 30.065GB，
+  总计 48.065GB ✓
+- SOL-0002：KV = 2×80×8×128×2×4,096×16 = 21,474,836,480 B ≈ 21.475GB；
+  140 + 21.475 + 10 = 171.475GB ✓
+- SOL-0002 互联：400Gb/s = 50GB/s，8GB → 0.16 秒；200Gb/s = 25GB/s，
+  8GB → 0.32 秒 ✓
+- SOL-0003 教学场景：120,000 + 60,000 + 16,819.2 = 196,819.2 元；
+  196,819.2÷36 = 5,467.2 元/百万 Token ✓
+- SOL-0003 API 演示：360×2.00 + 36×10.00 = 1,080.00 美元/年；
+  360×0.10 + 36×0.50 = 54.00 美元/年 ✓
+- SOL-0003 租赁演示：4.59×26,280 = 120,625.20 美元；
+  6.88×26,280 = 180,806.40 美元；30% 利用率：36,187.56 / 54,241.92 美元 ✓
+- SOL-0001 月租：4.59×730 = 3,350.70 美元 ✓
+- SOL-0002 月租：8×4.59×730 = 26,805.60 美元 ✓
+- pricing.md 演示：8×4.59×100 = 3,672.00；55.04×100 = 5,504.00；
+  8×4.20×100 = 3,360.00；36×10.00 = 360.00 ✓
+- procurement.md 假设案例：12 < 10 + 3×1 = 13 ✓
+- IND-0002 能源算例（原文未动，复核）：61,320 / 79,716 kWh、63,772.8 元/年 ✓
+- 注：复核中发现 pricing.md 草稿一处表述错误（“730 天×24 小时×3 年”），
+  已修正为“365 天×3×24 小时 = 26,280 小时”；金额本身无误。
+
+## 3. 网上核验记录（2026-12-09）
+
+核验方式分两档，access 字段已如实注明：
+
+### direct-read（直读来源页全文）
+
+- Lambda 定价页 https://lambda.ai/pricing：HGX B200 7.69、HGX H100 4.59、
+  A100 80GB 3.19、A100 40GB 1.99、V100 0.79 美元/GPU 小时；
+  1-Click Clusters B200 16/64/256+ 卡 9.86/9.36/8.87。
+- OpenAI 定价页 https://developers.openai.com/api/docs/pricing：
+  gpt-6.2-sol 2.00/10.00、gpt-6.1-sol 2.00/10.00、gpt-6.2-astra 8.00/40.00、
+  gpt-6-astra 10.00/50.00、chat-latest 5.00/30.00 美元/百万 Token；
+  区域处理 +10%、私有推理 +40%。
+
+### search-corroborated（多家第三方核对记录互相印证，未直读厂商原文）
+
+- Anthropic Claude 四档价（Haiku 5.5 0.10/0.50、Sonnet 5.5 2.00/10.00、
+  Opus 5.5 4.00/20.00、Fable 5.2 8.00/40.00）：underclassic.com、
+  reflektlab.ai、tokenwise.me、brandmediaworks.com 四家同期核对一致
+  （2026-12-01 至 2026-12-08）。
+- Google Cloud TPU 四档价（v5e 1.20、v6e 2.70、v5p 4.20、Ironwood 12.00
+  美元/芯片小时）：physicalailab.io（2026-12-04）、leanopstech.com、
+  datacentercensus.com 三家同期核对一致。
+- AWS p5.48xlarge 55.04 美元/小时（us-east-1）：trucost.cloud、
+  spheron.network、dev.to、economize.cloud 四家同期核对一致
+  （2026-11-18 至 2026-12-07）；1 年期节省计划 34.6752 美元/小时。
+- DGX Spark 价格史：3,999（2025-10-15 上市）→ 4,699（2026-02-23 创始版
+  上调）→ 64GB OEM 4,999 起（2026-10-02 宣布、2026-10-23 起售）：
+  explainx.ai、layer3labs.io、aquanode.io、technologyhq.org、
+  futurumgroup.com、guru3d.com 六家报道一致；128GB 当前价 NVIDIA 未公布，
+  ServeTheHome 2026-10-03 报道约 6,950 美元（经第三方引用）。
+- TSMC N2 2025 年第四季度量产、GAA 结构、N2 相对 N3E 的性能口径：
+  36kr、financialcontent、notebookcheck、thecodew 多家报道一致；
+  2026 年资本开支存在 520–560 亿与 600–640 亿美元两个口径，已并列记录。
+- CoWoS 产能与 NVIDIA 占用：thecodew（五成以上）、36kr/sodex（七成以上）
+  口径不一，已并列记录；CoWoS 产能数字为第三方分析，未经 TSMC 确认。
+- HBM4：JEDEC JESD270-4（2025-04-16）标准参数；SK Hynix 2025-09 量产准备、
+  Samsung 2026-02-12 量产、Micron 2026 年已售罄；Q2 2026 收入份额
+  SK Hynix 50% / Samsung 33% / Micron 18%（Counterpoint）：
+  chipdecoder.com、siliconanalysts.com、blog.digitalelectronics.co.in
+  三家互相印证。
+- NVIDIA 驱动分支截止（R535 2026-06、R580 2028-06、R595 2027-03、
+  R620 2029-09）：pcnmobile.com（2026-08-18 核对）、eurokommerz.at
+  （2026-11-19，引用 NVIDIA 驱动表 2026-11-04 更新）两家一致。
+- NVIDIA AI Enterprise 生命周期状态定义与通知：docs.nvidia.com EOL 通知页
+  搜索摘要（未直接打开逐字核对，已在登记文件中注明）。
+- CUDA 13.5 / ROCm 10.2.0（2026-12-02）/ PyTorch 2.15 /
+  vLLM v0.34.0（2026-11-16）/ SGLang 1.0.0（2026-12-01/04）/
+  llama.cpp v1.0.0（2026-11-13）/ Ollama v0.40.19（2026-11-26）：
+  topnotchnote.com、temperature2.com、geek.college、axiomi.si、
+  agentpedia.codes 多家核查记录一致。
+
+### 无法验证（已写入文档未知项，未编造）
+
+- NVIDIA H100/B200 单卡官方标价；AMD MI300X/MI325X、Intel Gaudi 3、
+  华为昇腾单卡售价；代工报价、CoWoS 封装报价、HBM 合同价；
+  DGX Spark 128GB 当前实际成交价；任何渠道商口头报价。
+- TSMC 各节点实际良率与代工报价；CoWoS 精确客户分配。
+- MI350/MI355X/MI400 系列官方规格与售价；MI355X 的 MLPerf 原始结果。
+- Gaudi 3 之后的 Intel 加速器路线；Maia、MTIA v2 的规格与售价。
+- NIST SP 800-88 Rev. 2 与 WEEE 2012/19/EU 原文（仅见第三方摘要）。
+- llama.cpp 与 TensorRT-LLM 的许可；TensorRT-LLM 最新版本号。
+
+## 4. 改动文件清单
+
+新增（10 个文件，1,311 行）：
+- docs/industry/vendors.md（158 行）
+- docs/industry/supply-chain.md（123 行）
+- docs/industry/lifecycle.md（124 行）
+- docs/industry/software-ecosystem.md（122 行）
+- docs/industry/pricing.md（180 行）
+- docs/solutions/sol-0001-internal-qa.md（138 行）
+- docs/solutions/sol-0002-multi-device.md（133 行）
+- docs/solutions/sol-0003-build-vs-buy.md（151 行）
+- docs/community/contribution.md（94 行）
+- docs/community/correction.md（88 行）
+
+修改（5 个文件）：
+- docs/industry/index.md（新增研究文档导航节）
+- docs/industry/procurement.md（新增已核实价格引用方法与复核记录）
+- docs/solutions/index.md（改写为方案库总纲，三方案原文保留并加完整版链接）
+- docs/community/index.md（新增贡献与纠错流程链接）
+- .github/ISSUE_TEMPLATE/knowledge-gap.md（新增分级、建议修正、相关文件字段）
+
+证据（2 个文件）：
+- evidence-muse006-t5/sources-to-register.json（24 条新来源 + 13 条已登记来源说明）
+- evidence-muse006-t5/t5-verification.log（本文件）
+
+未碰：mkdocs.yml、README、sources/registry.json、docs/sources.md、
+docs/knowledge/index.md、docs/research/*、docs/academy/*、tools/*、
+governance/*、.github/workflows/* 及其他任何文件。
+
+## 5. 校验结果（2026-12-09，本地）
+
+- Python 测试：75/75 通过（Ran 75 tests，OK），与基线数量一致。
+- scripts/check_registry.py：PASS（301 source records，12 domains）。
+- scripts/check_consistency.py：PASS（registry、sources.md 与知识表一致，
+  301 sources，12 domains）。
+- mkdocs build --strict：通过，68 页（基线 58 页 + 本轮新增 10 页）；
+  构建后已删除本地 site/。
+- sources-to-register.json：JSON 合法；24 条新来源均含 URL、标题、学科；
+  license 一律 NOASSERTION / pending / link-only。
+
+## 6. 未闭合事项
+
+- 24 条新来源尚未登记进 registry（T1 lane 在同时改 registry 文件，
+  按任务要求由主整合统一登记；建议 id 为 T5-SRC-001 至 T5-SRC-024，
+  由父代理替换为正式 SRC 编号）。
+- 10 个新页面尚未加入 mkdocs.yml 导航（T5 无权改 mkdocs.yml；
+  导航条目清单见回执报告）。
+- 价格有效期以天计：本页价格核对日期为 2026-12-09，决策前须重核。
+- 文档中标注的第三方核对记录（如 T5-SRC-018 的 NVIDIA EOL 通知页、
+  NIST/WEEE 原文）未直读厂商原文，须后续直读复核。
+- 本轮未做真实浏览器交互验证（子代理无 live browser）；
+  未执行真实设备实验；未产生费用。

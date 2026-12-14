@@ -1,0 +1,8 @@
+/* Local self-study plan; no network or personal identity. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.HarLearning=api;})(globalThis,function(){
+"use strict";
+const ROUTES={L01:["K01","K03","K04","K08"],L02:["K03","K04","K05","K06","K07","K10"],L03:["K01","K08","K09","K10","K11"],L04:["K02","K03","K04","K05","K06","K09","K11"],L05:["K03","K06","K09","K12"],L06:["K01","K02","K03","K08","K09","K11"],L07:["K06","K10","K12"]};
+function valid(items,raw){const ids=new Set(items.map(x=>x.id)),out={};if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("学习记录格式错误");for(const [k,v] of Object.entries(raw)){if(!ids.has(k)||!["read","practiced"].includes(v))throw Error("未知知识点或状态");out[k]=v;}return out;}
+function plan(items,route,record){const progress=valid(items,record);if(!Object.hasOwn(ROUTES,route))throw Error("未知路线");const rows=items.filter(t=>ROUTES[route].includes(t.domain));return {rows:rows.map(t=>({...t,progress:progress[t.id]||"new",ready:t.prerequisites.every(id=>progress[id]==="practiced")})),total:rows.length,mapped:rows.filter(t=>t.reading).length,practiced:rows.filter(t=>progress[t.id]==="practiced").length,gaps:rows.filter(t=>!t.reading).length};}
+function update(items,record,id,status){const next=valid(items,record);const t=items.find(x=>x.id===id);if(!t||!t.reading)throw Error("未建设知识点不能记录为已学");if(status==="new")delete next[id];else{next[id]=status;valid(items,next);}return next;}
+return {ROUTES,valid,plan,update};});

@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),p=require("../../docs/tools/browser/planning.js");
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,[a,b]);
+const x={kw:10,util:.7,pue:1.3,hours:8760,rate:.8,capex:120000,fixed:20000,years:3,input:24000000,output:12000000,inRate:1,outRate:5,apiFixed:0};
+const w=p.power(x);near(w.itKwh,61320);near(w.facilityKwh,79716);near(w.electricity,63772.8);
+const t=p.tco(x);near(t.local,371318.4);near(t.api,252);near(t.localPerMillionOutput,371318.4/36);
+const r=p.transfer({gb:8,gbps:400,eff:.8});near(r.lineGBs,50);near(r.idealSeconds,.16);near(r.scenarioSeconds,.2);
+for(const v of [{pue:.8},{util:1.1},{hours:9000},{rate:-1},{kw:NaN},{kw:Infinity}])assert.throws(()=>p.power({...x,...v}));
+for(const v of [{output:0},{years:0},{inRate:-1},{capex:Infinity}])assert.throws(()=>p.tco({...x,...v}));
+for(const v of [{gb:-1},{gbps:0},{eff:0},{eff:1.1}])assert.throws(()=>p.transfer({gb:8,gbps:400,eff:.8,...v}));
+console.log("PASS: planning numeric and invalid-input cases");

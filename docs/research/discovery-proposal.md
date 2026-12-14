@@ -85,3 +85,12 @@
 | 厂商 sitemap / 大学 RSS | 0 |
 | 人工审核 | 每月约 1–2 小时（人力，非费用） |
 | 合计新增现金支出 | 0 |
+
+
+## 已实现的第一阶段（2026-12-09）
+`python scripts/discover_releases.py --live` 仅访问四个固定上游项目的公开 Releases API，每项目最多一次请求、最多三条候选、单次响应上限4MiB；去重、不保存正文、不下载资产、不写registry、不授予M2。403/429停止后续请求，错误保留。接口依据：https://docs.github.com/en/rest/releases/releases 。`discovery.yml` 只允许人工触发、公有仓库标准 runner，输出到日志，不上传收费存储产物；未开启定时运行，尚未在真实网络运行该新工作流。现有CI仅运行模拟测试。其余资料渠道仍待开发。
+
+## 第二阶段已实现（候审）
+新增 scripts/discover_research.py：arXiv 3类检索主题、HF 5个固定发布组织，每次仅一个匿名公开元数据请求，最多8条、2MiB，不下载论文/权重，不跟随重定向，不重试403/429，不读取任何凭证，不写 registry。用户应遵守 arXiv 跨客户端至少3秒间隔与单连接限制；候选工作流只允许手动选择一个渠道且串行执行，未启用定时。arXiv只保留标题、版本化摘要入口、更新时间；HF只保留模型ID、可用 revision 和访问状态，门控只发现元数据，不能绕过授权。已登记URL去重；同一模型不同revision需人工核对，不能自动合并。输出仅候选待审 JSON。已做模拟测试，未真实执行新的远程发现工作流。
+
+接口及政策入口（仅链接）：https://info.arxiv.org/help/api/user-manual.html 、https://info.arxiv.org/help/api/tou.html 、https://huggingface.co/docs/hub/api 、https://huggingface.co/docs/hub/rate-limits 。arXiv的描述性元数据许可不覆盖论文正文。OpenAlex、大学、厂商与标准组织渠道仍待核对接口政策及实际运行验证。

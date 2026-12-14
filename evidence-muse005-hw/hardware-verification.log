@@ -1,0 +1,82 @@
+# MUSE-005 任务一：硬件数据库大批量扩充 — 验证日志
+
+基线：b1e1a72（PR #10 头）。核对日期：2026-12-08。只写 data/hardware.json、data/catalog-index.json、evidence-muse005-hw/；未碰 registry、mkdocs、workflow、其他文件；未提交、未推送、未合并、未操作真实硬件。
+
+## 计数（最终）
+
+- data/hardware.json：21 → 46 条（新增 25 条，HW-0023..HW-0047）。
+- data/hardware/catalog.json：7 条，未动。
+- 全库身份：28 → 53 个；全库有效规格档案：26 + 24 = 50 个（见下文口径说明）。
+- data/catalog-index.json：28 → 53 条索引（新增 25 条，见 §4）。
+- scripts/check_catalogs.py：PASS（hardware 46 records；models 14 records；3 条模型与 PR #8 同版本警告为 MUSE-004 遗留，与本轮无关）。
+
+### “有效规格档案”口径
+
+新增 25 条中，24 条至少含一个数值规格（显存容量/带宽/算力/TDP 之一非 null）；第 25 条 HW-0042 AWS Graviton4 只有架构（Arm Neoverse V2，96 核）、内存类型 DDR5 等非数值证据，容量/带宽/算力/TDP 全为 null——不计入 24 个新增有效规格目标。现有 26 个有效规格 + 新增 24 个 = 50 个，目标达成（不含 Graviton4 仍达标；含 Graviton4 则为 51 个身份、50 个有效规格）。
+
+### 新增覆盖
+
+- 厂商：NVIDIA 7、Google 3、AWS 3、AMD 3、Intel 2、Apple 1、Fujitsu 1、Ampere 1、Meta 1、华为 1、摩尔线程 1、沐曦 1。
+- 类别：gpu 10、accelerator 8、cpu 5、soc 2。
+- 方向：全球 CPU（EPYC 9654、Xeon Max 9480、A64FX、AmpereOne、Graviton4）、GPU（H100 PCIe、L4、A10、RTX 6000 Ada、RTX A6000、A30、MI300A、MI100、Arc A770、MTT S2000）、NPU/定制加速器（TPU v4/v5p/v6e、Trainium2、Inferentia2、MTIA v2、Ascend 910、C500）、SoC（Jetson AGX Orin、M3 Max）、历史产品（MI100、A64FX、V100 世代对照：A10/A30/RTX A6000）。
+
+## 逐条记录与来源（新增 25 条）
+
+格式：ID 产品 — 已填关键规格 — 主要来源（厂商原始资料；版本号见记录内 sources 字段）。
+
+- HW-0023 H100 PCIe 80GB — FP16/BF16 756.5、FP8/INT8 1513（稠密，数据表稀疏值折半）、HBM2e 80GB/2000 GB/s/5120-bit、350W、2022-03。来源：NVIDIA H100 数据表 Feb23（Cisco 托管的逐字副本，因检索未返回 NVIDIA 自家托管副本；内容为 NVIDIA 文档本身，见缺口 §5）、NVIDIA Hopper 架构博客、NVIDIA 2022-03-22 新闻稿。带宽口径差异已在 notes 标注：数据表 2 TB/s vs 白皮书 v1.04 的 2039 GB/s，本记录取数据表 2000。
+- HW-0024 L4 — FP16/BF16 121、FP8/INT8 242.5（稠密）、GDDR6 24GB/300 GB/s、72W、2023-03。来源：NVIDIA L4 产品页、NVIDIA Ada 白皮书 v2.02、NVIDIA 2023-03-21 新闻稿。
+- HW-0025 A10 — FP16/BF16 125、INT8 250（稠密）、GDDR6 24GB/600 GB/s/384-bit、150W、2021-04。来源：NVIDIA A10 产品页与数据表、A10 产品简介、GA102 白皮书。组装方复核：A10 产品页已直接打开逐项核对，全部吻合。
+- HW-0026 RTX 6000 Ada — FP8 728.5（稠密，1457 稀疏折半）、GDDR6 48GB/960 GB/s/384-bit、300W、2022-09。来源：NVIDIA RTX 6000 Ada 数据表 Feb23、Ada 白皮书。FP16/BF16/INT8 数据表无分项值，记 null，未推导。
+- HW-0027 Jetson AGX Orin 64GB — INT8 137.5（稠密，275 稀疏折半）、LPDDR5 64GB 统一内存/204.8 GB/s/256-bit、60W（15–60W 上限）、2021-11。来源：NVIDIA Jetson AGX Orin 技术简介 v1.2、NVIDIA 开发者博客。notes 已说明 64GB 为整机共享统一内存。
+- HW-0028 RTX A6000 — FP16 154.85（稠密，309.7 稀疏折半）、GDDR6 48GB/768 GB/s/384-bit、300W、2020-10。来源：NVIDIA RTX A6000 数据表 MAY22、GA102 白皮书。
+- HW-0029 Apple M3 Max — 统一内存 128GB（最大值）/400 GB/s（顶配）、3nm、2023-10。来源：Apple 2023-10-30 新闻稿、Apple 支持页技术规格。算力/TDP/显存类型全 null（Apple 未公布）。
+- HW-0030 MI300A — FP16/BF16 980.6、FP8/INT8 1960（稠密）、HBM3 128GB/5300 GB/s/8192-bit、550W、2023-12-06。来源：AMD MI300A 产品页。组装方复核：AMD 官网页直读逐项吻合（含 TDP 550W | 760W Peak、24 核 Zen 4、228 CU、8×IF 128 GB/s）。
+- HW-0031 MI100 — FP16 184.6、BF16/INT8 92.3、HBM2 32GB/1200 GB/s/4096-bit、300W、2020-11-16。来源：AMD MI100 产品页。组装方复核：AMD 官网页直读逐项吻合（INT8 确为 92.3 TOPS，非 184.6）。
+- HW-0032 EPYC 9654 — DDR5 6144GB（6TB 最大值）、460.8 GB/s、360W、PCIe 5.0 x128、2022-11-10。来源：AMD EPYC 9654 产品页（明确写有 Per Socket Mem BW 460.8 GB/s，非推导值）、AMD 官方简报（6TB 上限）。组装方复核：AMD 官网页直读逐项吻合。
+- HW-0033 Xeon Max 9480 — DDR5 4096GB（4TB 最大值）、350W（Max 系列上限）、Intel 7（10nm ESF）、2023-01。来源：Intel ARK 对比页、Intel Max 系列技术概述、Intel 2023-01-10 新闻稿。带宽留空（见 §3 组装修正）。
+- HW-0034 Arc A770 16GB — 仅 16GB 与 2022-10 发布可核实；其余全 null。来源：Intel ARK 页标题、Intel 官方发售文。瘦记录：ARK 规格表为 JS 渲染，文本抓取只返回页头；GDDR6/560 GB/s/225W 等只见于媒体转载，按铁律未填。
+- HW-0035 A64FX — HBM2 32GiB（片上集成）/1024 GB/s、7nm、Armv8.2-A SVE、TofuD。来源：Fujitsu PRIMEHPC FX700/FX1000 产品目录。FP64 峰值 3.072 TFLOPS 只记在 notes（schema 无 FP64 字段）；TDP 与发布日期未载，记 null。
+- HW-0036 AmpereOne A192-32X — DDR5 4096GB（4TB 最大值）、192 核/3.2GHz、5nm、128×PCIe Gen5、2023-05。来源：AmpereOne 产品简介、Ampere 2023-05-18 新闻稿。带宽留空（见 §3 组装修正）。
+- HW-0037 Google TPU v5p — BF16/FP8 459、HBM 95GB/2765 GB/s、ICI。来源：Google Cloud TPU v5p 文档。组装方复核：官方页直读逐项吻合；INT8 官方未单列，记 null，未按 2×BF16 推导。
+- HW-0038 Google TPU v4 — BF16/INT8 275（官方原文同一数字）、HBM2 32GB/1200 GB/s、ICI。来源：Google Cloud TPU v4 文档。TDP 记 null（官方给的是实测功耗 90/170/192 W，不是 TDP）。
+- HW-0039 AWS Trainium2 — FP16/BF16 667、FP8 1299（稠密）、HBM 96GB/2900 GB/s、NeuronLink。来源：AWS Neuron 官方架构文档 v2.32.0、AWS Trainium 产品页。
+- HW-0040 AWS Inferentia2 — FP16/BF16/cFP8 190、INT8 380、HBM 32GB/820 GB/s、NeuronLink。来源：AWS 官方博客（Inferentia2 发布文）。
+- HW-0041 Meta MTIA v2 — 仅 TDP 90W、PCIe Gen5、LPDDR5 可核实；算力/容量/带宽/制程全 null。来源：Meta 官方博客（2024-04-10）。二手规格表（354 INT8 TOPS / 177 FP16 / 128GB / 204.8 GB/s / 5nm）未采用。
+- HW-0042 AWS Graviton4 — Arm Neoverse V2（96 核）、DDR5（类型），容量/带宽/算力/TDP 全 null。来源：AWS 官方博客（R8g 预览文）。不计入 24 个新增有效规格目标（见计数口径）。
+- HW-0043 Ascend 910 — FP16 256、INT8 512（稠密）、310W、2019-08。来源：华为新闻稿（MindSpore 官网转载页；huawei.com 原链接 2026-12-08 实测 404）。组装方复核：MindSpore 页文本经检索确认 FP16 256 / INT8 512 / 310W / 2019-08-23。内存/架构/制程华为官网无页面可证，记 null。
+- HW-0044 MTT S2000 — MUSA 1st Gen、32GB/256-bit、150W、PCIe Gen3 x16、2022-03。来源：mthreads.com 产品页、摩尔线程官方白皮书。组装方复核：官网产品页直读逐项吻合（4096 核、FP32 10.4 TFLOPS、32GB、256 位、150W、PCIe Gen3）。官网只给 FP32，compute 精度字段全 null。
+- HW-0045 MetaX C500 — 64GB、350W、MetaXLink。来源：metax-tech.com 产品页。算力/制程/架构/发布日期官网未披露，全 null。
+- HW-0046 Google TPU v6e — BF16 918、INT8 1836、HBM 32GB/1638 GB/s、ICI 800 GBps。来源：Google Cloud TPU v6e 文档（组装方直读）。发布日期/TDP/制程文档未载，记 null。
+- HW-0047 NVIDIA A30 — FP16/BF16 165、INT8 330（稠密）、HBM2 24GB/933 GB/s、165W、2021-04。来源：NVIDIA A30 数据表 APR21、A30 产品页（组装方直读）。
+
+## 跳过的产品（未入库，均只有存在性证据）
+
+- 寒武纪 MLU590：cambricon.com 官方新闻仅确认存在 + MLUarch05，无任何数字；二手口径严重冲突（FP16 256/345/512、显存 48/80/96/192GB），一律未用。
+- 天数智芯 天垓100：iluvatar.com 首页仅确认 2021-03 发布，无规格表；产品详情页（iluvatar.com/productDetails?fullCode=cpjs-yj-xlxl-tg100）本轮未打开核对，建议后续单独复核。二手 FP16 口径冲突（147 vs 128 TFLOPS），未用。
+- 燧原 邃思2.0：多轮检索未返回任何 enflame-tech.com 页面，官网无该产品规格页可查。
+- 百度昆仑芯 P800：site:kunlunxin.com 零结果；官网产品菜单仅列 1/2 代 K/R 系列卡，无 P800。
+
+## 组装修正（组装方在子代理交付基础上所做的改动）
+
+1. Xeon Max 9480 的 memory.bandwidth_gb_s 307.2 → null：该值为 8ch × DDR5-4800 × 8 B 的推导值，Intel 未明确给出；notes 已改写说明。另修正一条 ARK 对比页 URL 的重复拼接错误（去掉重复的 query 部分）。
+2. AmpereOne A192-32X 的 memory.bandwidth_gb_s 332.8 → null：同为推导值（8ch × DDR5-5200 × 8 B），Ampere 未明确给出；删除据此引用的路线图脚注来源条目；notes 已改写说明。
+3. 全部 6 条 C 批记录与 B2 批 A64FX/Arc A770 的空字符串字段（launch/architecture/interconnect 为 ""）统一规范为 null，与现有 schema 一致。
+4. H100 PCIe 记录中一条开发者博客 URL 去掉检索附带的 ?ref= 参数。
+5. 产品名保留各批交付原样（含厂商前缀，如 Google TPU v5p、AWS Trainium2、Apple M3 Max）；与现有 HW 记录不加前缀的风格不一致，但名称本身无歧义，去重校验以此为准。
+
+## catalog-index.json
+
+- 新增 25 条索引，id 与 data/hardware.json 一致，observations[{file: data/hardware.json, id}]，status: candidate。
+- scope 口径：gpu/accelerator → dedicated-per-accelerator；soc（Jetson、M3 Max）→ shared-system；cpu → device-or-board; verify variant。
+- source_ids 全部为空数组 []：本轮禁令不许碰 sources/registry.json，新增来源尚未登记 SRC 编号；待后续统一按原始来源 URL 去重并编号后回填。
+
+## 已知缺口与未决项
+
+1. H100 PCIe 的 Feb23 数据表引自 Cisco 托管的逐字副本（检索未返回 NVIDIA 自家托管副本）；建议后续找到 NVIDIA 托管副本后替换 URL，数字不变。
+2. A10、RTX 6000 Ada、M3 Max 的部分数值在核实当时因 429/浏览器服务异常，系以 nvidia.com / apple.com 检索结果正文核对；A10 已由组装方直接打开产品页复核通过，其余两款建议后续直读复核。
+3. Arc A770 为瘦记录（仅 16GB + 发布日期），建议用 live browser 对 Intel ARK 复核后再用于决策。
+4. 天垓100 官网产品详情页未打开；MLU590、邃思2.0、P800 的缺口在厂商披露本身，除非厂商后续公开数据表，否则无法入库。
+5. MTIA v2、Graviton4、C500、910B/BR100（既有）等稀疏记录：算力或容量缺失是厂商未披露所致，非核实疏漏。
+6. 910B 与 910 已区分（910B 在 HW-0017，910 在 HW-0043）；H100 PCIe 与 H100 SXM 已区分；MI300A 与 MI300X 已区分。
+7. EPYC 9654 的 460.8 GB/s 是 AMD 产品页明确写出的数字（Per Socket Mem BW），不是推导值，与 Xeon Max 9480 / AmpereOne 被置 null 的两项有本质区别。

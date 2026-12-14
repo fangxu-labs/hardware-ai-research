@@ -1,0 +1,134 @@
+MUSE-005 Task 2 模型数据库核对日志
+核对日期：2026-12-08；基线：b1e1a72（PR #10 头）；工作目录：muse005-md
+方法：5 路并行核对（Qwen / Llama / DeepSeek-Kimi-GLM / Mistral-Gemma-Phi / 冻结 11 条），每条逐个查 HF 官方 config.json 与 safetensors 参数计数；KV 用本仓库 tools/capacity.py 计算；组装时由父代理独立复核。
+
+== 1. 组装结果 ==
+data/models.json：30 条（原 14 条 + 新增 16 条）；ID MDL-0001–MDL-0030 唯一；名称 30/30 唯一；与 data/models/catalog.json 的 3 条同版本无新增重复。
+结构：Dense 18、MoE 12；注意力：GQA 19、MLA 6、MHA 1、MQA 1、null 3。
+组织：Meta 8、Qwen 6、DeepSeek 5、Mistral AI 4、Google 2、OpenAI 1、TII 1、Moonshot AI 1、Zhipu AI 1、Microsoft 1。
+类别：代码（Qwen2.5-Coder-32B）、推理（DeepSeek-R1、DeepSeek-V3.2）、多模态（Qwen2.5-VL-72B、Llama-3.2-11B-Vision、Gemma-3-27b-it）、端侧（Llama-3.2-1B/3B、Phi-4）。
+null 字段：MDL-0014 context_tokens；MDL-0021/MDL-0022 各 8 个（含 KV、paper_url）；MDL-0027 9 个（含 vocab_size、KV、paper_url）；MDL-0028 paper_url。
+
+== 2. 新增 16 条逐条核对 ==
+MDL-0015 Qwen3-8B | dense | gqa | L=36 h=4096 q/kv=32/8 hd=128 | ctx=40960 | total=8.19B active=8.19B | bf16 | KV=147456 | lic=Apache-2.0
+  config_commit: b968826d9c46dd6066d109eabc6255188de91218
+  checkpoint: metadata.total_size=16381470720; tree sibling sum=16381516776 (5 files); NOT equal, diff=46056
+MDL-0016 Qwen2.5-Coder-32B-Instruct | dense | gqa | L=64 h=5120 q/kv=40/8 hd=128 | ctx=32768 | total=32.76B active=32.76B | bf16 | KV=262144 | lic=Apache-2.0
+  config_commit: 381fc969f78efac66bc87ff7ddeadb7e73c218a7
+  checkpoint: metadata.total_size=65527752704; tree sibling sum=65527841688 (14 files); NOT equal, diff=88984
+MDL-0017 Qwen2.5-VL-72B-Instruct | dense | gqa | L=80 h=8192 q/kv=64/8 hd=128 | ctx=128000 | total=73.41B active=73.41B | bf16 | KV=327680 | lic=other (Qwen License)
+  config_commit: 89c86200743eec961a297729e7990e8f2ddbc4c5
+  checkpoint: metadata.total_size=146821554688; tree sibling sum=146821709104 (38 files); NOT equal, diff=154416
+MDL-0018 Llama-3.2-1B-Instruct | dense | gqa | L=16 h=2048 q/kv=32/8 hd=64 | ctx=131072 | total=1.24B active=1.24B | bf16 | KV=32768 | lic=llama3.2 (Llama 3.2 Community License)
+  config_commit: —(401 门控，见 notes)
+  checkpoint: HF tree API: 1 *.safetensors file (model.safetensors), size 2471645608 bytes; no model.safetensors.index.json exists (single shard); index metadata.total_size n/a
+MDL-0019 Llama-3.2-3B-Instruct | dense | gqa | L=28 h=3072 q/kv=24/8 hd=128 | ctx=131072 | total=3.21B active=3.21B | bf16 | KV=114688 | lic=llama3.2 (Llama 3.2 Community License)
+  config_commit: —(401 门控，见 notes)
+  checkpoint: HF tree API: 2 *.safetensors files, sum 6425529048 bytes; model.safetensors.index.json exists (blob oid d3a1f0f5f401eeadca0c7a6786bd9e877fd42e58, 20919 bytes) but its content (metadata.total_size) is 
+MDL-0020 Llama-3.2-11B-Vision-Instruct | dense | gqa | L=32 h=4096 q/kv=32/8 hd=128 | ctx=131072 | total=10.67B active=10.67B | bf16 | KV=131072 | lic=llama3.2 (Llama 3.2 Community License)
+  config_commit: —(401 门控，见 notes)
+  checkpoint: HF tree API: 5 *.safetensors files, sum 21340560870 bytes; model.safetensors.index.json exists (blob oid adfa5e5fd1c314111f803994e18cc2045430433e, 89446 bytes) but its content (metadata.total_size) is
+MDL-0021 Llama-4-Scout-17B-16E-Instruct | moe | None | L=None h=None q/kv=None/None hd=None | ctx=10485760 | total=108.64B active=17.0B | bf16 | KV=None | lic=llama4 (Llama 4 Community License)
+  config_commit: —(401 门控，见 notes)
+  checkpoint: HF tree API: 50 *.safetensors files, sum 217283738720 bytes; model.safetensors.index.json exists (blob oid a301ade1b23808f6314590333804ecf1b66e52e3, 112288 bytes) but its content (metadata.total_size)
+MDL-0022 Llama-4-Maverick-17B-128E-Instruct | moe | None | L=None h=None q/kv=None/None hd=None | ctx=1048576 | total=401.58B active=17.0B | bf16 | KV=None | lic=llama4 (Llama 4 Community License)
+  config_commit: —(401 门控，见 notes)
+  checkpoint: HF tree API: 55 *.safetensors files, sum 803167703320 bytes; model.safetensors.index.json exists (blob oid 9eabeaaf81ec78aa94df9ae6086580ebcc00e014, 103759 bytes) but its content (metadata.total_size)
+MDL-0023 DeepSeek-V3.1 | moe | mla | L=61 h=7168 q/kv=128/128 hd=128 | ctx=163840 | total=684.49B active=37.0B | fp8 (F8_E4M3; 3.92B BF16 + 15k F32 params) | KV=70272 | lic=MIT
+  config_commit: c0781d039fb7a1ba2abc4add0bdc293e92d2b8db
+  checkpoint: metadata.total_size=1369062772000; siblings_sum=688586727753; equal=false
+MDL-0024 DeepSeek-V3.2 | moe | mla | L=61 h=7168 q/kv=128/128 hd=128 | ctx=163840 | total=685.36B active=37.0B | fp8 (F8_E4M3; 3.95B BF16 + 1.08M F32 params) | KV=70272 | lic=MIT
+  config_commit: a7e62ac04ecb2c0a54d736dc46601c5606cf10a6
+  checkpoint: metadata.total_size=1370793842752; siblings_sum=689483049129; equal=false
+MDL-0025 Kimi-K2-Instruct | moe | mla | L=61 h=7168 q/kv=64/64 hd=128 | ctx=131072 | total=1026.41B active=32.0B | fp8 (F8_E4M3; 2.51B BF16 + 23k F32 params) | KV=70272 | lic=other (Modified MIT License)
+  config_commit: fd1984e2b7a3350dbf7305fe73a4ede25c14de50
+  checkpoint: metadata.total_size=1029173256720; siblings_sum=1029190981272; equal=false
+MDL-0026 GLM-4.5 | moe | gqa | L=92 h=5120 q/kv=96/8 hd=128 | ctx=131072 | total=358.34B active=32.0B | bf16 | KV=376832 | lic=MIT
+  config_commit: cbb2c7cfb52fa128a9660cb1a7a78e017899e115
+  checkpoint: metadata.total_size=358337791296; siblings_sum=716681196672; equal=false
+MDL-0027 Mistral-Large-Instruct-2407 | dense | None | L=None h=None q/kv=None/None hd=None | ctx=131072 | total=122.61B active=122.61B | bf16 | KV=None | lic=mrl (Mistral Research License)
+  config_commit: a286006d554cb37a61d13c7ae61bc90cc1d372fc
+  checkpoint: tree .safetensors sum=490440459448 (102 files: 51 consolidated-* =245220225672 + 51 model-* =245220233776); model.safetensors.index.json metadata.total_size unverifiable (HTTP 401)
+MDL-0028 Mixtral-8x22B-Instruct-v0.1 | moe | gqa | L=56 h=6144 q/kv=48/8 hd=128 | ctx=65536 | total=140.63B active=39.0B | bf16 | KV=229376 | lic=Apache-2.0
+  config_commit: cc88a6cc19fbd17d9f1c0ee0b0d70a748dce698d
+  checkpoint: metadata.total_size=281260142592; tree .safetensors sum=281260367720 (59 files); NOT equal, diff=225128
+MDL-0029 Gemma-3-27b-it | dense | gqa | L=62 h=5376 q/kv=32/16 hd=128 | ctx=131072 | total=27.43B active=27.43B | bf16 | KV=507904 | lic=gemma (Gemma License)
+  config_commit: 005ad3404e59d6023443cb575daa05336842228a
+  checkpoint: tree .safetensors sum=54864980440 (12 files); model.safetensors.index.json metadata.total_size unverifiable (HTTP 401)
+MDL-0030 Phi-4 | dense | gqa | L=40 h=5120 q/kv=40/10 hd=128 | ctx=16384 | total=14.66B active=14.66B | bf16 | KV=204800 | lic=MIT
+  config_commit: 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+  checkpoint: metadata.total_size=29319014400; tree .safetensors sum=29319042992 (6 files); NOT equal, diff=28592
+
+== 3. 冻结 11 条逐条核对 ==
+MDL-0003 Qwen3-32B | config_commit: 9216db5781bf21249d130ec9da846c4624c16137
+  checkpoint: metadata.total_size=65524246528
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=65524328560；match=false
+  safetensors_sibling_sizes_tree: 9216db5781bf21249d130ec9da846c4624c16137
+MDL-0004 Llama-3.1-8B-Instruct | config_commit: 0e9e39f249a16976918f6564b8830bc894c89659
+  checkpoint: 未核实（401 门控）
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=16060556376；match=unknown（index 401 未核实，无法比对）
+  safetensors_sibling_sizes_tree: 0e9e39f249a16976918f6564b8830bc894c89659
+MDL-0005 Llama-3.3-70B-Instruct | config_commit: 6f6073b423013f6a7d4d9f39144961bfbfbc386b
+  checkpoint: 未核实（401 门控）
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=141107497872；match=unknown（index 401 未核实，无法比对）
+  safetensors_sibling_sizes_tree: 6f6073b423013f6a7d4d9f39144961bfbfbc386b
+MDL-0007 DeepSeek-V3 | config_commit: e815299b0bcbac849fa540c768ef21845365c9eb
+  checkpoint: metadata.total_size=1369062772000
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=688586727753；match=false
+  safetensors_sibling_sizes_tree: e815299b0bcbac849fa540c768ef21845365c9eb
+MDL-0008 DeepSeek-R1 | config_commit: 56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad
+  checkpoint: metadata.total_size=1369062772000
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=688586727753；match=false
+  safetensors_sibling_sizes_tree: 56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad
+MDL-0009 Mistral-7B-Instruct-v0.3 | config_commit: c170c708c41dac9275d15a8fff4eca08d52bab71
+  checkpoint: metadata.total_size=14496047104
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=14496080928；match=false（仅计 index 引用的 3 个分片；consolidated.safetensors 单文件副本 14496078512 B 未计入）
+  safetensors_sibling_sizes_tree: c170c708c41dac9275d15a8fff4eca08d52bab71
+MDL-0010 Mixtral-8x7B-Instruct-v0.1 | config_commit: 602298b38fe326f77cfaa480a57cd0494aaf3bfb
+  checkpoint: metadata.total_size=93405585408
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=93405713504；match=false
+  safetensors_sibling_sizes_tree: 602298b38fe326f77cfaa480a57cd0494aaf3bfb
+MDL-0011 Gemma-2-9b-it | config_commit: 11c9b309abf73637e4b6f9a3fa1e92e615547819
+  checkpoint: 未核实（401 门控）
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=18483466448；match=unknown（index 401 未核实，无法比对）
+  safetensors_sibling_sizes_tree: 11c9b309abf73637e4b6f9a3fa1e92e615547819
+MDL-0012 gpt-oss-120b | config_commit: b5c939de8f754692c1647ca79fbf85e8c1e70f8a
+  checkpoint: metadata.total_size=65248815744
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=65248893184；match=false（仅计 index 引用的根目录 15 个分片；original/ 7 个文件共 65248869800 B 未计入）
+  safetensors_sibling_sizes_tree: b5c939de8f754692c1647ca79fbf85e8c1e70f8a
+MDL-0013 OPT-6.7b | config_commit: a45aa65bbeb77c1558bc99bedc6779195462dab0
+  checkpoint: 无 index（HTTP 404）；无 model.safetensors；权重文件 pytorch_model-00001-of-00002.bin 9960750957 B + pytorch_model-00002-of-00002.bin 3356360185 B = 13317111142 B（FP16，/2 = 6658555571 参数）
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=0；match=unknown（无 index 可比对；无 safetensors 分布，权重为 2 个 .bin 文件，共 13317111142 B）
+  safetensors_sibling_sizes_tree: a45aa65bbeb77c1558bc99bedc6779195462dab0
+MDL-0014 Falcon-7B-Instruct | config_commit: 8782b5c5d8c9290412416618f36a133653e85285
+  checkpoint: metadata.total_size=14434379520
+  checkpoint_bytes_sibling_sum: sum_safetensors_sibling_bytes=14434402976；match=false
+  safetensors_sibling_sizes_tree: 8782b5c5d8c9290412416618f36a133653e85285
+冻结比对：11 条除 sources（+4 或 +5 条）与 notes（追加冻结说明段）外，其余 21 个字段逐值未动，已逐条比对通过。
+
+== 4. 父代理独立复核（组装后） ==
+- JSON 可解析；30 条；ID 与名称唯一；与已有 14 条无重名。
+- KV 重算：用 tools/capacity.py 的 kv_bytes_per_token 对全部 27 条非空值逐条重算，27/27 一致，0 不一致；3 条 null（Llama-4 ×2、Mistral-Large）跳过。
+- 抽查：Qwen3-8B config（36 层/4096/32/8/151936/40960）与 revision sha b968826d…逐项一致；Mixtral-8x22B config（56 层/6144/48/8/32768/65536）与 revision sha cc88a6cc…逐项一致；Kimi-K2 config（61 层/7168/64/64/kv_lora_rank 512）与 GLM-4.5 config（92 层/5120/96/8）逐项一致；Kimi/GLM 参数总数为 HF API 分 dtype 计数之和（API total 字段为 null），已独立求和复核。
+- scripts/check_catalogs.py：PASS（hardware 21 条；models 30 条；top-level nulls 48；3 条与 PR #8 同版本警告，预期内）。
+- Python 测试：72/72 通过（/tmp/har-venv3 venv；系统 Python 下 1 个失败为 mkdocs 模块未安装的环境问题，stash 后复现，与本次改动无关）。
+- check_registry.py：PASS（126 条、12 学科）；check_consistency.py：PASS；mkdocs build --strict：通过（34 页）。
+
+== 5. 未解决项 ==
+1. Llama-4-Scout/Maverick 架构字段为空（layers/hidden/heads/KV 等 8 个 null）：llama-models 仓库 arch_args 为空，无 Meta 论文，HF config 401；需有授权的 HF config 拉取补齐。
+2. Mistral-Large-Instruct-2407 架构字段为空（9 个 null）：config/index 401；同上。另该仓库双布局重复存放权重（102 文件，490,440,459,448 B）。
+3. Qwen3-235B-A22B-Instruct 未收录：仓库 gated，config/API/revision/index 三次尝试全部 HTTP 401；候选替代 Qwen3-235B-A22B-Instruct-2507（94 层、128 专家、HF 总数 235.09B、Apache-2.0）待定夺。
+4. DeepSeek index metadata.total_size 异常：FP8 模型（V3/R1/V3.1/V3.2、Kimi-K2）的 index 值约为实际文件字节的 2 倍（≈总参数×2 字节）；GLM-4.5 的 index 值恰等于参数数本身（358,337,791,296），属错填。分片求和为准，两数均已双记，成因 unknown。
+5. DeepSeek-V3/R1/V3.1 总数口径：论文 671B vs HF 684.49B（MUSE-004 遗留）；V3.2 论文 671B vs HF 685.36B。
+6. DeepSeek-V3.2 激活 37.0B 为谱系推导值（MoE 配置与 V3.1 相同），非论文直接陈述，已标注。
+7. Gemma-2 论文总数与 HF 计数差 458,752（遗留）；Gemma-3 论文表 1 合计 27,433M 与 HF 计数 27,432,406,640 差 593,360。
+8. Llama-3.2-11B-Vision 视觉编码器参数数无法核实；卡片 11B (10.6) 与 HF 计数 10.67B 出入已并列记录。
+9. 3 条门控 index total_size 未核实（Llama-3.1-8B、Llama-3.3-70B、Gemma-2-9b-it，401）；OPT-6.7b 无 safetensors（2 个 .bin，共 13,317,111,142 B）；Falcon-7B 有 index 与 2 分片（非单文件）。
+10. Llama×2 tie 状态 unknown；OPT tie unknown；Falcon tie unknown + context null（遗留）；DeepSeek-R1 激活 37B 为继承值（遗留）。
+11. Qwen2.5-VL-72B context 取 config 值 128000，README 称按 32768 设定、超长用 YaRN 外推，两种说法均已记录。
+12. Llama-4 上下文 10,485,760 / 1,048,576 为按项目惯例对模型卡 "10M"/"1M" 的换算假设，已标注。
+
+== 6. 过程备注 ==
+- /tmp（512MB tmpfs）任务中途写满；各路原始抓取改存 ~/workspace/.muse005-md-scratch/raw/，未动他人文件；输出 JSON/日志仍在 /tmp/muse005-md/。
+- HF API 的 siblings 字段不含文件大小，分片字节和均取自同一 HF API 的 tree 端点；HF API safetensors.parameters.total 在部分新仓库上返回 null，取分 dtype 计数之和。
+- license 字符串沿用既有 tag 式格式（如 "llama3.2 (Llama 3.2 Community License)"、"gemma (Gemma License)"、"other (Qwen License)"），与 MDL-0004/0005/0011 一致，无需归一化。

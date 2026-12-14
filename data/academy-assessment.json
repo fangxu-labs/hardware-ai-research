@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "status": "candidate; not certification",
+  "tracks": [
+    {
+      "id": "L01",
+      "project": "模型容量账",
+      "rubric": [
+        {
+          "name": "概念",
+          "weight": 30,
+          "criterion": "解释权重、KV与运行时分别是什么"
+        },
+        {
+          "name": "计算",
+          "weight": 40,
+          "criterion": "使用一致字节单位独立复算容量账"
+        },
+        {
+          "name": "边界",
+          "weight": 20,
+          "criterion": "明确名义容量不等于兼容性"
+        },
+        {
+          "name": "证据",
+          "weight": 10,
+          "criterion": "提供输入、版本、算式与未知项"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L01-T1",
+          "prompt": "模型权重相同，延长上下文首先直接增加哪类资源？",
+          "options": [
+            "KV缓存（若保留历史状态）",
+            "模型参数数量",
+            "网卡端口数量"
+          ],
+          "answer": 0,
+          "explanation": "权重参数不因输入长度而改变。",
+          "reading": "research/model-fit-baseline.md"
+        },
+        {
+          "id": "L01-T2",
+          "prompt": "24GB标称容量大于20GB估算，能否承诺部署？",
+          "options": [
+            "可以直接承诺",
+            "不能，须核对实际可用容量与运行时兼容",
+            "必然无法运行"
+          ],
+          "answer": 1,
+          "explanation": "容量只是必要条件。",
+          "reading": "research/software-compatibility.md"
+        },
+        {
+          "id": "L01-T3",
+          "prompt": "GB与GiB的关系？",
+          "options": [
+            "始终相等",
+            "GB按2的幂计",
+            "分别按10的9次方与2的30次方字节计"
+          ],
+          "answer": 2,
+          "explanation": "容量计算须保持单位一致。",
+          "reading": "research/memory-technologies.md"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "project": "故障定位",
+      "rubric": [
+        {
+          "name": "诊断",
+          "weight": 35,
+          "criterion": "分别定位cgroup与GPU OOM并核对时间线"
+        },
+        {
+          "name": "变更与回退",
+          "weight": 30,
+          "criterion": "提供最小变更、预检及回滚条件"
+        },
+        {
+          "name": "观测",
+          "weight": 20,
+          "criterion": "覆盖请求、内存峰值及失败日志"
+        },
+        {
+          "name": "证据",
+          "weight": 15,
+          "criterion": "保存版本和可复查日志"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L02-T1",
+          "prompt": "容器OOM与GPU OOM同时出现，首要做法？",
+          "options": [
+            "关闭所有限制",
+            "分开核对主机内存限额与GPU分配证据",
+            "仅重装驱动"
+          ],
+          "answer": 1,
+          "explanation": "先区分故障层次。",
+          "reading": "research/container-resource-governance.md"
+        },
+        {
+          "id": "L02-T2",
+          "prompt": "TTFT升高但TPOT不变，如何处理？",
+          "options": [
+            "核对排队及prefill而非直接归因GPU",
+            "断言显存不足",
+            "仅更换网卡"
+          ],
+          "answer": 0,
+          "explanation": "指标反映不同阶段。",
+          "reading": "research/prefill-decode-batching.md"
+        },
+        {
+          "id": "L02-T3",
+          "prompt": "生产故障中日志和旧配置应怎样处理？",
+          "options": [
+            "直接清空",
+            "只保留截图",
+            "保留原始证据并准备回滚"
+          ],
+          "answer": 2,
+          "explanation": "保证可追溯及可恢复。",
+          "reading": "research/storage-observability.md"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "project": "RAG与模型验证",
+      "rubric": [
+        {
+          "name": "公式",
+          "weight": 25,
+          "criterion": "独立推导Recall和Precision"
+        },
+        {
+          "name": "评估实现",
+          "weight": 35,
+          "criterion": "提交合成评估器输出及复现步骤"
+        },
+        {
+          "name": "安全",
+          "weight": 25,
+          "criterion": "对越权命中判硬失败"
+        },
+        {
+          "name": "证据",
+          "weight": 15,
+          "criterion": "记录模型、索引、样例版本"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L03-T1",
+          "prompt": "MoE激活参数可否直接作为全部权重内存？",
+          "options": [
+            "不可，须核对全部权重和分布",
+            "可以",
+            "只取专家数"
+          ],
+          "answer": 0,
+          "explanation": "激活计算量与存储容量不同。",
+          "reading": "research/dense-vs-moe.md"
+        },
+        {
+          "id": "L03-T2",
+          "prompt": "RAG引用存在是否证明回答正确？",
+          "options": [
+            "是",
+            "否，还须核对支持关系和权限",
+            "只要引用超过三个就正确"
+          ],
+          "answer": 1,
+          "explanation": "引用是证据入口而非正确性证明。",
+          "reading": "research/rag-evaluation.md"
+        },
+        {
+          "id": "L03-T3",
+          "prompt": "量化收益评估应同时核对什么？",
+          "options": [
+            "仅文件大小",
+            "仅理论TOPS",
+            "质量、运行时支持、资源与实际性能"
+          ],
+          "answer": 2,
+          "explanation": "量化存在精度和工程权衡。",
+          "reading": "research/software-compatibility.md"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "project": "集群BOM与故障域",
+      "rubric": [
+        {
+          "name": "容量",
+          "weight": 25,
+          "criterion": "分别列单节点与聚合容量及余量"
+        },
+        {
+          "name": "网络",
+          "weight": 30,
+          "criterion": "核对实际协商速率、拓扑与通信假设"
+        },
+        {
+          "name": "故障域",
+          "weight": 25,
+          "criterion": "识别单点故障及失效影响"
+        },
+        {
+          "name": "证据",
+          "weight": 20,
+          "criterion": "给出BOM、原始规格和验证项"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L04-T1",
+          "prompt": "400G交换机连接200G网卡，能否宣称单节点400G？",
+          "options": [
+            "可以",
+            "不能，须看实际端口协商和链路",
+            "只取交换机总带宽"
+          ],
+          "answer": 1,
+          "explanation": "端到端速率受各组件约束。",
+          "reading": "research/network-transport.md"
+        },
+        {
+          "id": "L04-T2",
+          "prompt": "Roofline上界能否当作实测吞吐？",
+          "options": [
+            "不能，属于模型上界",
+            "可以",
+            "只要带宽来源官方就可以"
+          ],
+          "answer": 0,
+          "explanation": "理论上限不能替代实验。",
+          "reading": "research/roofline.md"
+        },
+        {
+          "id": "L04-T3",
+          "prompt": "多节点内存加总意味着什么？",
+          "options": [
+            "单进程必可直接寻址",
+            "不需要通信",
+            "只是聚合预算，须验证分片及通信"
+          ],
+          "answer": 2,
+          "explanation": "容量聚合并非共享显存。",
+          "reading": "research/interconnects.md"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "project": "统一成本与验收",
+      "rubric": [
+        {
+          "name": "需求",
+          "weight": 25,
+          "criterion": "明确并发、负载、质量、SLO及约束"
+        },
+        {
+          "name": "预算",
+          "weight": 25,
+          "criterion": "统一TCO边界并列关键敏感因素"
+        },
+        {
+          "name": "验收",
+          "weight": 30,
+          "criterion": "明确PoC验收、失败与退出条件"
+        },
+        {
+          "name": "证据",
+          "weight": 20,
+          "criterion": "固定来源、许可、规格及报价假设"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L05-T1",
+          "prompt": "厂商峰值算力能否直接换算客户并发？",
+          "options": [
+            "不能，需实际负载验证",
+            "可以",
+            "用峰值除参数数即可"
+          ],
+          "answer": 0,
+          "explanation": "业务吞吐受多因素制约。",
+          "reading": "research/enterprise-selection-tco.md"
+        },
+        {
+          "id": "L05-T2",
+          "prompt": "采购比较中两方案SLO不同，应如何做？",
+          "options": [
+            "只比采购价",
+            "先统一验收口径或明确不可比",
+            "只看品牌"
+          ],
+          "answer": 1,
+          "explanation": "异质交付不能直接按成本排序。",
+          "reading": "industry/procurement.md"
+        },
+        {
+          "id": "L05-T3",
+          "prompt": "无法核实商业许可时应怎样报价？",
+          "options": [
+            "默认可商用",
+            "不提许可",
+            "标明待核验，不承诺未证实权利"
+          ],
+          "answer": 2,
+          "explanation": "许可需按具体版本及条款确认。",
+          "reading": "industry/software-ecosystem.md"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "project": "外部基准与实验设计",
+      "rubric": [
+        {
+          "name": "方法",
+          "weight": 30,
+          "criterion": "定义可证伪假设、对照变量及质量门"
+        },
+        {
+          "name": "复算",
+          "weight": 25,
+          "criterion": "复算同协议公开结果比值并解释边界"
+        },
+        {
+          "name": "复现与统计",
+          "weight": 30,
+          "criterion": "设计重复、误差、负结果及复现步骤"
+        },
+        {
+          "name": "证据",
+          "weight": 15,
+          "criterion": "固定报告、原始证据和版本"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L06-T1",
+          "prompt": "Server与Offline结果可否直接计算提速比？",
+          "options": [
+            "可以",
+            "不可以，场景协议不同",
+            "只要单位一致即可"
+          ],
+          "answer": 1,
+          "explanation": "须同一测试场景。",
+          "reading": "research/performance-database.md"
+        },
+        {
+          "id": "L06-T2",
+          "prompt": "发现异常样本后应如何处理？",
+          "options": [
+            "保留原数据并按预定规则解释和重跑",
+            "直接删除",
+            "替换成均值"
+          ],
+          "answer": 0,
+          "explanation": "防止事后选择性报告。",
+          "reading": "research/experiment-standards.md"
+        },
+        {
+          "id": "L06-T3",
+          "prompt": "TDP是否等同测试中的实测功耗？",
+          "options": [
+            "是",
+            "只要满载就等同",
+            "否，须有边界明确的计量数据"
+          ],
+          "answer": 2,
+          "explanation": "设计指标不能替代计量。",
+          "reading": "research/reproducibility-guide.md"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "project": "项目投资门",
+      "rubric": [
+        {
+          "name": "业务",
+          "weight": 25,
+          "criterion": "定义可量化业务收益和责任人"
+        },
+        {
+          "name": "成本",
+          "weight": 25,
+          "criterion": "复算成本收益并写出假设敏感性"
+        },
+        {
+          "name": "风险与决策",
+          "weight": 35,
+          "criterion": "权限失败时停止并定义阶段审批门"
+        },
+        {
+          "name": "证据",
+          "weight": 15,
+          "criterion": "给出来源、决策记录与退出条件"
+        }
+      ],
+      "questions": [
+        {
+          "id": "L07-T1",
+          "prompt": "ROI为正但权限门禁失败应如何决策？",
+          "options": [
+            "不能直接上线，先关闭风险",
+            "按ROI直接上线",
+            "忽略失败"
+          ],
+          "answer": 0,
+          "explanation": "财务收益不能覆盖权限失败。",
+          "reading": "research/ai-safety.md"
+        },
+        {
+          "id": "L07-T2",
+          "prompt": "容量满足是否等于项目产生收益？",
+          "options": [
+            "等于",
+            "不等于，须验证业务流程与实际收益",
+            "只要设备先进就等于"
+          ],
+          "answer": 1,
+          "explanation": "容量与价值是不同指标。",
+          "reading": "research/enterprise-selection-tco.md"
+        },
+        {
+          "id": "L07-T3",
+          "prompt": "试点结束后最有价值的证据是什么？",
+          "options": [
+            "演示截图",
+            "设备采购总价",
+            "与基线对照的业务指标、成本及风险记录"
+          ],
+          "answer": 2,
+          "explanation": "以可审计结果决定是否扩展。",
+          "reading": "industry/professional-services.md"
+        }
+      ]
+    }
+  ]
+}

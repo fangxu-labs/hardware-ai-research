@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "scenario": "synthetic",
+  "as_of": "2026-12-10",
+  "currency": "CNY",
+  "tax_basis": "tax-inclusive",
+  "budget_minor": null,
+  "min_link_gbps": 400,
+  "min_surviving_links": 1,
+  "nodes": [
+    {
+      "id": "node-1",
+      "server_id": "INF-0008",
+      "server_sku": null,
+      "adapter_id": "INF-0007",
+      "adapter_sku": null,
+      "adapter_count": 1
+    },
+    {
+      "id": "node-2",
+      "server_id": "INF-0008",
+      "server_sku": null,
+      "adapter_id": "INF-0007",
+      "adapter_sku": null,
+      "adapter_count": 1
+    },
+    {
+      "id": "node-3",
+      "server_id": "INF-0008",
+      "server_sku": null,
+      "adapter_id": "INF-0007",
+      "adapter_sku": null,
+      "adapter_count": 1
+    },
+    {
+      "id": "node-4",
+      "server_id": "INF-0008",
+      "server_sku": null,
+      "adapter_id": "INF-0007",
+      "adapter_sku": null,
+      "adapter_count": 1
+    }
+  ],
+  "switches": [
+    {
+      "id": "fabric-a",
+      "catalog_id": "INF-0003",
+      "sku": null,
+      "failure_domain": "fabric-a"
+    },
+    {
+      "id": "fabric-b",
+      "catalog_id": "INF-0003",
+      "sku": null,
+      "failure_domain": "fabric-b"
+    }
+  ],
+  "links": [
+    {
+      "id": "node-1-fabric-a",
+      "node": "node-1",
+      "switch": "fabric-a",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-1-fabric-b",
+      "node": "node-1",
+      "switch": "fabric-b",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-2-fabric-a",
+      "node": "node-2",
+      "switch": "fabric-a",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-2-fabric-b",
+      "node": "node-2",
+      "switch": "fabric-b",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-3-fabric-a",
+      "node": "node-3",
+      "switch": "fabric-a",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-3-fabric-b",
+      "node": "node-3",
+      "switch": "fabric-b",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-4-fabric-a",
+      "node": "node-4",
+      "switch": "fabric-a",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    },
+    {
+      "id": "node-4-fabric-b",
+      "node": "node-4",
+      "switch": "fabric-b",
+      "switch_connector": "QSFP-DD",
+      "switch_native_gbps": 400,
+      "rate_gbps": 400,
+      "media_sku": null,
+      "media_kind": "dac",
+      "compatibility_ref": null
+    }
+  ],
+  "extras": [],
+  "scope_reviews": {
+    "host_pcie": {
+      "status": "pending",
+      "evidence": null
+    },
+    "protocol_firmware": {
+      "status": "pending",
+      "evidence": null
+    },
+    "optics_cabling": {
+      "status": "pending",
+      "evidence": null
+    },
+    "power_cooling": {
+      "status": "pending",
+      "evidence": null
+    },
+    "rack_space": {
+      "status": "pending",
+      "evidence": null
+    },
+    "storage": {
+      "status": "pending",
+      "evidence": null
+    },
+    "management": {
+      "status": "pending",
+      "evidence": null
+    },
+    "licenses_support": {
+      "status": "pending",
+      "evidence": null
+    },
+    "acceptance_rollback": {
+      "status": "pending",
+      "evidence": null
+    }
+  },
+  "prices": {}
+}
