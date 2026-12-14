@@ -8545,5 +8545,194 @@
       "scope": "仅链接及独立解释；未授权原始资产再分发",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0408",
+    "domain": "K04",
+    "title": "NetApp ONTAP hardware end of availability",
+    "url": "https://docs.netapp.com/us-en/ontap-systems/endofavail/index.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "停止销售与仍受支持的区分",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0409",
+    "domain": "K04",
+    "title": "NetApp ONTAP hardware no longer supported",
+    "url": "https://docs.netapp.com/us-en/ontap-systems/eoa-hardware.html",
+    "type": "official",
+    "version": "2026-08-04 page",
+    "focus": "指定ONTAP版本停止支持的控制器、扩展柜与交换机",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0410",
+    "domain": "K07",
+    "title": "AMD MI3xx ROCm transition advisory AN-72381",
+    "url": "https://docs.amd.com/r/en-US/ROCm_6.x_to_7.x_Software_Upgrade_and_Downgrade_Advisory_AMD_Instinct_MI3xx_Series_AN-72381/Summary?contentId=9y8gU7ykJ1lOD~0o4wChmw",
+    "type": "official",
+    "version": "revision 1.0; 2026-04-17",
+    "focus": "ROCm 6.x/7.x迁移、回退限制与BKC",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0411",
+    "domain": "K07",
+    "title": "AMD amdgpu user space support matrix 7.0.1",
+    "url": "https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.0.1/reference/user-kernel-space-compat-matrix.html",
+    "type": "official",
+    "version": "7.0.1 docs; 2026-06-05",
+    "focus": "驱动与用户态兼容窗口及硬件前提",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0412",
+    "domain": "K06",
+    "title": "Lenovo ThinkSystem A10 24GB product guide",
+    "url": "https://lenovopress.lenovo.com/lp1816-thinksystem-nvidia-a10-24gb-pcie-gen4-passive-gpu",
+    "type": "official",
+    "version": "2026-06-30 change history",
+    "focus": "特定OEM板卡撤销销售",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0413",
+    "domain": "K05",
+    "title": "Lenovo ThinkSystem ConnectX-5 EN adapter guide",
+    "url": "https://lenovopress.lenovo.com/lp1351-thinksystem-mellanox-connectx5-en-25gbe-sfp28-ethernet-adapter",
+    "type": "official",
+    "version": "2025-01-04 change history",
+    "focus": "特定OEM网卡撤销销售",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0414",
+    "domain": "K02",
+    "title": "TSMC CoWoS technology",
+    "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "2.5D集成与中介层选型",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0415",
+    "domain": "K02",
+    "title": "TSMC SoIC technology",
+    "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/SoIC.htm",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "3D堆叠与后续封装组合",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0416",
+    "domain": "K02",
+    "title": "Micron HBM4 volume production announcement",
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx",
+    "type": "official",
+    "version": "2026-03-16 press release",
+    "focus": "36GB 12H量产与48GB 16H样品区分",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "读取原厂网页相关正文与表格",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释；不授权原始资产再分发",
+      "reuse": "link-only"
+    }
   }
 ]

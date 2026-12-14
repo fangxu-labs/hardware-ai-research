@@ -3664,6 +3664,87 @@
       "next_review": "identify asset-level terms; retain link-only",
       "project_reuse": "link-only",
       "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0408",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0409",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0410",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0411",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0412",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0413",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0414",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0415",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
+    },
+    {
+      "source_id": "SRC-0416",
+      "category": "publisher-asset",
+      "registry_license_status": "pending",
+      "publisher_policy_reference": null,
+      "next_review": "identify asset-level terms; retain link-only",
+      "project_reuse": "link-only",
+      "review_status": "triage-only"
     }
   ]
 }

@@ -128,3 +128,17 @@ Lenovo 与 NIST 文件）：
 `data/industry-observations.json` 新增5条直接原厂观察；`python tools/industry_observations.py --as-of 2026-12-10` 按月精度检查计划截止，不把月份补成未经核实的具体日期。原厂[驱动支持矩阵](https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html)（SRC-0391）显示R580/R595/R620计划截止分别为2028-06、2027-03、2029-09，均支持CUDA 13主版本（不依赖前向兼容包）。原厂[AI Enterprise EOL通知](https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html)（SRC-0328）明确V100在Infra 8.x的vGPU for Compute范围内不再支持，7.x LTSB仍按自身窗口支持；4.10 LTSB已结束。不可将其扩大解释为全部V100硬件或所有驱动均停支持。
 
 项目决策模板：记录具体SKU/配置、当前软件与驱动版本、保修/延保、软件许可、关键配件、业务依赖、替代迁移验证及负责人；分别登记每一条证据日期和范围；缺日期/厂商声明/兼容证据时保留未知，决策前重核。跨厂商硬件、存储、网络和配件生命周期仍需继续采集，工具不自动授予采购批准。
+
+## 2026-12-14 跨厂商生命周期与迁移风险
+
+新增9条直接原厂观察，生命周期总计14条。停止销售、软件版本不支持与维护合同到期不可混用。
+
+| 对象 | 原厂证据 | 决策影响 |
+|---|---|---|
+| AFF A800、C800 | SRC-0408 停止供应名单 | 不视作全面终止支持；单独查服务合同 |
+| AFF A300、A700 | SRC-0409 ONTAP 9.17.1、9.19.1起分别不支持 | 升级前锁定版本与替换路径 |
+| IOM6扩展柜模块、Nexus 3232C | SRC-0409 ONTAP 9.16.1、9.19.1起分别不支持 | 配件也可阻断升级，不能只核控制器 |
+| AMD MI3xx | SRC-0410 AN-72381 | 7.x回退6.x不支持；6.x升级须按7.2.1或适用后续版本及经验证BKC确认，不承诺任意组合可升级 |
+| Lenovo A10、ConnectX-5 EN特定SKU | SRC-0412、0413 OEM销售撤销 | 询问替代料号及维保，不能推断芯片厂全线EOL |
+
+SRC-0411的ROCm 7.0.1文档提供驱动与用户态兼容矩阵；版本间兼容需要双方都支持相应硬件，不能替代迁移公告。原厂未给出的服务截止月份均留空。运行 `python tools/industry_observations.py --as-of 2026-12-14` 查询，新增状态withdrawn仅代表销售撤销；不输出采购许可。复核时分别确认目标OS/固件/驱动、备件、维保合同、迁移不可逆点及测试环境回滚策略。

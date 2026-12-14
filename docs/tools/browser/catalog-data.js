@@ -5234,6 +5234,78 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "dated web observation 2026-12-10",
       "url": "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b"
+    },
+    {
+      "id": "SRC-0408",
+      "name": "NetApp ONTAP hardware end of availability",
+      "category": "K04",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://docs.netapp.com/us-en/ontap-systems/endofavail/index.html"
+    },
+    {
+      "id": "SRC-0409",
+      "name": "NetApp ONTAP hardware no longer supported",
+      "category": "K04",
+      "status": "pending",
+      "scope": "2026-08-04 page",
+      "url": "https://docs.netapp.com/us-en/ontap-systems/eoa-hardware.html"
+    },
+    {
+      "id": "SRC-0410",
+      "name": "AMD MI3xx ROCm transition advisory AN-72381",
+      "category": "K07",
+      "status": "pending",
+      "scope": "revision 1.0; 2026-04-17",
+      "url": "https://docs.amd.com/r/en-US/ROCm_6.x_to_7.x_Software_Upgrade_and_Downgrade_Advisory_AMD_Instinct_MI3xx_Series_AN-72381/Summary?contentId=9y8gU7ykJ1lOD~0o4wChmw"
+    },
+    {
+      "id": "SRC-0411",
+      "name": "AMD amdgpu user space support matrix 7.0.1",
+      "category": "K07",
+      "status": "pending",
+      "scope": "7.0.1 docs; 2026-06-05",
+      "url": "https://rocm.docs.amd.com/projects/install-on-linux/en/docs-7.0.1/reference/user-kernel-space-compat-matrix.html"
+    },
+    {
+      "id": "SRC-0412",
+      "name": "Lenovo ThinkSystem A10 24GB product guide",
+      "category": "K06",
+      "status": "pending",
+      "scope": "2026-06-30 change history",
+      "url": "https://lenovopress.lenovo.com/lp1816-thinksystem-nvidia-a10-24gb-pcie-gen4-passive-gpu"
+    },
+    {
+      "id": "SRC-0413",
+      "name": "Lenovo ThinkSystem ConnectX-5 EN adapter guide",
+      "category": "K05",
+      "status": "pending",
+      "scope": "2025-01-04 change history",
+      "url": "https://lenovopress.lenovo.com/lp1351-thinksystem-mellanox-connectx5-en-25gbe-sfp28-ethernet-adapter"
+    },
+    {
+      "id": "SRC-0414",
+      "name": "TSMC CoWoS technology",
+      "category": "K02",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
+    },
+    {
+      "id": "SRC-0415",
+      "name": "TSMC SoIC technology",
+      "category": "K02",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/SoIC.htm"
+    },
+    {
+      "id": "SRC-0416",
+      "name": "Micron HBM4 volume production announcement",
+      "category": "K02",
+      "status": "pending",
+      "scope": "2026-03-16 press release",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx"
     }
   ]
 };

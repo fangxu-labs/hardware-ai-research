@@ -125,3 +125,11 @@
 ## EUV设备产业链一手资料（2026-12-10）
 
 [ASML EUV历史](https://www.asml.com/en/products/euv-lithography-systems)（SRC-0406）说明2013年交付NXE:3300生产设备，2023年12月交付首台High NA系统。新平台数值孔径由0.33增至0.55；[EXE:5200B](https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b)（SRC-0407）明确标称8nm分辨率及ZEISS SMT投影光学合作。分辨率不等于芯片制程节点；用更高NA减少多重曝光的潜力不等于客户已实现相同良率或成本。芯片制造需共同核对光源、光学、掩模、光刻胶、刻蚀、量测和封装，不能把单台光刻设备等同完整产线。设备交付时间、工厂工艺导入、良率与量产是不同证据。未知实际产能、供应商分配及交期仍留空。
+
+## 2026-12-14 封装及存储一手补证
+
+- SRC-0414 [CoWoS](https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm)：2.5D封装连接计算SoC和HBM；S、L、R是不同集成方案，不从其名称推断客户供货量。
+- SRC-0415 [SoIC](https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/SoIC.htm)：3D堆叠后的芯粒仍可组合后续封装方案。芯粒级互联与整包集成不等同。
+- SRC-0416 [Micron 2026-03-16公告](https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx)：报告36GB 12层HBM4已进入批量发货，48GB 16层为样品阶段。公告描述的时间点与当前状态分别核查；样品不是量产，特定客户设计不是市场份额或供应承诺。
+
+采购评估区分晶圆、封装平台、HBM堆叠、系统验证、成品供货；尚无可核验的各客户容量分配、交付量或价格，本轮不填。

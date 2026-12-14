@@ -25,9 +25,9 @@ def validate(data,sources):
                 if not all(isinstance(x[k],str) and x[k].strip() for k in ("provider","sku","region")):raise ValueError("missing price context")
                 if x["offer_valid_through"] is not None and day(x["offer_valid_through"])<day(x["observed_on"]):raise ValueError("expired offer at observation")
             else:
-                if x["state"] not in ("planned-end-month","unsupported-in-specified-branch","ended"):raise ValueError("lifecycle state")
-                if x["state"]=="unsupported-in-specified-branch":
-                    if x["end_month"] is not None:raise ValueError("branch restriction cannot infer end date")
+                if x["state"] not in ("planned-end-month","unsupported-in-specified-branch","ended","withdrawn"):raise ValueError("lifecycle state")
+                if x["state"] in ("unsupported-in-specified-branch","withdrawn"):
+                    if x["end_month"] is not None:raise ValueError("scoped restriction cannot infer support end date")
                 elif not isinstance(x["end_month"],str) or not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])",x["end_month"]):raise ValueError("end month missing")
                 if not all(isinstance(x[k],str) and x[k].strip() for k in ("subject","scope","branch","track")):raise ValueError("missing lifecycle context")
     return len(seen)
@@ -40,6 +40,7 @@ def lifecycle_state(x,as_of):
     if as_of<day(x["observed_on"]):raise ValueError("future observation")
     if x["state"]=="unsupported-in-specified-branch":return "branch-restricted"
     if x["state"]=="ended":return "publisher-reported-ended"
+    if x["state"]=="withdrawn":return "withdrawn-from-sale-support-separate"
     month=as_of.strftime("%Y-%m")
     return "planned-end-month-passed-recheck" if month>x["end_month"] else "planned-end-month-current-recheck" if month==x["end_month"] else "planned-end-month-future-recheck"
 def report(data,sources,as_of):

@@ -568,7 +568,7 @@
         "docs/industry/supply-chain.md",
         "docs/industry/software-ecosystem.md"
       ],
-      "next": "补入ASML一手设备演进及ZEISS光学链路；继续核对全球代工、国产、封装、存储和供应商份额范围。",
+      "next": "新增TSMC CoWoS/SoIC与Micron HBM4原厂证据，区分技术、样品、量产与分配；国内及全球其他代表供应链仍待补齐。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -613,7 +613,7 @@
       "domain": "I01",
       "title": "生命周期和商业风险",
       "criterion": "产品EOL、软件支持、配件、维护、迁移与退出风险有可维护数据和决策模板",
-      "construction": "partial",
+      "construction": "implemented",
       "verification": "pending",
       "evidence": [
         "docs/industry/lifecycle.md",
@@ -622,7 +622,7 @@
         "tools/industry_observations.py",
         "tools/test_industry_observations.py"
       ],
-      "next": "已新增5条可维护支持范围与生命周期观察及决策模板；仍需扩展跨厂商硬件停产、配件供应、维保及迁移证据。",
+      "next": "14条可维护生命周期观察，覆盖GPU驱动、软件、AMD跨版本迁移、存储控制器、扩展柜、交换机与OEM配件销售撤销；采购及迁移具体合同仍须核实，候选CI待验证。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
@@ -695,7 +695,8 @@
       "evidence": [
         "governance/ai-collaboration.md",
         "docs/review/MUSE-006-review.md",
-        "exchange/README.md"
+        "exchange/README.md",
+        "docs/review/parallel-review-2026-12-14.md"
       ],
       "next": "生成后续完整候选独立复核包及人工交接卡；不擅自恢复Gemini",
       "dependency": "需要独立复核者实际完成余下审核",
