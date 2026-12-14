@@ -1,6 +1,6 @@
 # 硬件统一目录（M3 候审）
 
-58个产品身份，56个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
+70个产品身份，68个至少有一项数值规格，其余仅存在性证据。数值规格不代表完整审核；不同内存归属不可混比。
 
 | ID | 产品 | 容量归属 | 状态 | 来源 |
 |---|---|---|---|---|
@@ -67,3 +67,20 @@
 [原始规格记录](../research/hardware-database.md)；机器索引 data/catalog-index.json。
 
 - [企业基础设施目录](infrastructure.md)：16个非GPU产品身份；单独统计，不参与显存比较。
+
+## 2026-12-14 新增桌面计算硬件
+
+| ID | 产品 | 范围 | 状态 | 来源 |
+|---|---|---|---|---|
+| HW-0053 | GeForce RTX 5090 | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0054 | GeForce RTX 5080 | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0055 | GeForce RTX 5070 Ti | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0056 | GeForce RTX 5070 | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0057 | GeForce RTX 5060 Ti 16GB | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0058 | GeForce RTX 5060 Ti 8GB | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0059 | GeForce RTX 5060 | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0060 | GeForce RTX 5050 | device-or-board; verify variant | candidate | SRC-0417 |
+| HW-0061 | Radeon AI PRO R9700 | device-or-board; verify variant | candidate | SRC-0418 |
+| HW-0062 | Radeon RX 9070 XT | device-or-board; verify variant | candidate | SRC-0419 |
+| HW-0063 | Arc B580 | device-or-board; verify variant | candidate | SRC-0420 |
+| HW-0064 | Arc B570 | device-or-board; verify variant | candidate | SRC-0421 |

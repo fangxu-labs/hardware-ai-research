@@ -8734,5 +8734,110 @@
       "scope": "仅链接及独立事实解释；不授权原始资产再分发",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0417",
+    "domain": "K03",
+    "title": "NVIDIA GeForce 50 series comparison specifications",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "桌面GPU单板标称容量、带宽与明确功率口径",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "原厂规格表直接观察",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0418",
+    "domain": "K03",
+    "title": "AMD Radeon AI PRO R9700 specifications",
+    "url": "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "桌面GPU单板标称容量、带宽与明确功率口径",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "原厂规格表直接观察",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0419",
+    "domain": "K03",
+    "title": "AMD Radeon RX 9070 XT specifications",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070XT.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "桌面GPU单板标称容量、带宽与明确功率口径",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "原厂规格表直接观察",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0420",
+    "domain": "K03",
+    "title": "Intel Arc B580 specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "桌面GPU单板标称容量、带宽与明确功率口径",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "原厂规格表直接观察",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0421",
+    "domain": "K03",
+    "title": "Intel Arc B570 specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "桌面GPU单板标称容量、带宽与明确功率口径",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "原厂规格表直接观察",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅链接及独立事实解释",
+      "reuse": "link-only"
+    }
   }
 ]

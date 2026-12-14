@@ -105,3 +105,22 @@ MI350X与MI355X容量、带宽相同，矩阵峰值及板功率不同；两款RT
 ## DGX Spark 复核（2026-12-10）
 
 SRC-0028 [原厂硬件指南](https://docs.nvidia.com/dgx/dgx-spark/hardware.html) 2026-11-25修订明确128GB整机LPDDR5X共享内存、273GB/s标称带宽、GB10 SoC 140W TDP、240W配套电源，以及两个ConnectX-7 QSFP接口和一个10GbE RJ45口。240W为电源额定值，不是整机功耗；140W为SoC设计功率，不是GPU独占功耗。不能把四台整机的512GB总内存视为单一GPU共享地址空间，跨节点依赖具体引擎、通信与分片。原厂页面未在此次规格表中给出每端口有效RDMA吞吐，必须另核链路、拓扑及实测。
+
+## 2026-12-14 桌面推理设备扩展
+
+新增12个计算硬件身份（RTX 5060 Ti两种显存分开），计算硬件70、基础设施16，共86。标称带宽非应用实测。消费卡与企业卡的ECC、驱动及维保不可互推。
+
+| GPU | 标称GB | GB/s | 来源 |
+|---|---:|---:|---|
+| GeForce RTX 5090 | 32 | 1792 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5080 | 16 | 960 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5070 Ti | 16 | 896 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5070 | 12 | 672 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5060 Ti 16GB | 16 | 448 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5060 Ti 8GB | 8 | 448 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5060 | 8 | 448 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| GeForce RTX 5050 | 8 | 320 | [SRC-0417](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16) |
+| Radeon AI PRO R9700 | 32 | 640 | [SRC-0418](https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html) |
+| Radeon RX 9070 XT | 16 | 640 | [SRC-0419](https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070XT.html) |
+| Arc B580 | 12 | 456 | [SRC-0420](https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html) |
+| Arc B570 | 10 | 380 | [SRC-0421](https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html) |

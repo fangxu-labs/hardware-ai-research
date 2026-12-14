@@ -1353,6 +1353,186 @@ window.HarCatalog = {
         "GPU",
         "Blackwell Ultra"
       ]
+    },
+    {
+      "id": "HW-0053",
+      "name": "GeForce RTX 5090",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0054",
+      "name": "GeForce RTX 5080",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0055",
+      "name": "GeForce RTX 5070 Ti",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0056",
+      "name": "GeForce RTX 5070",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0057",
+      "name": "GeForce RTX 5060 Ti 16GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0058",
+      "name": "GeForce RTX 5060 Ti 8GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0059",
+      "name": "GeForce RTX 5060",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0060",
+      "name": "GeForce RTX 5050",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "aliases": [
+        "英伟达",
+        "Blackwell",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0061",
+      "name": "Radeon AI PRO R9700",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0418"
+      ],
+      "aliases": [
+        "超威",
+        "RDNA 4",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0062",
+      "name": "Radeon RX 9070 XT",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0419"
+      ],
+      "aliases": [
+        "超威",
+        "RDNA 4",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0063",
+      "name": "Arc B580",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0420"
+      ],
+      "aliases": [
+        "英特尔",
+        "Xe2",
+        "桌面GPU"
+      ]
+    },
+    {
+      "id": "HW-0064",
+      "name": "Arc B570",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0421"
+      ],
+      "aliases": [
+        "英特尔",
+        "Xe2",
+        "桌面GPU"
+      ]
     }
   ],
   "models": [
@@ -5306,6 +5486,46 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "2026-03-16 press release",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx"
+    },
+    {
+      "id": "SRC-0417",
+      "name": "NVIDIA GeForce 50 series comparison specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+    },
+    {
+      "id": "SRC-0418",
+      "name": "AMD Radeon AI PRO R9700 specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html"
+    },
+    {
+      "id": "SRC-0419",
+      "name": "AMD Radeon RX 9070 XT specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070XT.html"
+    },
+    {
+      "id": "SRC-0420",
+      "name": "Intel Arc B580 specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+    },
+    {
+      "id": "SRC-0421",
+      "name": "Intel Arc B570 specifications",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html"
     }
   ]
 };

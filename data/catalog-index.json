@@ -983,6 +983,198 @@
         }
       ],
       "status": "candidate"
+    },
+    {
+      "id": "HW-0053",
+      "product": "GeForce RTX 5090",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0053"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0054",
+      "product": "GeForce RTX 5080",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0054"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0055",
+      "product": "GeForce RTX 5070 Ti",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0055"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0056",
+      "product": "GeForce RTX 5070",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0056"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0057",
+      "product": "GeForce RTX 5060 Ti 16GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0057"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0058",
+      "product": "GeForce RTX 5060 Ti 8GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0058"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0059",
+      "product": "GeForce RTX 5060",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0059"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0060",
+      "product": "GeForce RTX 5050",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0417"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0060"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0061",
+      "product": "Radeon AI PRO R9700",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0418"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0061"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0062",
+      "product": "Radeon RX 9070 XT",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0419"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0062"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0063",
+      "product": "Arc B580",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0420"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0063"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0064",
+      "product": "Arc B570",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0421"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0064"
+        }
+      ],
+      "status": "candidate"
     }
   ],
   "models": [

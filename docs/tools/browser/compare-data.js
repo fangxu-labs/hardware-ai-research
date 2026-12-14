@@ -5,13 +5,13 @@
   "use strict";
   var data = {
   "meta": {
-    "generated_on": "2026-12-10",
+    "generated_on": "2026-12-14",
     "generated_from": [
       "data/hardware.json",
       "data/hardware/catalog.json",
       "data/models.json"
     ],
-    "hardware_count": 58,
+    "hardware_count": 70,
     "model_count": 31,
     "notes": [
       "memory_scope for data/hardware.json records is inferred from category (gpu/accelerator = dedicated-per-accelerator, soc/cpu = shared-system); see generator docstring.",
@@ -256,6 +256,48 @@
       "launch": "2025-06",
       "sources": [
         "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+      ]
+    },
+    {
+      "id": "HW-0061",
+      "vendor": "AMD",
+      "product": "Radeon AI PRO R9700",
+      "category": "gpu",
+      "architecture": "RDNA 4",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 32,
+      "bandwidth_gb_s": 640,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": 191,
+      "bf16_tflops": null,
+      "fp8_tflops": 383,
+      "int8_tops": 383,
+      "tdp_w": 300,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html"
+      ]
+    },
+    {
+      "id": "HW-0062",
+      "vendor": "AMD",
+      "product": "Radeon RX 9070 XT",
+      "category": "gpu",
+      "architecture": "RDNA 4",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 16,
+      "bandwidth_gb_s": 640,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": 195,
+      "bf16_tflops": null,
+      "fp8_tflops": 389,
+      "int8_tops": 389,
+      "tdp_w": 304,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070XT.html"
       ]
     },
     {
@@ -627,6 +669,48 @@
       ]
     },
     {
+      "id": "HW-0064",
+      "vendor": "Intel",
+      "product": "Arc B570",
+      "category": "gpu",
+      "architecture": "Xe2",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 10,
+      "bandwidth_gb_s": 380,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 150,
+      "launch": null,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html"
+      ]
+    },
+    {
+      "id": "HW-0063",
+      "vendor": "Intel",
+      "product": "Arc B580",
+      "category": "gpu",
+      "architecture": "Xe2",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 12,
+      "bandwidth_gb_s": 456,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 190,
+      "launch": null,
+      "sources": [
+        "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+      ]
+    },
+    {
       "id": "HW-0011",
       "vendor": "Intel",
       "product": "Gaudi 2",
@@ -913,6 +997,174 @@
       "launch": null,
       "sources": [
         "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
+      ]
+    },
+    {
+      "id": "HW-0060",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5050",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": 320,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0059",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5060",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 8,
+      "bandwidth_gb_s": 448,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0057",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5060 Ti 16GB",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 16,
+      "bandwidth_gb_s": 448,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0058",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5060 Ti 8GB",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 8,
+      "bandwidth_gb_s": 448,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0056",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5070",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 12,
+      "bandwidth_gb_s": 672,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0055",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5070 Ti",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 16,
+      "bandwidth_gb_s": 896,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0054",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5080",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 16,
+      "bandwidth_gb_s": 960,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
+      ]
+    },
+    {
+      "id": "HW-0053",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 5090",
+      "category": "gpu",
+      "architecture": "Blackwell",
+      "process_nm": null,
+      "memory_type": "GDDR7",
+      "memory_gb": 32,
+      "bandwidth_gb_s": 1792,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/?section=compare-16"
       ]
     },
     {
