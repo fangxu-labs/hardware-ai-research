@@ -63,3 +63,7 @@ MDL-0031补证固定配置及LICENSE：850026973460d40368212eb5cc8ac84695bdcd18�
 | MDL-0033 | c321b93f1a796e6c92322019caa857d961b089eb | pinned-config-fields-verified |
 | MDL-0034 | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | revision-located |
 Scout公开清单仍明确门控；仅见条款与文件名，不等于取得固定文件。三款Qwen的固定许可证未取得，既有滚动许可标签不升级。
+
+### 当前模型覆盖
+
+35项自回归/视觉语言目录，35项专用任务目录，合计70项身份。其中44项定位完整revision；新增25项仅滚动卡片证据、其余1项Scout门控未定位完整版本。未固定的26项不视为可复现配置。详见[专用任务目录](modalities.md)。

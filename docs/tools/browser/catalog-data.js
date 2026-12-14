@@ -614,6 +614,431 @@ window.HarCatalog = {
       "note": "固定mask位置与文本预处理；public metadata only; fixed config not verified",
       "license": "MIT",
       "specs": null
+    },
+    {
+      "id": "MOD-0011",
+      "name": "facebook/wav2vec2-base-960h",
+      "category": "automatic-speech-recognition",
+      "status": "unfrozen-model-card",
+      "scope": "audio → text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0440"
+      ],
+      "aliases": [
+        "语音识别"
+      ],
+      "note": "固定英文语料、采样率、WER及实时因子；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0012",
+      "name": "microsoft/speecht5_tts",
+      "category": "text-to-speech",
+      "status": "unfrozen-model-card",
+      "scope": "text+speaker conditioning → audio",
+      "revision": null,
+      "source_ids": [
+        "SRC-0441"
+      ],
+      "aliases": [
+        "语音合成"
+      ],
+      "note": "自然度、可懂度、实时因子；声码器与说话人数据另审；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "MIT",
+      "specs": null
+    },
+    {
+      "id": "MOD-0013",
+      "name": "facebook/detr-resnet-50",
+      "category": "object-detection",
+      "status": "unfrozen-model-card",
+      "scope": "image → boxes+labels",
+      "revision": null,
+      "source_ids": [
+        "SRC-0442"
+      ],
+      "aliases": [
+        "目标检测"
+      ],
+      "note": "固定类别、尺寸、IoU阈值与mAP；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0014",
+      "name": "facebook/sam-vit-base",
+      "category": "prompted-segmentation",
+      "status": "unfrozen-model-card",
+      "scope": "image+prompt → masks",
+      "revision": null,
+      "source_ids": [
+        "SRC-0443"
+      ],
+      "aliases": [
+        "图像分割"
+      ],
+      "note": "固定点/框提示、IoU、边界质量、交互耗时；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0015",
+      "name": "google/vit-base-patch16-224",
+      "category": "image-classification",
+      "status": "unfrozen-model-card",
+      "scope": "image → labels",
+      "revision": null,
+      "source_ids": [
+        "SRC-0444"
+      ],
+      "aliases": [
+        "图像分类"
+      ],
+      "note": "固定预处理、Top-1/Top-5、分类延迟；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0016",
+      "name": "BAAI/bge-reranker-v2-m3",
+      "category": "text-reranking",
+      "status": "unfrozen-model-card",
+      "scope": "query+document → relevance scores",
+      "revision": null,
+      "source_ids": [
+        "SRC-0445"
+      ],
+      "aliases": [
+        "重排"
+      ],
+      "note": "固定候选集、nDCG@k、重排延迟和语言分层；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0017",
+      "name": "FacebookAI/xlm-roberta-base",
+      "category": "masked-language-model",
+      "status": "unfrozen-model-card",
+      "scope": "masked text → token scores",
+      "revision": null,
+      "source_ids": [
+        "SRC-0446"
+      ],
+      "aliases": [
+        "多语言编码器"
+      ],
+      "note": "固定遮盖位置、语言分层、分词与准确率；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "MIT",
+      "specs": null
+    },
+    {
+      "id": "MOD-0018",
+      "name": "openai/whisper-small",
+      "category": "automatic-speech-recognition",
+      "status": "unfrozen-model-card",
+      "scope": "audio → text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0447"
+      ],
+      "aliases": [
+        "语音识别"
+      ],
+      "note": "固定语言与噪声条件，WER/CER及延迟；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0019",
+      "name": "Helsinki-NLP/opus-mt-en-zh",
+      "category": "translation",
+      "status": "unfrozen-model-card",
+      "scope": "English text → Chinese text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0448"
+      ],
+      "aliases": [
+        "机器翻译"
+      ],
+      "note": "固定平行语料、chrF、BLEU及人工术语评审；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0020",
+      "name": "facebook/nllb-200-distilled-600M",
+      "category": "translation",
+      "status": "unfrozen-model-card",
+      "scope": "source text+language → target text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0449"
+      ],
+      "aliases": [
+        "多语言翻译"
+      ],
+      "note": "固定语言对、FLORES切分、chrF；非商用标签须重点审查；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "CC-BY-NC-4.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0021",
+      "name": "microsoft/trocr-base-printed",
+      "category": "ocr",
+      "status": "unfrozen-model-card",
+      "scope": "printed text image → text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0450"
+      ],
+      "aliases": [
+        "文字识别"
+      ],
+      "note": "CER/WER、版式及图像清晰度；许可先核验；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "本轮未见明确许可标签",
+      "specs": null
+    },
+    {
+      "id": "MOD-0022",
+      "name": "microsoft/layoutlmv3-base",
+      "category": "document-representation",
+      "status": "unfrozen-model-card",
+      "scope": "text+layout+image → representations",
+      "revision": null,
+      "source_ids": [
+        "SRC-0451"
+      ],
+      "aliases": [
+        "文档理解"
+      ],
+      "note": "固定下游任务及标注，字段F1；非商用与相同方式共享标签另审；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "CC-BY-NC-SA-4.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0023",
+      "name": "Salesforce/blip-image-captioning-base",
+      "category": "image-captioning",
+      "status": "unfrozen-model-card",
+      "scope": "image → text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0452"
+      ],
+      "aliases": [
+        "图像描述"
+      ],
+      "note": "固定图像语料、语义正确性及幻觉评审；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "BSD-3-Clause",
+      "specs": null
+    },
+    {
+      "id": "MOD-0024",
+      "name": "facebook/dinov2-base",
+      "category": "image-feature-extraction",
+      "status": "unfrozen-model-card",
+      "scope": "image → features",
+      "revision": null,
+      "source_ids": [
+        "SRC-0453"
+      ],
+      "aliases": [
+        "视觉表征"
+      ],
+      "note": "冻结特征与下游分类/检索协议，预处理一致；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0025",
+      "name": "microsoft/resnet-50",
+      "category": "image-classification",
+      "status": "unfrozen-model-card",
+      "scope": "image → labels",
+      "revision": null,
+      "source_ids": [
+        "SRC-0454"
+      ],
+      "aliases": [
+        "卷积网络"
+      ],
+      "note": "固定图像预处理、Top-1/Top-5、边缘推理延迟；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0026",
+      "name": "nvidia/segformer-b0-finetuned-ade-512-512",
+      "category": "semantic-segmentation",
+      "status": "unfrozen-model-card",
+      "scope": "image → semantic masks",
+      "revision": null,
+      "source_ids": [
+        "SRC-0455"
+      ],
+      "aliases": [
+        "语义分割"
+      ],
+      "note": "固定分辨率、类别映射与mIoU；具体条款待审；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "other（未核具体文本）",
+      "specs": null
+    },
+    {
+      "id": "MOD-0027",
+      "name": "facebook/bart-large-cnn",
+      "category": "summarization",
+      "status": "unfrozen-model-card",
+      "scope": "text → summary",
+      "revision": null,
+      "source_ids": [
+        "SRC-0456"
+      ],
+      "aliases": [
+        "摘要"
+      ],
+      "note": "ROUGE、事实一致性、长文本截断及人工评价；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "MIT",
+      "specs": null
+    },
+    {
+      "id": "MOD-0028",
+      "name": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "category": "text-classification",
+      "status": "unfrozen-model-card",
+      "scope": "English text → sentiment labels",
+      "revision": null,
+      "source_ids": [
+        "SRC-0457"
+      ],
+      "aliases": [
+        "情感分类"
+      ],
+      "note": "固定测试切分、准确率、F1及领域迁移；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0029",
+      "name": "amazon/chronos-t5-small",
+      "category": "time-series-forecasting",
+      "status": "unfrozen-model-card",
+      "scope": "numeric history → forecast samples",
+      "revision": null,
+      "source_ids": [
+        "SRC-0458"
+      ],
+      "aliases": [
+        "时间序列"
+      ],
+      "note": "滚动时间切分、预测期、MASE与分位数损失；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0030",
+      "name": "MIT/ast-finetuned-audioset-10-10-0.4593",
+      "category": "audio-classification",
+      "status": "unfrozen-model-card",
+      "scope": "audio → label scores",
+      "revision": null,
+      "source_ids": [
+        "SRC-0459"
+      ],
+      "aliases": [
+        "音频分类"
+      ],
+      "note": "固定采样、片段与类别映射，mAP/F1；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "BSD-3-Clause",
+      "specs": null
+    },
+    {
+      "id": "MOD-0031",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0",
+      "category": "text-to-image",
+      "status": "unfrozen-model-card",
+      "scope": "text → image",
+      "revision": null,
+      "source_ids": [
+        "SRC-0460"
+      ],
+      "aliases": [
+        "图像生成"
+      ],
+      "note": "固定种子、分辨率与采样器；文本编码器、VAE、权重许可独立审查；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "OpenRAIL++（自定义条款）",
+      "specs": null
+    },
+    {
+      "id": "MOD-0032",
+      "name": "openai/clip-vit-large-patch14",
+      "category": "image-text-representation",
+      "status": "unfrozen-model-card",
+      "scope": "image+text → embedding/scores",
+      "revision": null,
+      "source_ids": [
+        "SRC-0461"
+      ],
+      "aliases": [
+        "图文表征"
+      ],
+      "note": "固定提示词模板、预处理与零样本准确率；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "本轮未见明确许可标签",
+      "specs": null
+    },
+    {
+      "id": "MOD-0033",
+      "name": "MCG-NJU/videomae-base-finetuned-kinetics",
+      "category": "video-classification",
+      "status": "unfrozen-model-card",
+      "scope": "video → labels",
+      "revision": null,
+      "source_ids": [
+        "SRC-0462"
+      ],
+      "aliases": [
+        "视频理解"
+      ],
+      "note": "固定帧采样、视频切分、Top-1及非商用限制；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "CC-BY-NC-4.0",
+      "specs": null
+    },
+    {
+      "id": "MOD-0034",
+      "name": "naver-clova-ix/donut-base-finetuned-docvqa",
+      "category": "document-question-answering",
+      "status": "unfrozen-model-card",
+      "scope": "document image+question → answer text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0463"
+      ],
+      "aliases": [
+        "文档问答"
+      ],
+      "note": "固定文档问答集、ANLS及字段正确性；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "MIT",
+      "specs": null
+    },
+    {
+      "id": "MOD-0035",
+      "name": "google/matcha-base",
+      "category": "visual-question-answering",
+      "status": "unfrozen-model-card",
+      "scope": "chart image+question → answer text",
+      "revision": null,
+      "source_ids": [
+        "SRC-0464"
+      ],
+      "aliases": [
+        "图表理解"
+      ],
+      "note": "图表数据与数值答案准确率、输入分辨率；Publisher model card observed; fixed revision/config/asset license not checked; no commercial clearance",
+      "license": "Apache-2.0",
+      "specs": null
     }
   ],
   "hardware": [
@@ -6373,6 +6798,206 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling observed 2026-12-14",
       "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+    },
+    {
+      "id": "SRC-0440",
+      "name": "facebook/wav2vec2-base-960h publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/wav2vec2-base-960h"
+    },
+    {
+      "id": "SRC-0441",
+      "name": "microsoft/speecht5_tts publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/microsoft/speecht5_tts"
+    },
+    {
+      "id": "SRC-0442",
+      "name": "facebook/detr-resnet-50 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/detr-resnet-50"
+    },
+    {
+      "id": "SRC-0443",
+      "name": "facebook/sam-vit-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/sam-vit-base"
+    },
+    {
+      "id": "SRC-0444",
+      "name": "google/vit-base-patch16-224 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/google/vit-base-patch16-224"
+    },
+    {
+      "id": "SRC-0445",
+      "name": "BAAI/bge-reranker-v2-m3 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+    },
+    {
+      "id": "SRC-0446",
+      "name": "FacebookAI/xlm-roberta-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-base"
+    },
+    {
+      "id": "SRC-0447",
+      "name": "openai/whisper-small publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/openai/whisper-small"
+    },
+    {
+      "id": "SRC-0448",
+      "name": "Helsinki-NLP/opus-mt-en-zh publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh"
+    },
+    {
+      "id": "SRC-0449",
+      "name": "facebook/nllb-200-distilled-600M publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/nllb-200-distilled-600M"
+    },
+    {
+      "id": "SRC-0450",
+      "name": "microsoft/trocr-base-printed publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/microsoft/trocr-base-printed"
+    },
+    {
+      "id": "SRC-0451",
+      "name": "microsoft/layoutlmv3-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/microsoft/layoutlmv3-base"
+    },
+    {
+      "id": "SRC-0452",
+      "name": "Salesforce/blip-image-captioning-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/Salesforce/blip-image-captioning-base"
+    },
+    {
+      "id": "SRC-0453",
+      "name": "facebook/dinov2-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/dinov2-base"
+    },
+    {
+      "id": "SRC-0454",
+      "name": "microsoft/resnet-50 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/microsoft/resnet-50"
+    },
+    {
+      "id": "SRC-0455",
+      "name": "nvidia/segformer-b0-finetuned-ade-512-512 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512"
+    },
+    {
+      "id": "SRC-0456",
+      "name": "facebook/bart-large-cnn publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/facebook/bart-large-cnn"
+    },
+    {
+      "id": "SRC-0457",
+      "name": "distilbert/distilbert-base-uncased-finetuned-sst-2-english publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+    },
+    {
+      "id": "SRC-0458",
+      "name": "amazon/chronos-t5-small publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/amazon/chronos-t5-small"
+    },
+    {
+      "id": "SRC-0459",
+      "name": "MIT/ast-finetuned-audioset-10-10-0.4593 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593"
+    },
+    {
+      "id": "SRC-0460",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+    },
+    {
+      "id": "SRC-0461",
+      "name": "openai/clip-vit-large-patch14 publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/openai/clip-vit-large-patch14"
+    },
+    {
+      "id": "SRC-0462",
+      "name": "MCG-NJU/videomae-base-finetuned-kinetics publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/MCG-NJU/videomae-base-finetuned-kinetics"
+    },
+    {
+      "id": "SRC-0463",
+      "name": "naver-clova-ix/donut-base-finetuned-docvqa publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/naver-clova-ix/donut-base-finetuned-docvqa"
+    },
+    {
+      "id": "SRC-0464",
+      "name": "google/matcha-base publisher model card",
+      "category": "K09",
+      "status": "pending",
+      "scope": "rolling model card observed 2026-12-14",
+      "url": "https://huggingface.co/google/matcha-base"
     }
   ]
 };

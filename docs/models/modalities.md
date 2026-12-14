@@ -42,3 +42,35 @@
 | MOD-0009 | google/flan-t5-base | encoder-decoder-generation | 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2 | [SRC-0428](https://huggingface.co/api/models/google/flan-t5-base) |
 | MOD-0010 | FacebookAI/roberta-base | masked-language-model | e2da8e2f811d1448a5b465c236feacd80ffbac7b | [SRC-0429](https://huggingface.co/api/models/FacebookAI/roberta-base) |
 全部link-only，实际权重、组件许可及性能待核验。
+
+## 2026-12-14 专用任务第二批
+
+25项发布者模型卡实际读取，扩大到语音合成、图像分类/检测/分割、重排、翻译、OCR、文档与图表理解、时间序列、音频及视频分类。该批为滚动卡片证据（非固定版本、未下载权重）。许可证列仅记录页面标签，不能视为许可审核通过；NC/自定义/未知条款特别标注。任务评估指标为本项目建议协议，不是已测结果。
+
+| ID | 模型 | 任务 | 许可标签观察 | 建议评估 |
+|---|---|---|---|---|
+| MOD-0011 | [facebook/wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) | automatic-speech-recognition | Apache-2.0 | 固定英文语料、采样率、WER及实时因子 |
+| MOD-0012 | [microsoft/speecht5_tts](https://huggingface.co/microsoft/speecht5_tts) | text-to-speech | MIT | 自然度、可懂度、实时因子；声码器与说话人数据另审 |
+| MOD-0013 | [facebook/detr-resnet-50](https://huggingface.co/facebook/detr-resnet-50) | object-detection | Apache-2.0 | 固定类别、尺寸、IoU阈值与mAP |
+| MOD-0014 | [facebook/sam-vit-base](https://huggingface.co/facebook/sam-vit-base) | prompted-segmentation | Apache-2.0 | 固定点/框提示、IoU、边界质量、交互耗时 |
+| MOD-0015 | [google/vit-base-patch16-224](https://huggingface.co/google/vit-base-patch16-224) | image-classification | Apache-2.0 | 固定预处理、Top-1/Top-5、分类延迟 |
+| MOD-0016 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | text-reranking | Apache-2.0 | 固定候选集、nDCG@k、重排延迟和语言分层 |
+| MOD-0017 | [FacebookAI/xlm-roberta-base](https://huggingface.co/FacebookAI/xlm-roberta-base) | masked-language-model | MIT | 固定遮盖位置、语言分层、分词与准确率 |
+| MOD-0018 | [openai/whisper-small](https://huggingface.co/openai/whisper-small) | automatic-speech-recognition | Apache-2.0 | 固定语言与噪声条件，WER/CER及延迟 |
+| MOD-0019 | [Helsinki-NLP/opus-mt-en-zh](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh) | translation | Apache-2.0 | 固定平行语料、chrF、BLEU及人工术语评审 |
+| MOD-0020 | [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M) | translation | CC-BY-NC-4.0 | 固定语言对、FLORES切分、chrF；非商用标签须重点审查 |
+| MOD-0021 | [microsoft/trocr-base-printed](https://huggingface.co/microsoft/trocr-base-printed) | ocr | 本轮未见明确许可标签 | CER/WER、版式及图像清晰度；许可先核验 |
+| MOD-0022 | [microsoft/layoutlmv3-base](https://huggingface.co/microsoft/layoutlmv3-base) | document-representation | CC-BY-NC-SA-4.0 | 固定下游任务及标注，字段F1；非商用与相同方式共享标签另审 |
+| MOD-0023 | [Salesforce/blip-image-captioning-base](https://huggingface.co/Salesforce/blip-image-captioning-base) | image-captioning | BSD-3-Clause | 固定图像语料、语义正确性及幻觉评审 |
+| MOD-0024 | [facebook/dinov2-base](https://huggingface.co/facebook/dinov2-base) | image-feature-extraction | Apache-2.0 | 冻结特征与下游分类/检索协议，预处理一致 |
+| MOD-0025 | [microsoft/resnet-50](https://huggingface.co/microsoft/resnet-50) | image-classification | Apache-2.0 | 固定图像预处理、Top-1/Top-5、边缘推理延迟 |
+| MOD-0026 | [nvidia/segformer-b0-finetuned-ade-512-512](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512) | semantic-segmentation | other（未核具体文本） | 固定分辨率、类别映射与mIoU；具体条款待审 |
+| MOD-0027 | [facebook/bart-large-cnn](https://huggingface.co/facebook/bart-large-cnn) | summarization | MIT | ROUGE、事实一致性、长文本截断及人工评价 |
+| MOD-0028 | [distilbert/distilbert-base-uncased-finetuned-sst-2-english](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) | text-classification | Apache-2.0 | 固定测试切分、准确率、F1及领域迁移 |
+| MOD-0029 | [amazon/chronos-t5-small](https://huggingface.co/amazon/chronos-t5-small) | time-series-forecasting | Apache-2.0 | 滚动时间切分、预测期、MASE与分位数损失 |
+| MOD-0030 | [MIT/ast-finetuned-audioset-10-10-0.4593](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593) | audio-classification | BSD-3-Clause | 固定采样、片段与类别映射，mAP/F1 |
+| MOD-0031 | [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | text-to-image | OpenRAIL++（自定义条款） | 固定种子、分辨率与采样器；文本编码器、VAE、权重许可独立审查 |
+| MOD-0032 | [openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14) | image-text-representation | 本轮未见明确许可标签 | 固定提示词模板、预处理与零样本准确率 |
+| MOD-0033 | [MCG-NJU/videomae-base-finetuned-kinetics](https://huggingface.co/MCG-NJU/videomae-base-finetuned-kinetics) | video-classification | CC-BY-NC-4.0 | 固定帧采样、视频切分、Top-1及非商用限制 |
+| MOD-0034 | [naver-clova-ix/donut-base-finetuned-docvqa](https://huggingface.co/naver-clova-ix/donut-base-finetuned-docvqa) | document-question-answering | MIT | 固定文档问答集、ANLS及字段正确性 |
+| MOD-0035 | [google/matcha-base](https://huggingface.co/google/matcha-base) | visual-question-answering | Apache-2.0 | 图表数据与数值答案准确率、输入分辨率 |

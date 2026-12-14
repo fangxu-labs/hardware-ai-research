@@ -41,6 +41,14 @@ class ExtendedCatalogTests(unittest.TestCase):
         self.assertGreaterEqual(sum(x["config_status"]=="revision-located" for x in self.m),6)
         self.assertIsNone(self.m[0]["config_observation"])
         self.assertEqual(self.m[3]["config_observation"]["num_layers"],30)
+    def test_unfrozen_identity_not_fixed_or_licensed(self):
+        x=next(r for r in self.m if r['config_status']=='unfrozen-model-card')
+        self.assertIsNone(x['revision'])
+        self.assertIsNone(x['config_observation'])
+        self.assertEqual(x['commercial_clearance'],'not-assessed')
+        self.assertTrue(any(r['license_label_observation']=='CC-BY-NC-4.0' for r in self.m))
+        x['revision']='a'*40
+        with self.assertRaises(ValueError):validate(self.h,self.m,self.s)
     def test_missing_additional_evidence(self):
         self.m[1]["additional_source_ids"]=[]
         with self.assertRaises(ValueError):validate(self.h,self.m,self.s)

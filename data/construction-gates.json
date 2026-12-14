@@ -287,7 +287,7 @@
         "scripts/knowledge_exchange.py",
         "docs/models/index.md"
       ],
-      "next": "45个模型身份中44个定位完整revision；Qwen3-4B/14B固定配置已读、Qwen2.5-1.5B仅提交定位。Scout仍门控，固定许可、组件许可和独立证据复核未闭合；保持partial。",
+      "next": "70个模型身份（35自回归/视觉语言+35专用任务），44项定位完整revision。新增25项直接发布者滚动卡片，覆盖专用任务；仍需26项完整版本、固定配置、组件/权重许可与独立核验；保持partial。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"
