@@ -496,6 +496,136 @@
       "path": "docs/academy/specialist-courses.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/floating-point-error.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/matrix-conditioning.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/chiplet-yield-economics.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/timing-verification.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/gpu-execution-occupancy.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/heterogeneous-dataflow.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/memory-channel-budget.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/storage-amplification.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/collective-topology.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/incast-queue-budget.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/rack-power-redundancy.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/availability-failure-domain.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/tensor-layout-and-strides.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/operator-fusion-budget.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/attention-shape-derivation.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/loss-and-generalization.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/quantization-block-overhead.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/moe-routing-balance.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/retrieval-ranking-evaluation.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/agent-state-contract.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/latency-distribution.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/experiment-confounders.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/procurement-normalization.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/supply-chain-risk-evidence.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/tokenizer-version-evidence.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/research/serving-scheduler-tradeoffs.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
     }
   ]
 }

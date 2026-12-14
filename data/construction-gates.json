@@ -220,9 +220,12 @@
         "docs/review/MUSE-006-review.md",
         "docs/academy/specialist-courses.md",
         "docs/research/attention-blocking.md",
-        "tools/attention_blocking.py"
+        "tools/attention_blocking.py",
+        "docs/knowledge/index.md",
+        "docs/research/operator-fusion-budget.md",
+        "docs/research/serving-scheduler-tradeoffs.md"
       ],
-      "next": "新增RES-0046固定论文分块Attention推导和可执行等价练习；仍需独立复核既有教材及更深学科章节。",
+      "next": "新增26章四层候审教材，累计72篇，十二学科均覆盖；仍需逐章独立核对关键公式及来源，保持partial。",
       "dependency": null,
       "verification_ref": "20篇已独立审核，其余仍有缺口",
       "approval": "deferred"
@@ -284,7 +287,7 @@
         "scripts/knowledge_exchange.py",
         "docs/models/index.md"
       ],
-      "next": "31个文本/视觉语言身份中30个已定位revision；四个非纯文本身份均定位；Scout本轮公开API不可读，门控配置及固定许可仍待获取。",
+      "next": "45模型身份（35自回归/视觉语言+10专用任务），41项定位完整revision；Scout及3个Qwen全revision仍缺，组件许可与独立审核未闭合。",
       "dependency": null,
       "verification_ref": null,
       "approval": "deferred"

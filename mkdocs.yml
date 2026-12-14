@@ -107,6 +107,32 @@ nav:
   - 多智能体状态、知识交换与产业数据解读: research/agent-state-market.md
   - 公开性能数据库: research/performance-database.md
   - 能耗与质量测量工程: research/energy-quality-lab.md
+  - 浮点误差、累加与稳定计算: research/floating-point-error.md
+  - 矩阵条件数、线性方程与梯度检查: research/matrix-conditioning.md
+  - 芯粒良率、成本与封装取舍: research/chiplet-yield-economics.md
+  - RTL时序收敛、CDC与验证覆盖: research/timing-verification.md
+  - GPU执行资源、占用率与访存合并: research/gpu-execution-occupancy.md
+  - CPU、GPU、TPU、FPGA与数据流执行: research/heterogeneous-dataflow.md
+  - DDR、HBM带宽、内存控制器与NUMA预算: research/memory-channel-budget.md
+  - 存储写放大、耐久与容量故障域: research/storage-amplification.md
+  - 集合通信、链路瓶颈与拓扑层次: research/collective-topology.md
+  - 拥塞、Incast与RDMA流量工程: research/incast-queue-budget.md
+  - 机柜功率预算、冗余电源与冷却: research/rack-power-redundancy.md
+  - 服务可用性、维护窗口与故障域: research/availability-failure-domain.md
+  - 张量布局、Stride及编译器数据移动: research/tensor-layout-and-strides.md
+  - 算子融合、内存流量与精度边界: research/operator-fusion-budget.md
+  - MHA、GQA、MQA与注意力形状推导: research/attention-shape-derivation.md
+  - 交叉熵、困惑度、校准与泛化: research/loss-and-generalization.md
+  - 分组量化、尺度元数据与实际权重布局: research/quantization-block-overhead.md
+  - MoE路由负载、专家并行与通信: research/moe-routing-balance.md
+  - RAG检索排名、向量表征与重排评估: research/retrieval-ranking-evaluation.md
+  - Agent状态机、工具边界与可恢复执行: research/agent-state-contract.md
+  - 延迟分布、分位数与排队验收: research/latency-distribution.md
+  - 性能对照、混杂因素与配对实验: research/experiment-confounders.md
+  - 算力报价规范化与单位经济性: research/procurement-normalization.md
+  - 供应链风险、替代路径与证据等级: research/supply-chain-risk-evidence.md
+  - Tokenizer、词表与模型版本冻结: research/tokenizer-version-evidence.md
+  - vLLM、SGLang与llama.cpp调度研究: research/serving-scheduler-tradeoffs.md
   - 知识缺口台账: research/knowledge-gap-ledger.md
   - 实验专题组合: research/experiment-portfolio.md
   - 实验标准与数据结构: research/experiment-standards.md

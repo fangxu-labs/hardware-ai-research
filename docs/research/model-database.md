@@ -92,3 +92,7 @@ MDL-0031补证：2026-12-10 已核对固定配置与LICENSE（SRC-0375、SRC-037
 - MDL-0022：`73d14711bcc77c16df3470856949c3764056b617`（SRC-0206，公开API实际复核）。
 
 四条均为门控模型，revision定位不代表取得配置、权重或固定许可。Scout（MDL-0021）公开API本轮未能读取，历史登记的提交号保留在原证据，不填充本轮统一索引。已有模型卡许可标签为滚动观察，不升级为固定许可证据。
+
+## 2026-12-14 模型族扩展
+
+MDL-0032/33/34分别为Qwen3-4B、Qwen3-14B、Qwen2.5-1.5B-Instruct，滚动配置可见（满上下文BF16 KV每Token分别147456、163840、28672字节），完整revision与实际参数计数未取得，不从名称猜测。MDL-0035 GPT-2身份的公开API给出revision与137022720 safetensors计数，固定配置未取得，KV留空。专用任务目录补入BERT、BGE-M3、MiniLM、CLIP、FLAN-T5、RoBERTa，按任务单独评估。详见[统一目录](../models/index.md)与[专用任务模型](../models/modalities.md)。未确认组件和商用许可。
