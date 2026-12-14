@@ -626,6 +626,11 @@
       "path": "docs/research/serving-scheduler-tradeoffs.md",
       "kind": "markdown",
       "maturity": "candidate-unreviewed"
+    },
+    {
+      "path": "docs/academy/advanced-courses.md",
+      "kind": "markdown",
+      "maturity": "candidate-unreviewed"
     }
   ]
 }

@@ -102,7 +102,8 @@ def checks(page,base):
     assert page.locator("#csv").input_value()==""
     layout("benchmarks")
     open_page("/academy/practice.html");page.locator("#track").select_option("L01")
-    page.locator("#Q01").fill("14");click("submit");assert "正确 1/6" in text("score")
+    page.locator("#Q01").fill("14");click("submit");assert "正确 1/19" in text("score")
+    assert int(text("questionCount"))==133
     layout("practice")
     open_page("/academy/learning.html")
     page.get_by_label("K01-01 学习状态").select_option("practiced")
