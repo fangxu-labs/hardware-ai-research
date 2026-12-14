@@ -9175,5 +9175,47 @@
       "scope": "仅链接及独立事实解释",
       "reuse": "link-only"
     }
+  },
+  {
+    "id": "SRC-0438",
+    "domain": "K03",
+    "title": "NVIDIA GeForce historical 30 and 40 series comparison",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "历史桌面GPU标准显存容量、类型、位宽、架构；未列带宽的字段留空",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取厂商产品对比表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅事实观察及独立解释",
+      "reuse": "link-only"
+    }
+  },
+  {
+    "id": "SRC-0439",
+    "domain": "K03",
+    "title": "AMD EPYC 9005 processor lineup",
+    "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+    "type": "official",
+    "version": "rolling observed 2026-12-14",
+    "focus": "服务器CPU型号、核心数、默认TDP、DDR5通道及速率；不将整系统容量写作CPU独占内存",
+    "checked_on": "2026-12-14",
+    "status": "M2",
+    "access": "直接读取厂商产品对比表",
+    "rights": "link-only; underlying rights retained",
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "evidence_url": null,
+      "reviewed_on": null,
+      "scope": "仅事实观察及独立解释",
+      "reuse": "link-only"
+    }
   }
 ]

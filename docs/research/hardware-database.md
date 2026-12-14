@@ -124,3 +124,7 @@ SRC-0028 [原厂硬件指南](https://docs.nvidia.com/dgx/dgx-spark/hardware.htm
 | Radeon RX 9070 XT | 16 | 640 | [SRC-0419](https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070XT.html) |
 | Arc B580 | 12 | 456 | [SRC-0420](https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html) |
 | Arc B570 | 10 | 380 | [SRC-0421](https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html) |
+
+## 2026-12-14 历史GPU及服务器CPU扩展
+
+从[NVIDIA历史规格表](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/)和[AMD EPYC 9005系列表](https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html)新增23个历史GPU显存变体、11个服务器CPU，累计计算硬件104、基础设施16、合计120。NVIDIA未列出该历史表对应带宽，不填推断值。AMD每socket理论内存带宽的推导仅写入注释，容量、实际带宽与矩阵算力未核不填。CPU不计为GPU专用显存。此数量是代表性身份，并非全市场型号穷尽。

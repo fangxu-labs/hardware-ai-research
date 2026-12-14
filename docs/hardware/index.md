@@ -84,3 +84,42 @@
 | HW-0062 | Radeon RX 9070 XT | device-or-board; verify variant | candidate | SRC-0419 |
 | HW-0063 | Arc B580 | device-or-board; verify variant | candidate | SRC-0420 |
 | HW-0064 | Arc B570 | device-or-board; verify variant | candidate | SRC-0421 |
+
+## 历史GPU及服务器CPU扩展（2026-12-14）
+
+| ID | 产品 | 范围 | 状态 | 来源 |
+|---|---|---|---|---|
+| HW-0065 | GeForce RTX 3090 Ti | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0066 | GeForce RTX 3090 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0067 | GeForce RTX 3080 Ti | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0068 | GeForce RTX 3080 12GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0069 | GeForce RTX 3080 10GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0070 | GeForce RTX 3070 Ti | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0071 | GeForce RTX 3070 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0072 | GeForce RTX 3060 Ti GDDR6 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0073 | GeForce RTX 3060 Ti GDDR6X | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0074 | GeForce RTX 3060 12GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0075 | GeForce RTX 3060 8GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0076 | GeForce RTX 3050 8GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0077 | GeForce RTX 3050 6GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0078 | GeForce RTX 4080 SUPER | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0079 | GeForce RTX 4080 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0080 | GeForce RTX 4070 Ti SUPER | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0081 | GeForce RTX 4070 Ti | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0082 | GeForce RTX 4070 SUPER | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0083 | GeForce RTX 4070 GDDR6 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0084 | GeForce RTX 4070 GDDR6X | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0085 | GeForce RTX 4060 Ti 16GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0086 | GeForce RTX 4060 Ti 8GB | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0087 | GeForce RTX 4060 | device-or-board; verify variant | candidate | SRC-0438 |
+| HW-0088 | EPYC 9845 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0089 | EPYC 9755 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0090 | EPYC 9745 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0091 | EPYC 9655 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0092 | EPYC 9655P | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0093 | EPYC 9575F | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0094 | EPYC 9555 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0095 | EPYC 9555P | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0096 | EPYC 9455 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0097 | EPYC 9355P | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |
+| HW-0098 | EPYC 9255 | shared-system; CPU socket memory channels; not GPU memory | candidate | SRC-0439 |

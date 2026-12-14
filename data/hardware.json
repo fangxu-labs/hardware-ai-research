@@ -3805,5 +3805,1533 @@
       "reuse": "link-only"
     },
     "notes": "桌面标准配置，标称规格非实测；203 INT8 TOPS稀疏口径未明，字段留空。150W TBP。"
+  },
+  {
+    "id": "HW-0065",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3090 Ti",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 24,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 384
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0066",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3090",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 24,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 384
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0067",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3080 Ti",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 384
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0068",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3080 12GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 384
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0069",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3080 10GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 10,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 320
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0070",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3070 Ti",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0071",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3070",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0072",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3060 Ti GDDR6",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0073",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3060 Ti GDDR6X",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0074",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3060 12GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 192
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0075",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3060 8GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 128
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0076",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3050 8GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 128
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0077",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 3050 6GB",
+    "category": "gpu",
+    "architecture": "Ampere",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 6,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 96
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0078",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4080 SUPER",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 16,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0079",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4080",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 16,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0080",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4070 Ti SUPER",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 16,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 256
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0081",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4070 Ti",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 192
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0082",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4070 SUPER",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 192
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0083",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4070 GDDR6",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 192
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0084",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4070 GDDR6X",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6X",
+      "size_gb": 12,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 192
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0085",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4060 Ti 16GB",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 16,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 128
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0086",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4060 Ti 8GB",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 128
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0087",
+    "vendor": "NVIDIA",
+    "product": "GeForce RTX 4060",
+    "category": "gpu",
+    "architecture": "Ada Lovelace",
+    "process_nm": null,
+    "memory": {
+      "type": "GDDR6",
+      "size_gb": 8,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": 128
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": null,
+    "interconnect": null,
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂历史系列对比表明确标准显存容量与类型、位宽；板卡变体独立身份，未核具体频率、带宽或功率；不将AI TOPS换算稠密算力。"
+  },
+  {
+    "id": "HW-0088",
+    "vendor": "AMD",
+    "product": "EPYC 9845",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 400,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：160核、默认TDP 400W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0089",
+    "vendor": "AMD",
+    "product": "EPYC 9755",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 500,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：128核、默认TDP 500W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0090",
+    "vendor": "AMD",
+    "product": "EPYC 9745",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 400,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：128核、默认TDP 400W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0091",
+    "vendor": "AMD",
+    "product": "EPYC 9655",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 400,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：96核、默认TDP 400W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0092",
+    "vendor": "AMD",
+    "product": "EPYC 9655P",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 320,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：96核、默认TDP 320W、12 DDR通道、1DPC最高6000 MT/s、1路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0093",
+    "vendor": "AMD",
+    "product": "EPYC 9575F",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 400,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：64核、默认TDP 400W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0094",
+    "vendor": "AMD",
+    "product": "EPYC 9555",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 360,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：64核、默认TDP 360W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0095",
+    "vendor": "AMD",
+    "product": "EPYC 9555P",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 320,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：64核、默认TDP 320W、12 DDR通道、1DPC最高6000 MT/s、1路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0096",
+    "vendor": "AMD",
+    "product": "EPYC 9455",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 300,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：48核、默认TDP 300W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0097",
+    "vendor": "AMD",
+    "product": "EPYC 9355P",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 280,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：32核、默认TDP 280W、12 DDR通道、1DPC最高6000 MT/s、1路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
+  },
+  {
+    "id": "HW-0098",
+    "vendor": "AMD",
+    "product": "EPYC 9255",
+    "category": "cpu",
+    "architecture": "EPYC 9005 (Turin)",
+    "process_nm": null,
+    "memory": {
+      "type": "DDR5",
+      "size_gb": null,
+      "bandwidth_gb_s": null,
+      "bus_width_bits": null
+    },
+    "compute": {
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null
+    },
+    "tdp_w": 200,
+    "interconnect": "PCIe Gen5",
+    "launch": null,
+    "sources": [
+      {
+        "field": "architecture",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "memory",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      },
+      {
+        "field": "tdp_w",
+        "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html",
+        "version": "publisher web observation 2026-12-14",
+        "checked_on": "2026-12-14"
+      }
+    ],
+    "license": {
+      "identifier": "NOASSERTION",
+      "status": "pending",
+      "reuse": "link-only"
+    },
+    "notes": "原厂系列表：24核、默认TDP 200W、12 DDR通道、1DPC最高6000 MT/s、2路适用。DDR5每通道64有效数据位时理论每socket 576 GB/s（12×6000×8/1000）；为教学推导，未将其填为发布者带宽观测。整系统最大容量不填入CPU专属容量。实际频率和可用容量须按整机配置验证。"
   }
 ]

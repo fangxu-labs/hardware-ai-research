@@ -1651,6 +1651,527 @@ window.HarCatalog = {
         "Xe2",
         "桌面GPU"
       ]
+    },
+    {
+      "id": "HW-0065",
+      "name": "GeForce RTX 3090 Ti",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0066",
+      "name": "GeForce RTX 3090",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0067",
+      "name": "GeForce RTX 3080 Ti",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0068",
+      "name": "GeForce RTX 3080 12GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0069",
+      "name": "GeForce RTX 3080 10GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0070",
+      "name": "GeForce RTX 3070 Ti",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0071",
+      "name": "GeForce RTX 3070",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0072",
+      "name": "GeForce RTX 3060 Ti GDDR6",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0073",
+      "name": "GeForce RTX 3060 Ti GDDR6X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0074",
+      "name": "GeForce RTX 3060 12GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0075",
+      "name": "GeForce RTX 3060 8GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0076",
+      "name": "GeForce RTX 3050 8GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0077",
+      "name": "GeForce RTX 3050 6GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ampere"
+      ]
+    },
+    {
+      "id": "HW-0078",
+      "name": "GeForce RTX 4080 SUPER",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0079",
+      "name": "GeForce RTX 4080",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0080",
+      "name": "GeForce RTX 4070 Ti SUPER",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0081",
+      "name": "GeForce RTX 4070 Ti",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0082",
+      "name": "GeForce RTX 4070 SUPER",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0083",
+      "name": "GeForce RTX 4070 GDDR6",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0084",
+      "name": "GeForce RTX 4070 GDDR6X",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0085",
+      "name": "GeForce RTX 4060 Ti 16GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0086",
+      "name": "GeForce RTX 4060 Ti 8GB",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0087",
+      "name": "GeForce RTX 4060",
+      "category": "gpu",
+      "status": "candidate",
+      "scope": "device-or-board; verify variant",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "aliases": [
+        "英伟达",
+        "桌面GPU",
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "id": "HW-0088",
+      "name": "EPYC 9845",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0089",
+      "name": "EPYC 9755",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0090",
+      "name": "EPYC 9745",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0091",
+      "name": "EPYC 9655",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0092",
+      "name": "EPYC 9655P",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0093",
+      "name": "EPYC 9575F",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0094",
+      "name": "EPYC 9555",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0095",
+      "name": "EPYC 9555P",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0096",
+      "name": "EPYC 9455",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0097",
+      "name": "EPYC 9355P",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
+    },
+    {
+      "id": "HW-0098",
+      "name": "EPYC 9255",
+      "category": "cpu",
+      "status": "candidate",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "aliases": [
+        "超威",
+        "霄龙",
+        "服务器CPU",
+        "Turin"
+      ]
     }
   ],
   "models": [
@@ -5836,6 +6357,22 @@ window.HarCatalog = {
       "status": "pending",
       "scope": "rolling observed 2026-12-14",
       "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/tree/main"
+    },
+    {
+      "id": "SRC-0438",
+      "name": "NVIDIA GeForce historical 30 and 40 series comparison",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "id": "SRC-0439",
+      "name": "AMD EPYC 9005 processor lineup",
+      "category": "K03",
+      "status": "pending",
+      "scope": "rolling observed 2026-12-14",
+      "url": "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
     }
   ]
 };

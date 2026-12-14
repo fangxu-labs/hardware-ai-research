@@ -11,7 +11,7 @@
       "data/hardware/catalog.json",
       "data/models.json"
     ],
-    "hardware_count": 70,
+    "hardware_count": 104,
     "model_count": 35,
     "notes": [
       "memory_scope for data/hardware.json records is inferred from category (gpu/accelerator = dedicated-per-accelerator, soc/cpu = shared-system); see generator docstring.",
@@ -63,6 +63,132 @@
       ]
     },
     {
+      "id": "HW-0098",
+      "vendor": "AMD",
+      "product": "EPYC 9255",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 200,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0097",
+      "vendor": "AMD",
+      "product": "EPYC 9355P",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 280,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0096",
+      "vendor": "AMD",
+      "product": "EPYC 9455",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 300,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0094",
+      "vendor": "AMD",
+      "product": "EPYC 9555",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 360,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0095",
+      "vendor": "AMD",
+      "product": "EPYC 9555P",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 320,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0093",
+      "vendor": "AMD",
+      "product": "EPYC 9575F",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 400,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
       "id": "HW-0032",
       "vendor": "AMD",
       "product": "EPYC 9654",
@@ -82,6 +208,111 @@
       "sources": [
         "https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9654.html",
         "https://docs.amd.com/api/khub/documents/gAcnCLJStNQa51UHS_mwyg/content"
+      ]
+    },
+    {
+      "id": "HW-0091",
+      "vendor": "AMD",
+      "product": "EPYC 9655",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 400,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0092",
+      "vendor": "AMD",
+      "product": "EPYC 9655P",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 320,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0090",
+      "vendor": "AMD",
+      "product": "EPYC 9745",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 400,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0089",
+      "vendor": "AMD",
+      "product": "EPYC 9755",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 500,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
+      ]
+    },
+    {
+      "id": "HW-0088",
+      "vendor": "AMD",
+      "product": "EPYC 9845",
+      "category": "cpu",
+      "architecture": "EPYC 9005 (Turin)",
+      "process_nm": null,
+      "memory_type": "DDR5",
+      "memory_gb": null,
+      "bandwidth_gb_s": null,
+      "memory_scope": "shared-system",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": 400,
+      "launch": null,
+      "sources": [
+        "https://www.amd.com/en/partner/articles/epyc-9005-series-processors.html"
       ]
     },
     {
@@ -997,6 +1228,489 @@
       "launch": null,
       "sources": [
         "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html"
+      ]
+    },
+    {
+      "id": "HW-0077",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3050 6GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 6,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0076",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3050 8GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0074",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3060 12GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0075",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3060 8GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0072",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3060 Ti GDDR6",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0073",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3060 Ti GDDR6X",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0071",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3070",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0070",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3070 Ti",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0069",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3080 10GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 10,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0068",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3080 12GB",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0067",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3080 Ti",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0066",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3090",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 24,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0065",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 3090 Ti",
+      "category": "gpu",
+      "architecture": "Ampere",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 24,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0087",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4060",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0085",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4060 Ti 16GB",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 16,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0086",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4060 Ti 8GB",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 8,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0083",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4070 GDDR6",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0084",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4070 GDDR6X",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0082",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4070 SUPER",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0081",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4070 Ti",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 12,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0080",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4070 Ti SUPER",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 16,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0079",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4080",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 16,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+      ]
+    },
+    {
+      "id": "HW-0078",
+      "vendor": "NVIDIA",
+      "product": "GeForce RTX 4080 SUPER",
+      "category": "gpu",
+      "architecture": "Ada Lovelace",
+      "process_nm": null,
+      "memory_type": "GDDR6X",
+      "memory_gb": 16,
+      "bandwidth_gb_s": null,
+      "memory_scope": "dedicated-per-accelerator",
+      "fp16_tflops": null,
+      "bf16_tflops": null,
+      "fp8_tflops": null,
+      "int8_tops": null,
+      "tdp_w": null,
+      "launch": null,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
       ]
     },
     {

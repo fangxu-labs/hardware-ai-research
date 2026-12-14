@@ -1175,6 +1175,550 @@
         }
       ],
       "status": "candidate"
+    },
+    {
+      "id": "HW-0065",
+      "product": "GeForce RTX 3090 Ti",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0065"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0066",
+      "product": "GeForce RTX 3090",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0066"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0067",
+      "product": "GeForce RTX 3080 Ti",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0067"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0068",
+      "product": "GeForce RTX 3080 12GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0068"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0069",
+      "product": "GeForce RTX 3080 10GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0069"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0070",
+      "product": "GeForce RTX 3070 Ti",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0070"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0071",
+      "product": "GeForce RTX 3070",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0071"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0072",
+      "product": "GeForce RTX 3060 Ti GDDR6",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0072"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0073",
+      "product": "GeForce RTX 3060 Ti GDDR6X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0073"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0074",
+      "product": "GeForce RTX 3060 12GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0074"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0075",
+      "product": "GeForce RTX 3060 8GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0075"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0076",
+      "product": "GeForce RTX 3050 8GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0076"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0077",
+      "product": "GeForce RTX 3050 6GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0077"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0078",
+      "product": "GeForce RTX 4080 SUPER",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0078"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0079",
+      "product": "GeForce RTX 4080",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0079"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0080",
+      "product": "GeForce RTX 4070 Ti SUPER",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0080"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0081",
+      "product": "GeForce RTX 4070 Ti",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0081"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0082",
+      "product": "GeForce RTX 4070 SUPER",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0082"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0083",
+      "product": "GeForce RTX 4070 GDDR6",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0083"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0084",
+      "product": "GeForce RTX 4070 GDDR6X",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0084"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0085",
+      "product": "GeForce RTX 4060 Ti 16GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0085"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0086",
+      "product": "GeForce RTX 4060 Ti 8GB",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0086"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0087",
+      "product": "GeForce RTX 4060",
+      "scope": "device-or-board; verify variant",
+      "category": "gpu",
+      "source_ids": [
+        "SRC-0438"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0087"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0088",
+      "product": "EPYC 9845",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0088"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0089",
+      "product": "EPYC 9755",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0089"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0090",
+      "product": "EPYC 9745",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0090"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0091",
+      "product": "EPYC 9655",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0091"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0092",
+      "product": "EPYC 9655P",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0092"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0093",
+      "product": "EPYC 9575F",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0093"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0094",
+      "product": "EPYC 9555",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0094"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0095",
+      "product": "EPYC 9555P",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0095"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0096",
+      "product": "EPYC 9455",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0096"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0097",
+      "product": "EPYC 9355P",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0097"
+        }
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "HW-0098",
+      "product": "EPYC 9255",
+      "scope": "shared-system; CPU socket memory channels; not GPU memory",
+      "category": "cpu",
+      "source_ids": [
+        "SRC-0439"
+      ],
+      "observations": [
+        {
+          "file": "data/hardware.json",
+          "id": "HW-0098"
+        }
+      ],
+      "status": "candidate"
     }
   ],
   "models": [
